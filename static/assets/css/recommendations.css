@@ -195,3 +195,8 @@
 @media (prefers-reduced-motion: reduce) {
 	#recommendations .rec-slide, #recommendations .rec-slide.is-active { transition: none; transform: none; }
 }
+@media screen and (max-width: 480px) {
+	#recommendations .rec-card { padding: 1.6em 1.1em 1.5em; }
+	#recommendations .rec-quote { font-size: 1.4em; }
+	#recommendations .rec-text { font-size: 0.9em; }
+}
