@@ -1,0 +1,173 @@
+/* Online Resume section: dark card with expanding "proof" panels and a terminal run */
+#resume .res-card {
+	--res-accent: #4acaa8;
+	position: relative;
+	overflow: hidden;
+	overflow: clip;
+	background: radial-gradient(circle at 15% 0%, #1e3a4c 0, #0f1724 55%);
+	border-radius: 18px;
+	padding: 2.75em 3em 2.5em;
+	color: #cfd8e3;
+	box-shadow: 0 20px 50px rgba(15, 23, 36, 0.35);
+}
+#resume .res-card:after {
+	content: "";
+	position: absolute;
+	width: 420px;
+	height: 420px;
+	right: -140px;
+	bottom: -180px;
+	background: radial-gradient(circle, rgba(74, 202, 168, 0.3), transparent 65%);
+	pointer-events: none;
+}
+#resume .res-card > * { position: relative; z-index: 1; }
+
+#resume .res-kicker {
+	font-size: 0.75em;
+	letter-spacing: 0.2em;
+	text-transform: uppercase;
+	color: var(--res-accent);
+	font-weight: 700;
+}
+#resume .res-card h3 {
+	color: #fff;
+	font-size: 2em;
+	line-height: 1.2;
+	margin: 0.2em 0 0.55em;
+}
+#resume .res-card h3 .g {
+	background: linear-gradient(90deg, #4acaa8, #7ee8fa);
+	-webkit-background-clip: text;
+	background-clip: text;
+	color: transparent;
+}
+#resume .res-roles { display: flex; flex-wrap: wrap; gap: 0.5em; margin: 0 0 1.75em; padding: 0; list-style: none; }
+#resume .res-roles li {
+	margin: 0;
+	padding: 0.35em 0.95em;
+	border-radius: 2em;
+	font-weight: 700;
+	font-size: 0.8em;
+	border: 1px solid rgba(74, 202, 168, 0.5);
+	color: #bff3e5;
+	background: rgba(74, 202, 168, 0.08);
+}
+
+/* Panels */
+#resume .res-panels { display: flex; gap: 0.9em; align-items: stretch; min-height: 27.6em; }
+#resume .res-panel {
+	flex: 0.75 1 0;
+	min-width: 0;
+	position: relative;
+	text-align: left;
+	background: rgba(255, 255, 255, 0.04);
+	border: 1px solid rgba(255, 255, 255, 0.08);
+	border-radius: 14px;
+	padding: 1.15em 1.25em;
+	cursor: pointer;
+	opacity: 0.72;
+	transition: flex-grow 0.5s cubic-bezier(0.2, 0.8, 0.2, 1), border-color 0.35s, background 0.35s, box-shadow 0.35s, opacity 0.35s;
+}
+#resume .res-panel:hover { opacity: 0.9; }
+#resume .res-panel.is-active {
+	flex-grow: 2.6;
+	opacity: 1;
+	cursor: default;
+	border-color: rgba(74, 202, 168, 0.6);
+	background: rgba(74, 202, 168, 0.07);
+	box-shadow: 0 14px 30px rgba(0, 0, 0, 0.35), 0 0 0 1px rgba(74, 202, 168, 0.25);
+}
+#resume .res-panel:focus-visible { outline: 2px solid #7ee8fa; outline-offset: 2px; }
+#resume .res-ic { font-size: 1.4em; display: inline-block; transition: transform 0.35s; }
+#resume .res-panel.is-active .res-ic { transform: scale(1.15) rotate(-6deg); }
+#resume .res-panel h4 { color: #fff; font-size: 1.02em; line-height: 1.3; margin: 0.35em 0 0.25em; }
+#resume .res-sub { font-size: 0.8em; color: #9fb0c2; line-height: 1.45; margin: 0; }
+
+#resume .res-more {
+	display: grid;
+	grid-template-rows: 0fr;
+	opacity: 0;
+	transition: grid-template-rows 0.5s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.3s 0.1s;
+}
+#resume .res-more > div { overflow: hidden; min-width: 0; }
+#resume .res-panel.is-active .res-more { grid-template-rows: 1fr; opacity: 1; }
+#resume .res-panel:not(.is-active) .res-sub { display: none; }
+
+/* Terminal */
+#resume .res-term {
+	margin: 0.9em 0 0.8em;
+	background: #0a111b;
+	border: 1px solid rgba(255, 255, 255, 0.08);
+	border-radius: 8px;
+	padding: 0.65em 0.8em 0.7em;
+	font-family: "Source Code Pro", ui-monospace, Menlo, Consolas, monospace;
+	font-size: 0.72em;
+	line-height: 1.75;
+	color: #cfd8e3;
+	min-height: 11.5em;
+}
+#resume .res-term .bar { display: flex; gap: 0.35em; margin-bottom: 0.45em; }
+#resume .res-term .bar i { width: 0.65em; height: 0.65em; border-radius: 50%; }
+#resume .res-term .bar i:nth-child(1) { background: #ef476f; }
+#resume .res-term .bar i:nth-child(2) { background: #f5b800; }
+#resume .res-term .bar i:nth-child(3) { background: #4acaa8; }
+#resume .res-term .ln { white-space: pre-wrap; word-break: break-word; min-height: 1.75em; }
+#resume .res-term .ok { color: #7ee8a8; }
+#resume .res-term .sum { color: #0f1724; background: #4acaa8; display: inline; padding: 0 0.35em; border-radius: 3px; font-weight: 700; }
+#resume .res-term .caret { display: inline-block; width: 0.55em; height: 1.05em; vertical-align: -0.15em; background: #7ee8fa; animation: res-blink 1s steps(2) infinite; }
+@keyframes res-blink { 50% { opacity: 0; } }
+
+#resume .res-chips { display: flex; flex-wrap: wrap; gap: 0.35em; }
+#resume .res-chips span {
+	font-size: 0.7em;
+	padding: 0.2em 0.65em;
+	border-radius: 2em;
+	background: rgba(74, 202, 168, 0.1);
+	border: 1px solid rgba(74, 202, 168, 0.3);
+	color: #bff3e5;
+}
+#resume .res-where { display: block; margin-top: 0.75em; font-size: 0.75em; color: #9fb0c2; }
+#resume .res-where b { color: var(--res-accent); }
+
+#resume .res-hint { font-size: 0.72em; color: #7f93a8; margin: 0.8em 0 0; }
+#resume .res-cta { display: flex; flex-wrap: wrap; gap: 0.6em; margin-top: 1.5em; }
+#resume .res-btn {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.5em;
+	padding: 0.75em 1.4em;
+	border-radius: 2em;
+	font-weight: 700;
+	font-size: 0.85em;
+	line-height: 1.2;
+	text-decoration: none;
+	border: 1px solid rgba(255, 255, 255, 0.25);
+	color: #fff !important;
+	white-space: nowrap;
+	transition: transform 0.2s, background 0.2s;
+}
+#resume .res-btn:hover { transform: translateY(-1px); background: rgba(255, 255, 255, 0.08); }
+#resume .res-btn.primary { background: var(--res-accent); border-color: var(--res-accent); color: #0f1724 !important; }
+#resume .res-btn.primary:hover { background: #5fd9b8; }
+
+@media screen and (max-width: 980px) {
+	#resume .res-panels { flex-direction: column; min-height: 0; }
+	#resume .res-panel { flex: none; }
+	#resume .res-panel:not(.is-active) .res-sub { display: block; }
+}
+@media screen and (max-width: 736px) {
+	#resume .res-card { padding: 2em 1.4em 1.75em; border-radius: 14px; }
+	#resume .res-card h3 { font-size: 1.55em; }
+}
+@media (prefers-reduced-motion: reduce) {
+	#resume .res-panel, #resume .res-more, #resume .res-ic { transition: none; }
+	#resume .res-term .caret { animation: none; }
+}
+@media screen and (max-width: 480px) {
+	#resume .res-card { padding: 1.6em 1em 1.5em; }
+	#resume .res-card h3 { font-size: 1.4em; }
+	#resume .res-roles li { font-size: 0.72em; padding: 0.3em 0.8em; }
+	#resume .res-panel { padding: 1em 0.9em; }
+	#resume .res-term { font-size: 0.66em; padding: 0.6em 0.65em; min-height: 0; }
+	#resume .res-cta .res-btn { flex: 1 1 auto; justify-content: center; }
+}
