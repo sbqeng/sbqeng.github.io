@@ -60,14 +60,22 @@
 			var $nav_a = $nav.find('a');
 
 			$nav_a
-				.addClass('scrolly')
-				.on('click', function() {
+				.on('click', function(e) {
 
 					var $this = $(this);
 
 					// External link? Bail.
 						if ($this.attr('href').charAt(0) != '#')
 							return;
+
+					// Scroll so the section's own content (not its empty top padding) sits near the top of the window.
+						var $sec = $($this.attr('href')), $c = $sec.children('.container').first();
+						if ($sec.length && $c.length) {
+							e.preventDefault();
+							var gap = breakpoints.active('<=medium') ? $titleBar.height() + 16 : 20;
+							var y = $c.offset().top + (parseFloat($c.css('padding-top')) || 0) - gap;
+							$('html, body').stop().animate({ scrollTop: Math.max(0, y) }, 900, 'swing');
+						}
 
 					// Deactivate all links.
 						$nav_a.removeClass('active');

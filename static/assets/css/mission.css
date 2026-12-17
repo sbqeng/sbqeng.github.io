@@ -1,5 +1,5 @@
 /* Top hero banner (dark in both themes) and Mission headline with achievements */
-.hero{position:relative;overflow:hidden;border-radius:6px;margin:0 0 3em;color:#cfd8e3;line-height:1.4;
+.hero{position:relative;overflow:hidden;border-radius:0;margin:0 0 3em;color:#cfd8e3;line-height:1.4;
  background:radial-gradient(900px 420px at 12% -10%,#1d4a58 0,rgba(15,23,36,0) 60%),radial-gradient(700px 380px at 100% 110%,rgba(74,202,168,.35) 0,rgba(15,23,36,0) 60%),#0b121d}
 .hero:before{content:"";position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);background-size:44px 44px;-webkit-mask:radial-gradient(ellipse at 30% 40%,#000 0,transparent 75%);mask:radial-gradient(ellipse at 30% 40%,#000 0,transparent 75%)}
 .hero-in{position:relative;display:grid;grid-template-columns:1.1fr 1fr;gap:30px;align-items:center;padding:38px 44px;min-height:340px}

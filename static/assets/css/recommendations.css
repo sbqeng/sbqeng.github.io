@@ -183,6 +183,7 @@ html[data-theme="dark"] #recommendations .rec-dots button { background: rgba(255
 	transition: background 0.2s ease, transform 0.2s ease, border-color 0.2s ease;
 }
 html[data-theme="dark"] #recommendations .rec-btn { border-color: rgba(255, 255, 255, 0.25); }
+#recommendations .rec-btn svg { display: block; flex: none; }
 #recommendations .rec-btn:hover { border-color: var(--t-accent); transform: translateY(-1px); }
 #recommendations .rec-btn.next { background: var(--t-accent); border-color: var(--t-accent); color: #0f1724; }
 #recommendations .rec-btn.next:hover { background: #5fd9b8; }

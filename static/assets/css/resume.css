@@ -34,7 +34,7 @@ html[data-theme="dark"] #resume .res-card h3 .g { background-image: linear-gradi
 }
 
 /* Panels */
-#resume .res-panels { display: flex; gap: 0.9em; align-items: stretch; min-height: 27.6em; }
+#resume .res-panels { display: flex; gap: 0.9em; align-items: stretch; min-height: 22.4em; }
 #resume .res-panel {
 	flex: 0.75 1 0;
 	min-width: 0;
