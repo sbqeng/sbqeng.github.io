@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Page not found | Sviatoslav Bordovskyi</title>
+<script>
+/* GitHub Pages serves this file for any unknown path. Section pages (/mission, /resume, ...) are sent to the
+   single-page site, which scrolls to the section. Anything else shows the message below. */
+(function () {
+	var SECTIONS = ['mission', 'things', 'accomplishments', 'resume', 'recommendations'];
+	var name = location.pathname.replace(/^\/+|\/+$/g, '').toLowerCase();
+	if (SECTIONS.indexOf(name) !== -1) location.replace('/?s=' + name);
+})();
+</script>
+<style>
+body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;font-family:Lato,Helvetica,Arial,sans-serif;background:#0f1724;color:#cfd8e3;text-align:center}
+h1{font-size:3em;margin:0 0 .2em;color:#4acaa8}p{margin:.4em 0 1.4em}a{display:inline-block;padding:.8em 1.6em;border-radius:2em;background:#4acaa8;color:#0b121d;font-weight:700;text-decoration:none}
+</style>
+</head>
+<body>
+<main>
+<h1>404</h1>
+<p>This page does not exist.</p>
+<a href="/">Back to the website</a>
+</main>
+</body>
+</html>
