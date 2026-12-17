@@ -9,14 +9,24 @@
 		<title>Sviatoslav Bordovskyi</title>
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+		<script>try{if(localStorage.getItem('theme')==='dark')document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap" />
 		<link rel="stylesheet" href="static/assets/css/main.css" />
+		<link rel="stylesheet" href="static/assets/css/theme.css" />
 		<link rel="stylesheet" href="static/assets/css/recommendations.css" />
+		<link rel="stylesheet" href="static/assets/css/mission.css" />
 		<link rel="stylesheet" href="static/assets/css/resume.css" />
 	</head>
 	<body class="is-preload">
 
 		<!-- Header -->
 			<section id="header">
+				<div class="theme-switch" role="group" aria-label="Color theme">
+					<button type="button" data-theme-set="light" aria-pressed="true" aria-label="Light theme" title="Light theme"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+					<button type="button" data-theme-set="dark" aria-pressed="false" aria-label="Dark theme" title="Dark theme"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+				</div>
 				<header>
 					<span class="image avatar"><img src="static/images/sviatoslav.png" alt="sviatoslav's avatar" /></span>
 					<h1 id="logo"><a href="https://sbqeng.github.io">Sviatoslav Bordovskyi</a></h1>
@@ -51,15 +61,27 @@
 
 						<!-- One -->
 							<section id="mission">
-								<div class="image main" data-position="center">
-									<img src="static/images/banner.png" alt="banner image" />
+								<div class="hero" id="hero" role="region" aria-label="Services">
+									<div class="hero-in">
+										<div>
+											<div class="hero-kick">What I can build for you</div>
+											<div class="hero-heads" aria-live="off"><h1 class="on" aria-hidden="false">Test automation that scales with your product</h1><h1 class="" aria-hidden="true">Quality gates for AI products</h1><h1 class="" aria-hidden="true">APIs that hold up under real traffic</h1><h1 class="" aria-hidden="true">Data you can rely on</h1><h1 class="" aria-hidden="true">Pipelines that fail for the right reasons</h1></div>
+											<a class="hero-btn" href="https://www.linkedin.com/in/sviatoslavbordovskyi/" target="_blank" rel="noopener">Talk to me →</a>
+											<div class="hero-dots"><button type="button" class="on" aria-label="Show: Frameworks from scratch"></button><button type="button" class="" aria-label="Show: AI & LLM quality"></button><button type="button" class="" aria-label="Show: High-load API testing"></button><button type="button" class="" aria-label="Show: Data & database testing"></button><button type="button" class="" aria-label="Show: CI/CD you can trust"></button></div>
+										</div>
+										<div class="hero-stack"><div class="hero-card" data-pos="0"><b>Frameworks from scratch</b><span class="d">UI, API, websocket and mobile suites (native and cross-browser) in Playwright, TypeScript, Python and Appium, built to run in CI.</span><div class="chips"><span>Playwright</span><span>TypeScript</span><span>Python</span><span>Appium</span></div></div><div class="hero-card" data-pos="1"><b>AI &amp; LLM quality</b><span class="d">Evaluations for RAG and AI agents, drift and bias checks, and validated ML data pipelines.</span><div class="chips"><span>RAG</span><span>AI agents</span><span>Drift &amp; bias</span></div></div><div class="hero-card" data-pos="2"><b>High-load API testing</b><span class="d">FIX API and websocket testing for trading platforms and systems that can’t afford to be wrong.</span><div class="chips"><span>FIX API</span><span>WebSockets</span><span>Load</span></div></div><div class="hero-card" data-pos="3"><b>Data &amp; database testing</b><span class="d">Integrity checks across MongoDB, PostgreSQL and MySQL, retrieval-quality checks for the vector databases behind RAG, and validated ML data pipelines.</span><div class="chips"><span>MongoDB</span><span>PostgreSQL</span><span>MySQL</span><span>Vector DBs</span></div></div><div class="hero-card" data-pos="4"><b>CI/CD you can trust</b><span class="d">Parallel, stable runs in Jenkins and CI, with test data management and no flaky surprises.</span><div class="chips"><span>Jenkins</span><span>Pytest</span><span>Test data</span></div></div></div>
+									</div>
 								</div>
 								<div class="container">
 									<header class="major">
 										<h2>Mission</h2>
-										<p>💡Coding Smarter. 🛠️Testing Better️. ✨Driving Excellence.<br />
-										Connect with me anytime on <a href="https://linkedin.com/in/sviatoslavbordovskyi/" target="_blank" style="color: #728FCE">LinkedIn</a>!</p>
 									</header>
+									<div id="mission-rot">
+										<h3 class="mission-line">I make software <em>boringly reliable.</em></h3>
+										<ul class="mission-opts" role="tablist" aria-label="What I make software"><li><button type="button" role="tab" aria-selected="true">boringly reliable</button></li><li><button type="button" role="tab" aria-selected="false">predictable</button></li><li><button type="button" role="tab" aria-selected="false">release-day calm</button></li><li><button type="button" role="tab" aria-selected="false">unbreakable</button></li><li><button type="button" role="tab" aria-selected="false">quietly thorough</button></li></ul>
+										<div class="mission-ach"><div class="on" aria-hidden="false"><div class="ach"><span class="e" aria-hidden="true">🏆</span><div><small>Achievement unlocked</small><b>Flaky Test Tamer</b></div></div><div class="ach"><span class="e" aria-hidden="true">🤠</span><div><small>Achievement unlocked</small><b>Rogue API Wrangler</b></div></div><div class="ach"><span class="e" aria-hidden="true">☕</span><div><small>Achievement unlocked</small><b>Latte Macchiato, Level 99</b></div></div><div class="ach"><span class="e" aria-hidden="true">🧙</span><div><small>Achievement unlocked</small><b>Certified Software Whisperer</b></div></div></div><div class="" aria-hidden="true"><div class="ach"><span class="e" aria-hidden="true">🎯</span><div><small>Achievement unlocked</small><b>Same Result Every Run</b></div></div><div class="ach"><span class="e" aria-hidden="true">🔒</span><div><small>Achievement unlocked</small><b>Zero Prod Surprises</b></div></div><div class="ach"><span class="e" aria-hidden="true">🧬</span><div><small>Achievement unlocked</small><b>Deterministic by Default</b></div></div><div class="ach"><span class="e" aria-hidden="true">🌱</span><div><small>Achievement unlocked</small><b>Seed Whisperer</b></div></div></div><div class="" aria-hidden="true"><div class="ach"><span class="e" aria-hidden="true">🛡️</span><div><small>Achievement unlocked</small><b>Friday Deploy Survivor</b></div></div><div class="ach"><span class="e" aria-hidden="true">✅</span><div><small>Achievement unlocked</small><b>Green Pipeline Keeper</b></div></div><div class="ach"><span class="e" aria-hidden="true">↩️</span><div><small>Achievement unlocked</small><b>Rollback Never Needed</b></div></div><div class="ach"><span class="e" aria-hidden="true">🍕</span><div><small>Achievement unlocked</small><b>Pizza Order Cancelled</b></div></div></div><div class="" aria-hidden="true"><div class="ach"><span class="e" aria-hidden="true">🐒</span><div><small>Achievement unlocked</small><b>Chaos Monkey Tamer</b></div></div><div class="ach"><span class="e" aria-hidden="true">🔍</span><div><small>Achievement unlocked</small><b>Edge-Case Hunter</b></div></div><div class="ach"><span class="e" aria-hidden="true">💯</span><div><small>Achievement unlocked</small><b>Bug Survival Rate: 0%</b></div></div><div class="ach"><span class="e" aria-hidden="true">📜</span><div><small>Achievement unlocked</small><b>Fine Print Reader</b></div></div></div><div class="" aria-hidden="true"><div class="ach"><span class="e" aria-hidden="true">🗺️</span><div><small>Achievement unlocked</small><b>Every Edge Case Visited</b></div></div><div class="ach"><span class="e" aria-hidden="true">📖</span><div><small>Achievement unlocked</small><b>Logs Read to the End</b></div></div><div class="ach"><span class="e" aria-hidden="true">🔁</span><div><small>Achievement unlocked</small><b>Regression Hunter</b></div></div><div class="ach"><span class="e" aria-hidden="true">🕳️</span><div><small>Achievement unlocked</small><b>Coverage Gap Finder</b></div></div></div></div>
+										<p class="mission-tip">Spotted a bug on this page? That’s on me. <a href="https://linkedin.com/in/sviatoslavbordovskyi/" target="_blank" rel="noopener">Tell me on LinkedIn</a>.</p>
+									</div>
 									<p>My mission? To ensure no bug survives the gauntlet of automation! From taming flaky tests to wrestling rogue APIs, I bring harmony to chaotic codebases. Think of me as the software whisperer, armed with scripts and caffeine, ensuring your app shines like a fresh latte macchiato. Quality isn't just a goal. It's my relentless pursuit!</p>
 								</div>
 							</section>
@@ -519,108 +541,108 @@
 												<h3>What it's like to work with me</h3>
 												<p class="rec-sub"><b>20 recommendations</b> from engineers, PMs and managers on <a href="https://www.linkedin.com/in/sviatoslavbordovskyi/details/recommendations/" target="_blank" rel="noopener">LinkedIn</a></p>
 											</div>
-											<div class="rec-stack" aria-hidden="true"><span style="background:#4acaa8">VV</span><span style="background:#6c63ff">YK</span><span style="background:#ff7a59">YS</span><span style="background:#f5b800">VZ</span><span style="background:#ef476f">AH</span><span style="background:#118ab2">YM</span><span style="background:#9b5de5">PP</span><span style="background:#2b3646">+13</span></div>
+											<div class="rec-stack" aria-hidden="true"><img class="rec-st" src="static/images/recommenders/vitalii-vinnychenko.jpg" alt="Vitalii Vinnychenko" width="56" height="56" decoding="async" /><img class="rec-st" src="static/images/recommenders/yurii-kushpit.jpg" alt="Yurii Kushpit" width="56" height="56" decoding="async" /><img class="rec-st" src="static/images/recommenders/yevhenii-skubach.jpg" alt="Yevhenii Skubach" width="56" height="56" decoding="async" /><img class="rec-st" src="static/images/recommenders/vladimir-zaytsev.jpg" alt="Vladimir Zaytsev" width="56" height="56" decoding="async" /><img class="rec-st" src="static/images/recommenders/aleksandra-hruba.jpg" alt="Aleksandra Hruba" width="56" height="56" decoding="async" /><img class="rec-st" src="static/images/recommenders/yuliya-melnyk.jpg" alt="Yuliya Melnyk" width="56" height="56" decoding="async" /><img class="rec-st" src="static/images/recommenders/pavlo-palamarchuk.jpg" alt="Pavlo Palamarchuk" width="56" height="56" decoding="async" /><span class="rec-more">+13</span></div>
 										</div>
 										<div class="rec-slides" aria-live="polite">
 											<figure class="rec-slide is-active" aria-roledescription="slide" aria-label="1 of 20">
-												<blockquote class="rec-quote"><span class="q">“</span>Honestly the best test automation engineer I have ever worked with.<span class="q">”</span></blockquote>
+												<blockquote class="rec-quote">Honestly the best test automation engineer I have ever worked with.</blockquote>
 												<p class="rec-text">I worked with Sviatoslav for roughly half of the year on one project and during this time he showed what a great professional he really is, his passion, motivation and strive to make the product better and better, and how initiative he can be. Great team player, always clear and positive in communication. Paid attention to the smallest details. <mark>Honestly the best test automation engineer I have ever worked with</mark>. A pure pleasure to have a such colleague.</p>
-												<figcaption class="rec-who"><span class="rec-av" style="background:#4acaa8">VV</span><span><span class="rec-name">Vitalii Vinnychenko</span><span class="rec-meta">Senior Python Engineer · Worked on the same team · Oct 2021</span></span></figcaption>
+												<figcaption class="rec-who"><img class="rec-av" src="static/images/recommenders/vitalii-vinnychenko.jpg" alt="Vitalii Vinnychenko" width="56" height="56" loading="lazy" decoding="async" /><span><span class="rec-name">Vitalii Vinnychenko</span><span class="rec-meta">Senior Python Engineer · Worked on the same team · Oct 2021</span></span></figcaption>
 											</figure>
 											<figure class="rec-slide" aria-roledescription="slide" aria-label="2 of 20">
-												<blockquote class="rec-quote"><span class="q">“</span>Very patient with details and always proposes unique solutions for technical tasks.<span class="q">”</span></blockquote>
+												<blockquote class="rec-quote">Very patient with details and always proposes unique solutions for technical tasks.</blockquote>
 												<p class="rec-text">I&#x27;ve working with Sviatoslav on the same project for almost one year. He&#x27;s <mark>very patient with details and always proposes unique solutions for technical tasks</mark>. Also, Sviatoslav cares about the business part. He&#x27;s interested in business models and the possibility of project growth. Definitely recommended</p>
-												<figcaption class="rec-who"><span class="rec-av" style="background:#6c63ff">YK</span><span><span class="rec-name">Yurii Kushpit</span><span class="rec-meta">Senior Test Automation Engineer · Worked on the same team · Sep 2024</span></span></figcaption>
+												<figcaption class="rec-who"><img class="rec-av" src="static/images/recommenders/yurii-kushpit.jpg" alt="Yurii Kushpit" width="56" height="56" loading="lazy" decoding="async" /><span><span class="rec-name">Yurii Kushpit</span><span class="rec-meta">Senior Test Automation Engineer · Worked on the same team · Sep 2024</span></span></figcaption>
 											</figure>
 											<figure class="rec-slide" aria-roledescription="slide" aria-label="3 of 20">
-												<blockquote class="rec-quote"><span class="q">“</span>The main focus is automated testing, where he is like a fish in water.<span class="q">”</span></blockquote>
+												<blockquote class="rec-quote">The main focus is automated testing, where he is like a fish in water.</blockquote>
 												<p class="rec-text">It was great to work with Sviatoslav. He has extensive experience in software development and always takes a proactive approach to solving issues or problems. <mark>The main focus is automated testing, where he is like a fish in water</mark>, so he is always a professional who sees the situation broadly and can build reliable solutions for a long time. I would also like to note his leadership skills and team player ability. I hope we will work together again in the future.</p>
-												<figcaption class="rec-who"><span class="rec-av" style="background:#ff7a59">YS</span><span><span class="rec-name">Yevhenii Skubach</span><span class="rec-meta">AI Automation &amp; Technical Delivery Lead · Managed Sviatoslav directly · Jan 2024</span></span></figcaption>
+												<figcaption class="rec-who"><img class="rec-av" src="static/images/recommenders/yevhenii-skubach.jpg" alt="Yevhenii Skubach" width="56" height="56" loading="lazy" decoding="async" /><span><span class="rec-name">Yevhenii Skubach</span><span class="rec-meta">AI Automation &amp; Technical Delivery Lead · Managed Sviatoslav directly · Jan 2024</span></span></figcaption>
 											</figure>
 											<figure class="rec-slide" aria-roledescription="slide" aria-label="4 of 20">
-												<blockquote class="rec-quote"><span class="q">“</span>Steady performance, careful implementation.<span class="q">”</span></blockquote>
+												<blockquote class="rec-quote">Steady performance, careful implementation.</blockquote>
 												<p class="rec-text">Enjoyed working with Sviatoslav on API test automation. <mark>Steady performance, careful implementation</mark>. Super job!</p>
-												<figcaption class="rec-who"><span class="rec-av" style="background:#f5b800">VZ</span><span><span class="rec-name">Vladimir Zaytsev</span><span class="rec-meta">Software Engineer at 24 Exchange Bermuda LTD · Managed Sviatoslav directly · Jan 2024</span></span></figcaption>
+												<figcaption class="rec-who"><img class="rec-av" src="static/images/recommenders/vladimir-zaytsev.jpg" alt="Vladimir Zaytsev" width="56" height="56" loading="lazy" decoding="async" /><span><span class="rec-name">Vladimir Zaytsev</span><span class="rec-meta">Software Engineer at 24 Exchange Bermuda LTD · Managed Sviatoslav directly · Jan 2024</span></span></figcaption>
 											</figure>
 											<figure class="rec-slide" aria-roledescription="slide" aria-label="5 of 20">
-												<blockquote class="rec-quote"><span class="q">“</span>He shares his knowledge with his colleagues, clearly sets priorities.<span class="q">”</span></blockquote>
+												<blockquote class="rec-quote">He shares his knowledge with his colleagues, clearly sets priorities.</blockquote>
 												<p class="rec-text">Sviatoslav is a responsible and motivated employee. <mark>He shares his knowledge with his colleagues, clearly sets priorities</mark>, and can get out of difficult situations. He is reliable, dedicated, and so pleasure to work with.</p>
-												<figcaption class="rec-who"><span class="rec-av" style="background:#ef476f">AH</span><span><span class="rec-name">Aleksandra Hruba</span><span class="rec-meta">QA Engineer at Langate Software · Worked on the same team · Nov 2023</span></span></figcaption>
+												<figcaption class="rec-who"><img class="rec-av" src="static/images/recommenders/aleksandra-hruba.jpg" alt="Aleksandra Hruba" width="56" height="56" loading="lazy" decoding="async" /><span><span class="rec-name">Aleksandra Hruba</span><span class="rec-meta">QA Engineer at Langate Software · Worked on the same team · Nov 2023</span></span></figcaption>
 											</figure>
 											<figure class="rec-slide" aria-roledescription="slide" aria-label="6 of 20">
-												<blockquote class="rec-quote"><span class="q">“</span>Exceptional knowledge in QA and test automation.<span class="q">”</span></blockquote>
+												<blockquote class="rec-quote">Exceptional knowledge in QA and test automation.</blockquote>
 												<p class="rec-text">Sviatoslav possesses <mark>exceptional knowledge in QA and test automation</mark>, with the ability to communicate technical details clearly and facilitate collaboration between teams. He consistently meets deadlines and contributes positively to the team. Pleasure working with him 💻 🙌</p>
-												<figcaption class="rec-who"><span class="rec-av" style="background:#118ab2">YM</span><span><span class="rec-name">Yuliya Melnyk</span><span class="rec-meta">Software Development Engineer in Test · Worked on the same team · Oct 2023</span></span></figcaption>
+												<figcaption class="rec-who"><img class="rec-av" src="static/images/recommenders/yuliya-melnyk.jpg" alt="Yuliya Melnyk" width="56" height="56" loading="lazy" decoding="async" /><span><span class="rec-name">Yuliya Melnyk</span><span class="rec-meta">Software Development Engineer in Test · Worked on the same team · Oct 2023</span></span></figcaption>
 											</figure>
 											<figure class="rec-slide" aria-roledescription="slide" aria-label="7 of 20">
-												<blockquote class="rec-quote"><span class="q">“</span>A seniority-level specialist who can take responsibility for the project quality.<span class="q">”</span></blockquote>
+												<blockquote class="rec-quote">A seniority-level specialist who can take responsibility for the project quality.</blockquote>
 												<p class="rec-text">I have been working with Sviatoslav for more than 1 year. In our teamwork, Sviatoslav was a great specialist and an easy-going person. Whenever I asked for help he was ready to give a hand. I&#x27;d recommend Sviatoslav as <mark>a seniority-level specialist who can take responsibility for the project quality</mark>. Thanks for being a good teammate!</p>
-												<figcaption class="rec-who"><span class="rec-av" style="background:#9b5de5">PP</span><span><span class="rec-name">Pavlo Palamarchuk</span><span class="rec-meta">Senior Quality Assurance Automation Engineer · Worked on the same team · Dec 2022</span></span></figcaption>
+												<figcaption class="rec-who"><img class="rec-av" src="static/images/recommenders/pavlo-palamarchuk.jpg" alt="Pavlo Palamarchuk" width="56" height="56" loading="lazy" decoding="async" /><span><span class="rec-name">Pavlo Palamarchuk</span><span class="rec-meta">Senior Quality Assurance Automation Engineer · Worked on the same team · Dec 2022</span></span></figcaption>
 											</figure>
 											<figure class="rec-slide" aria-roledescription="slide" aria-label="8 of 20">
-												<blockquote class="rec-quote"><span class="q">“</span>Works with a high level of ownership.<span class="q">”</span></blockquote>
+												<blockquote class="rec-quote">Works with a high level of ownership.</blockquote>
 												<p class="rec-text">I was working with Sviatoslav during one project. He is great team player, always clear and positive. Sviatoslav <mark>works with a high level of ownership</mark>, and always ready to give a hand. It&#x27;s a pleasure to have a such colleague.</p>
-												<figcaption class="rec-who"><span class="rec-av" style="background:#06d6a0">VA</span><span><span class="rec-name">Valeriy Artyukhov</span><span class="rec-meta">Project Manager, EPAM Systems · Managed Sviatoslav directly · Oct 2021</span></span></figcaption>
+												<figcaption class="rec-who"><img class="rec-av" src="static/images/recommenders/valeriy-artyukhov.jpg" alt="Valeriy Artyukhov" width="56" height="56" loading="lazy" decoding="async" /><span><span class="rec-name">Valeriy Artyukhov</span><span class="rec-meta">Project Manager, EPAM Systems · Managed Sviatoslav directly · Oct 2021</span></span></figcaption>
 											</figure>
 											<figure class="rec-slide" aria-roledescription="slide" aria-label="9 of 20">
-												<blockquote class="rec-quote"><span class="q">“</span>Strong knowledge in web and mobile testing.<span class="q">”</span></blockquote>
+												<blockquote class="rec-quote">Strong knowledge in web and mobile testing.</blockquote>
 												<p class="rec-text">I have worked with Sviatoslav on several projects. Good and reliable teammate, positive and communicative. Responsible and ready for help. Has <mark>strong knowledge in web and mobile testing</mark>. Not affraid of hard cases. Great Python enthusiast. Open to new technologies. I will be glad to work with him once more in the future.</p>
-												<figcaption class="rec-who"><span class="rec-av" style="background:#4acaa8">TS</span><span><span class="rec-name">Taras Senenkyi</span><span class="rec-meta">ISTQB certified QA Engineer · Worked on the same team · Oct 2021</span></span></figcaption>
+												<figcaption class="rec-who"><img class="rec-av" src="static/images/recommenders/taras-senenkyi.jpg" alt="Taras Senenkyi" width="56" height="56" loading="lazy" decoding="async" /><span><span class="rec-name">Taras Senenkyi</span><span class="rec-meta">ISTQB certified QA Engineer · Worked on the same team · Oct 2021</span></span></figcaption>
 											</figure>
 											<figure class="rec-slide" aria-roledescription="slide" aria-label="10 of 20">
-												<blockquote class="rec-quote"><span class="q">“</span>Always positive, highly motivated.<span class="q">”</span></blockquote>
+												<blockquote class="rec-quote">Always positive, highly motivated.</blockquote>
 												<p class="rec-text">I worked with Sviatoslav on one project. He is a good team player. He works with a high level of ownership, and always comes with questions. He is <mark>always positive, highly motivated</mark>. I really appreciate the time that I worked with him. Good knowledge about automatization.</p>
-												<figcaption class="rec-who"><span class="rec-av" style="background:#6c63ff">AK</span><span><span class="rec-name">Andrii Katrusha</span><span class="rec-meta">Front-End Developer · Worked on the same team · Oct 2021</span></span></figcaption>
+												<figcaption class="rec-who"><img class="rec-av" src="static/images/recommenders/andrii-katrusha.jpg" alt="Andrii Katrusha" width="56" height="56" loading="lazy" decoding="async" /><span><span class="rec-name">Andrii Katrusha</span><span class="rec-meta">Front-End Developer · Worked on the same team · Oct 2021</span></span></figcaption>
 											</figure>
 											<figure class="rec-slide" aria-roledescription="slide" aria-label="11 of 20">
-												<blockquote class="rec-quote"><span class="q">“</span>A hardworking person, and a good team player.<span class="q">”</span></blockquote>
+												<blockquote class="rec-quote">A hardworking person, and a good team player.</blockquote>
 												<p class="rec-text">I worked with Sviatoslav in many different projects for almost 2 years. He is <mark>a hardworking person, and a good team player</mark>. He works with a high level of ownership, and always comes with questions. He is always positive, highly motivated. I really appreciate the time that i worked with him.</p>
-												<figcaption class="rec-who"><span class="rec-av" style="background:#ff7a59">SV</span><span><span class="rec-name">Selin Varwig</span><span class="rec-meta">Senior Software Engineer · Worked on the same team · Apr 2021</span></span></figcaption>
+												<figcaption class="rec-who"><img class="rec-av" src="static/images/recommenders/selin-varwig.jpg" alt="Selin Varwig" width="56" height="56" loading="lazy" decoding="async" /><span><span class="rec-name">Selin Varwig</span><span class="rec-meta">Senior Software Engineer · Worked on the same team · Apr 2021</span></span></figcaption>
 											</figure>
 											<figure class="rec-slide" aria-roledescription="slide" aria-label="12 of 20">
-												<blockquote class="rec-quote"><span class="q">“</span>Always willing to jump in and help with any situation.<span class="q">”</span></blockquote>
+												<blockquote class="rec-quote">Always willing to jump in and help with any situation.</blockquote>
 												<p class="rec-text">Sviatoslav is a great team player, <mark>always willing to jump in and help with any situation</mark>. He shows a high level of team spirit, he cooperates with his team members to get the job done. He works well with others and contributes to the success of the team on a regular basis. All in all, Sviatoslav is a great team member to have on board and support the team to be successful.</p>
-												<figcaption class="rec-who"><span class="rec-av" style="background:#f5b800">TR</span><span><span class="rec-name">Thiago Ribeiro</span><span class="rec-meta">Engineering Manager at GetYourGuide · Managed Sviatoslav directly · Apr 2021</span></span></figcaption>
+												<figcaption class="rec-who"><img class="rec-av" src="static/images/recommenders/thiago-ribeiro.jpg" alt="Thiago Ribeiro" width="56" height="56" loading="lazy" decoding="async" /><span><span class="rec-name">Thiago Ribeiro</span><span class="rec-meta">Engineering Manager at GetYourGuide · Managed Sviatoslav directly · Apr 2021</span></span></figcaption>
 											</figure>
 											<figure class="rec-slide" aria-roledescription="slide" aria-label="13 of 20">
-												<blockquote class="rec-quote"><span class="q">“</span>He naturally cares about the projects and has a strong desire to make things better.<span class="q">”</span></blockquote>
+												<blockquote class="rec-quote">He naturally cares about the projects and has a strong desire to make things better.</blockquote>
 												<p class="rec-text">I can say that it was a real pleasure to work with Sviatoslav. We created a good connection. I am grateful to have had his cooperation in all the projects we worked on. <mark>He naturally cares about the projects and has a strong desire to make things better</mark>. He is incredible!</p>
-												<figcaption class="rec-who"><span class="rec-av" style="background:#ef476f">FL</span><span><span class="rec-name">Felipe Lima</span><span class="rec-meta">Senior Software Engineer at Circle · Worked on the same team · Apr 2021</span></span></figcaption>
+												<figcaption class="rec-who"><span class="rec-av rec-av--none" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="4.2"/><path d="M3.8 22c.6-4.6 4-7.2 8.2-7.2s7.6 2.6 8.2 7.2z"/></svg></span><span><span class="rec-name">Felipe Lima</span><span class="rec-meta">Senior Software Engineer at Circle · Worked on the same team · Apr 2021</span></span></figcaption>
 											</figure>
 											<figure class="rec-slide" aria-roledescription="slide" aria-label="14 of 20">
-												<blockquote class="rec-quote"><span class="q">“</span>Always take the extra time to think through issues and suggest solutions.<span class="q">”</span></blockquote>
+												<blockquote class="rec-quote">Always take the extra time to think through issues and suggest solutions.</blockquote>
 												<p class="rec-text">Sviatoslav is professional in QA field. I had the pleasure of working with him. I appreciated that Sviatoslav would <mark>always take the extra time to think through issues and suggest solutions</mark> on how we could improve. He is a great team member and was very well respected by all teams. I wouldn&#x27;t hesitate to work with him again.</p>
-												<figcaption class="rec-who"><span class="rec-av" style="background:#118ab2">AG</span><span><span class="rec-name">Abhishek Gupta</span><span class="rec-meta">SDET, 9+ years in Software Testing &amp; Automation · Worked on the same team · Apr 2021</span></span></figcaption>
+												<figcaption class="rec-who"><img class="rec-av" src="static/images/recommenders/abhishek-gupta.jpg" alt="Abhishek Gupta" width="56" height="56" loading="lazy" decoding="async" /><span><span class="rec-name">Abhishek Gupta</span><span class="rec-meta">SDET, 9+ years in Software Testing &amp; Automation · Worked on the same team · Apr 2021</span></span></figcaption>
 											</figure>
 											<figure class="rec-slide" aria-roledescription="slide" aria-label="15 of 20">
-												<blockquote class="rec-quote"><span class="q">“</span>A mature specialist with strong understanding of business.<span class="q">”</span></blockquote>
+												<blockquote class="rec-quote">A mature specialist with strong understanding of business.</blockquote>
 												<p class="rec-text">Sviatoslav is definitely <mark>a mature specialist with strong understanding of business</mark> and with highly professional approach to what he does. He has always treated his work with responsibility and accuracy. It was a big pleasure to have Sviatoslav as a colleague.</p>
-												<figcaption class="rec-who"><span class="rec-av" style="background:#9b5de5">AK</span><span><span class="rec-name">Andriana Kril</span><span class="rec-meta">Project Manager at N-iX · Worked on the same team · Mar 2021</span></span></figcaption>
+												<figcaption class="rec-who"><img class="rec-av" src="static/images/recommenders/andriana-kril.jpg" alt="Andriana Kril" width="56" height="56" loading="lazy" decoding="async" /><span><span class="rec-name">Andriana Kril</span><span class="rec-meta">Project Manager at N-iX · Worked on the same team · Mar 2021</span></span></figcaption>
 											</figure>
 											<figure class="rec-slide" aria-roledescription="slide" aria-label="16 of 20">
-												<blockquote class="rec-quote"><span class="q">“</span>Not only a terrific and precise Quality Assurance but also an inspiring person.<span class="q">”</span></blockquote>
+												<blockquote class="rec-quote">Not only a terrific and precise Quality Assurance but also an inspiring person.</blockquote>
 												<p class="rec-text">Sviatoslav is <mark>not only a terrific and precise Quality Assurance but also an inspiring person</mark>. Strong, knowledgeable and responsible Quality Assurance. Has an easiness to build interpersonal relations with others. Energetic and broad-minded Quality Assurance - that&#x27;s him! Detail oriented team player. Sviatoslav worked far beyond the call of duty. He is an absolutely extraordinary individual.</p>
-												<figcaption class="rec-who"><span class="rec-av" style="background:#06d6a0">RP</span><span><span class="rec-name">Roman Pavliv</span><span class="rec-meta">Full Stack Developer · Worked on the same team · Jan 2020</span></span></figcaption>
+												<figcaption class="rec-who"><span class="rec-av rec-av--none" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="4.2"/><path d="M3.8 22c.6-4.6 4-7.2 8.2-7.2s7.6 2.6 8.2 7.2z"/></svg></span><span><span class="rec-name">Roman Pavliv</span><span class="rec-meta">Full Stack Developer · Worked on the same team · Jan 2020</span></span></figcaption>
 											</figure>
 											<figure class="rec-slide" aria-roledescription="slide" aria-label="17 of 20">
-												<blockquote class="rec-quote"><span class="q">“</span>Always interested in solving non-trivial tasks and has bright leadership skills.<span class="q">”</span></blockquote>
+												<blockquote class="rec-quote">Always interested in solving non-trivial tasks and has bright leadership skills.</blockquote>
 												<p class="rec-text">Sviatoslav is a persistent and result oriented person. <mark>Always interested in solving non-trivial tasks and has bright leadership skills</mark></p>
-												<figcaption class="rec-who"><span class="rec-av" style="background:#4acaa8">MS</span><span><span class="rec-name">Mariana Shevchyk</span><span class="rec-meta">CHRO at Indeema · Worked on the same team · Jan 2020</span></span></figcaption>
+												<figcaption class="rec-who"><span class="rec-av rec-av--none" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="4.2"/><path d="M3.8 22c.6-4.6 4-7.2 8.2-7.2s7.6 2.6 8.2 7.2z"/></svg></span><span><span class="rec-name">Mariana Shevchyk</span><span class="rec-meta">CHRO at Indeema · Worked on the same team · Jan 2020</span></span></figcaption>
 											</figure>
 											<figure class="rec-slide" aria-roledescription="slide" aria-label="18 of 20">
-												<blockquote class="rec-quote"><span class="q">“</span>Quality assurance both from technical and business perspective.<span class="q">”</span></blockquote>
+												<blockquote class="rec-quote">Quality assurance both from technical and business perspective.</blockquote>
 												<p class="rec-text">Sviat is a highly responsible pro. He&#x27;s great at analyzing information and providing <mark>quality assurance both from technical and business perspective</mark>. He&#x27;s very easy to work with and always strives to improve his skillset. I do think that he&#x27;s a great professional as well as awesome guy.</p>
-												<figcaption class="rec-who"><span class="rec-av" style="background:#6c63ff">AD</span><span><span class="rec-name">Anastasiia Dvoretska</span><span class="rec-meta">Senior Technical Writer · Worked on the same team · Oct 2019</span></span></figcaption>
+												<figcaption class="rec-who"><span class="rec-av rec-av--none" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="4.2"/><path d="M3.8 22c.6-4.6 4-7.2 8.2-7.2s7.6 2.6 8.2 7.2z"/></svg></span><span><span class="rec-name">Anastasiia Dvoretska</span><span class="rec-meta">Senior Technical Writer · Worked on the same team · Oct 2019</span></span></figcaption>
 											</figure>
 											<figure class="rec-slide" aria-roledescription="slide" aria-label="19 of 20">
-												<blockquote class="rec-quote"><span class="q">“</span>Highly-responsible and result-oriented.<span class="q">”</span></blockquote>
+												<blockquote class="rec-quote">Highly-responsible and result-oriented.</blockquote>
 												<p class="rec-text">Sviatoslav is <mark>highly-responsible and result-oriented</mark>. Worked with him on few projects. He propose some improvements for this projects witch was good for UX of this projects.</p>
-												<figcaption class="rec-who"><span class="rec-av" style="background:#ff7a59">VZ</span><span><span class="rec-name">Vitalii Zolotoi</span><span class="rec-meta">Full-Stack Web Engineer · Worked on the same team · Sep 2019</span></span></figcaption>
+												<figcaption class="rec-who"><span class="rec-av rec-av--none" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="4.2"/><path d="M3.8 22c.6-4.6 4-7.2 8.2-7.2s7.6 2.6 8.2 7.2z"/></svg></span><span><span class="rec-name">Vitalii Zolotoi</span><span class="rec-meta">Full-Stack Web Engineer · Worked on the same team · Sep 2019</span></span></figcaption>
 											</figure>
 											<figure class="rec-slide" aria-roledescription="slide" aria-label="20 of 20">
-												<blockquote class="rec-quote"><span class="q">“</span>Was not afraid to take responsibility.<span class="q">”</span></blockquote>
+												<blockquote class="rec-quote">Was not afraid to take responsibility.</blockquote>
 												<p class="rec-text">Sviatoslav was working with our team 18 months. It was his first job as QA Engineer. We were not expecting too much from the new team member. However, he had good theoretical knowledge, great soft skills and <mark>was not afraid to take responsibility</mark>. Good team player with nice communication skills. This is what QA should have as a must. Good job! It was a pleasure to work with you. Thanks again and good luck!</p>
-												<figcaption class="rec-who"><span class="rec-av" style="background:#f5b800">AD</span><span><span class="rec-name">Andrew Dunikowski</span><span class="rec-meta">Project Manager | Head of Dev · Worked on the same team · Aug 2019</span></span></figcaption>
+												<figcaption class="rec-who"><span class="rec-av rec-av--none" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="4.2"/><path d="M3.8 22c.6-4.6 4-7.2 8.2-7.2s7.6 2.6 8.2 7.2z"/></svg></span><span><span class="rec-name">Andrew Dunikowski</span><span class="rec-meta">Project Manager | Head of Dev · Worked on the same team · Aug 2019</span></span></figcaption>
 											</figure>
 										</div>
 										<div class="rec-foot">
@@ -657,6 +679,8 @@
 			<script src="static/assets/js/main.js"></script>
 			<script src="static/assets/js/addons.js"></script>
 			<script src="static/assets/js/recommendations.js"></script>
+			<script src="static/assets/js/theme.js"></script>
+		<script src="static/assets/js/mission.js"></script>
 			<script src="static/assets/js/resume.js"></script>
 
 	</body>
