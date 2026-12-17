@@ -62,5 +62,63 @@ html[data-theme="dark"] #footer .copyright li,
 html[data-theme="dark"] #footer a { color: #5d7084; }
 html[data-theme="dark"] #wrapper a { border-bottom-color: rgba(159, 176, 194, 0.35); }
 
-/* Theme switch in the sidebar */
-#theme-toggle { cursor: pointer; }
+/* Theme switch: pill in the sidebar corner (desktop) */
+#header .theme-switch {
+	position: absolute;
+	top: 14px;
+	right: 14px;
+	z-index: 3;
+	display: inline-flex;
+	gap: 2px;
+	padding: 3px;
+	border-radius: 2em;
+	background: rgba(255, 255, 255, 0.22);
+}
+#header .theme-switch button {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.4em;
+	height: auto;
+	min-width: 0;
+	margin: 0;
+	padding: 0.5em 0.8em;
+	border: 0;
+	border-radius: 2em;
+	background: transparent;
+	box-shadow: none;
+	color: #e8fbf5;
+	font: 700 0.62em/1 "Lato", sans-serif;
+	letter-spacing: 0;
+	text-transform: none;
+	cursor: pointer;
+	transition: background-color 0.2s ease, color 0.2s ease;
+}
+#header .theme-switch button:hover { background: rgba(255, 255, 255, 0.18); }
+#header .theme-switch button[aria-pressed="true"] { background: #fff; color: #1f9d86; }
+#header .theme-switch button:focus-visible { outline: 2px solid #fff; outline-offset: 1px; }
+#header .theme-switch svg { flex: none; }
+
+/* Tablet and phone: sun/moon button in the top bar, pill hidden */
+#titleBar .theme-icon { display: none; }
+@media screen and (max-width: 1024px) {
+	#header .theme-switch { display: none; }
+	#titleBar .theme-icon {
+		position: absolute;
+		top: 0;
+		right: 4.4em;
+		width: 44px;
+		height: 44px;
+		padding: 0;
+		margin: 0;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		border: 0;
+		border-radius: 0;
+		background: transparent;
+		box-shadow: none;
+		color: #fff;
+		cursor: pointer;
+	}
+	#titleBar .theme-icon:focus-visible { outline: 2px solid #4acaa8; outline-offset: -3px; }
+}
