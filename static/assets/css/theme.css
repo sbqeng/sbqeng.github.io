@@ -65,8 +65,8 @@ html[data-theme="dark"] #wrapper a { border-bottom-color: rgba(159, 176, 194, 0.
 /* Theme switch: pill in the sidebar corner (desktop) */
 #header .theme-switch {
 	position: absolute;
-	top: 14px;
-	right: 14px;
+	top: 10px;
+	right: 10px;
 	z-index: 3;
 	display: inline-flex;
 	gap: 2px;
@@ -77,11 +77,12 @@ html[data-theme="dark"] #wrapper a { border-bottom-color: rgba(159, 176, 194, 0.
 #header .theme-switch button {
 	display: inline-flex;
 	align-items: center;
-	gap: 0.4em;
-	height: auto;
+	justify-content: center;
+	width: 28px;
+	height: 24px;
 	min-width: 0;
 	margin: 0;
-	padding: 0.5em 0.8em;
+	padding: 0;
 	border: 0;
 	border-radius: 2em;
 	background: transparent;
@@ -96,7 +97,7 @@ html[data-theme="dark"] #wrapper a { border-bottom-color: rgba(159, 176, 194, 0.
 #header .theme-switch button:hover { background: rgba(255, 255, 255, 0.18); }
 #header .theme-switch button[aria-pressed="true"] { background: #fff; color: #1f9d86; }
 #header .theme-switch button:focus-visible { outline: 2px solid #fff; outline-offset: 1px; }
-#header .theme-switch svg { flex: none; }
+#header .theme-switch svg { flex: none; width: 14px; height: 14px; }
 
 /* Tablet and phone: sun/moon button in the top bar, pill hidden */
 #titleBar .theme-icon { display: none; }
