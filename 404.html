@@ -4,13 +4,13 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Page not found | Sviatoslav Bordovskyi</title>
+<script src="/static/assets/js/routes.js"></script>
 <script>
 /* GitHub Pages serves this file for any unknown path. Section pages (/mission, /resume, ...) are sent to the
    single-page site, which scrolls to the section. Anything else shows the message below. */
 (function () {
-	var SECTIONS = ['mission', 'things', 'accomplishments', 'resume', 'recommendations'];
-	var name = location.pathname.replace(/^\/+|\/+$/g, '').toLowerCase();
-	if (SECTIONS.indexOf(name) !== -1) location.replace('/?s=' + name);
+	var id = window.SiteRoutes && window.SiteRoutes.sectionFromPath(location.pathname);
+	if (id) location.replace('/?s=' + id);
 })();
 </script>
 <style>

@@ -10,3 +10,7 @@ tests_config.ini
 env/
 venv/
 ENV/
+
+node_modules/
+test-results/
+playwright-report/

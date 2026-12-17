@@ -1,0 +1,20 @@
+{
+  "name": "sbqeng-github-io-tests",
+  "private": true,
+  "description": "Tests for the personal website (static site on GitHub Pages)",
+  "scripts": {
+    "serve": "tsx tests/support/ghpages-server.ts",
+    "test": "npm run test:unit && npm run test:e2e",
+    "test:unit": "vitest run",
+    "test:e2e": "playwright test --trace off",
+    "test:ui": "playwright test --project=ui --trace off",
+    "test:api": "playwright test --project=api --trace off"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.63.0",
+    "@types/node": "^22.0.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.6.0",
+    "vitest": "^2.1.0"
+  }
+}
