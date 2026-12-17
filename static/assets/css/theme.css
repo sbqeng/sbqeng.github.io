@@ -127,8 +127,9 @@ html[data-theme="dark"] #wrapper a { border-bottom-color: rgba(159, 176, 194, 0.
 /* Sidebar always fits the window height: no scrollbar of its own, sizes scale with the viewport height */
 #header { scrollbar-width: none; -ms-overflow-style: none; }
 #header::-webkit-scrollbar { display: none; }
-#header > header { padding: clamp(1.4em, 5vh, 3em) 3em clamp(1em, 4vh, 3em); }
-#header > header .avatar { width: clamp(5.5em, 17vh, 8em); margin-bottom: clamp(0.7em, 3vh, 2.25em); }
+/* The top padding never goes below 54px so the photo keeps clear of the theme switch. */
+#header > header { padding: max(54px, clamp(1.4em, 5vh, 3em)) 3em clamp(1em, 4vh, 3em); }
+#header > header .avatar { width: clamp(4.5em, 15vh, 8em); margin-bottom: clamp(0.7em, 3vh, 2.25em); }
 #header > header h1 { font-size: clamp(1.4em, 3.4vh, 1.75em); }
 #header > header p { margin-top: clamp(0.4em, 1.4vh, 1em); }
 #header > nav ul li a { padding: clamp(0.45em, 1.4vh, 0.85em) 0; }

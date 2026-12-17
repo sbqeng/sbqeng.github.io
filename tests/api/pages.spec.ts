@@ -1,0 +1,68 @@
+/** HTTP answers for pages: what is served, what is a 404, and what must never be served. */
+import { test, expect } from '@playwright/test';
+import { SECTION_IDS } from '../support/sections';
+
+test.describe('pages that exist', () => {
+  for (const path of ['/', '/index.html']) {
+    test(`${path} answers 200 as HTML`, async ({ request }) => {
+      const response = await request.get(path);
+      expect(response.status()).toBe(200);
+      expect(response.headers()['content-type']).toContain('text/html');
+      expect(await response.text()).toContain('id="mission"');
+    });
+  }
+
+  test('the page contains every section', async ({ request }) => {
+    const html = await (await request.get('/')).text();
+    for (const id of SECTION_IDS) expect(html, id).toContain(`<section id="${id}"`);
+  });
+});
+
+test.describe('section addresses are redirect pages, not real files', () => {
+  for (const id of SECTION_IDS) {
+    test(`/${id} answers 404 with the redirect script`, async ({ request }) => {
+      const response = await request.get('/' + id);
+      expect(response.status()).toBe(404);
+      expect(await response.text()).toContain('routes.js');
+    });
+  }
+
+  test('a query string does not change the answer', async ({ request }) => {
+    expect((await request.get('/resume?utm_source=x')).status()).toBe(404);
+  });
+});
+
+test.describe('unknown addresses', () => {
+  for (const path of ['/definitely-not-here', '/resume/extra', '/index', '/static/missing.css', '/%00', '/%', '/%E0%A4%A', '/a/b/c/d']) {
+    test(`${path} answers 404 with the custom page`, async ({ request }) => {
+      const response = await request.get(path);
+      expect(response.status()).toBe(404);
+      expect(await response.text()).toContain('Back to the website');
+    });
+  }
+
+  test('the 404 page itself does not redirect unknown names', async ({ request }) => {
+    const html = await (await request.get('/nope')).text();
+    expect(html).toContain('<h1>404</h1>');
+  });
+});
+
+// GitHub Pages publishes the repository files, but never the .git folder or anything outside the repository.
+test.describe('things that must not be served', () => {
+  for (const path of ['/.git/config', '/.git/HEAD', '/../etc/passwd', '/%2e%2e/%2e%2e/etc/passwd']) {
+    test(`${path} gives nothing private`, async ({ request }) => {
+      const body = await (await request.get(path)).text();
+      expect(body).not.toContain('[core]');
+      expect(body).not.toContain('ref: refs/');
+      expect(body).not.toContain('root:x:');
+    });
+  }
+});
+
+test.describe('other HTTP methods', () => {
+  test('HEAD on the home page answers 200 with no body', async ({ request }) => {
+    const response = await request.head('/');
+    expect(response.status()).toBe(200);
+    expect((await response.body()).length).toBe(0);
+  });
+});
