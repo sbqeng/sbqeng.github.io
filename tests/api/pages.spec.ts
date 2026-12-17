@@ -33,7 +33,7 @@ test.describe('section addresses are redirect pages, not real files', () => {
 });
 
 test.describe('unknown addresses', () => {
-  for (const path of ['/definitely-not-here', '/resume/extra', '/index', '/static/missing.css', '/%00', '/a/b/c/d']) {
+  for (const path of ['/definitely-not-here', '/resume/extra', '/index', '/static/missing.css', '/%00', '/%', '/%E0%A4%A', '/a/b/c/d']) {
     test(`${path} answers 404 with the custom page`, async ({ request }) => {
       const response = await request.get(path);
       expect(response.status()).toBe(404);
@@ -60,8 +60,9 @@ test.describe('things that must not be served', () => {
 });
 
 test.describe('other HTTP methods', () => {
-  test('HEAD on the home page works without a body', async ({ request }) => {
+  test('HEAD on the home page answers 200 with no body', async ({ request }) => {
     const response = await request.head('/');
-    expect([200, 501]).toContain(response.status()); // the small local test server may not support HEAD
+    expect(response.status()).toBe(200);
+    expect((await response.body()).length).toBe(0);
   });
 });

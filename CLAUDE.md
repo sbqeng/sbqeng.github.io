@@ -20,7 +20,7 @@ Sections, in page order: `mission`, `things`, `accomplishments`, `resume`, `reco
 | `static/assets/js/` others | `main.js` (template + menu scrolling), `addons.js` (address handling), `theme.js`, `mission.js`, `recommendations.js`, `resume.js` |
 | `tests/unit`, `tests/ui`, `tests/api` | Vitest unit tests, Playwright browser tests, Playwright HTTP tests |
 | `tests/support/` | Shared test helpers and the GitHub-Pages-like test server |
-| `server.py`, `templates/` | Old Flask leftovers, not used by the live site |
+| `server.py`, `templates/` | Flask helper for local development (see README); GitHub Pages does not run it. `templates/sviatoslav.html` is a plain example page for testing. Note: `server.py` renders `index.html` from `templates/`, but `index.html` now lives at the repo root, so check this before relying on it |
 
 ## How addresses work (important)
 

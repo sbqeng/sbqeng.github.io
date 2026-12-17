@@ -32,7 +32,16 @@
 				dots[current].classList.add('on');
 				dots[current].setAttribute('aria-current', 'true');
 			},
-			onPlayState: function (isPlaying) { hero.classList.toggle('paused', !isPlaying); }
+			// On resume the timer starts over, so the progress bar starts over too.
+			onPlayState: function (isPlaying) {
+				hero.classList.toggle('paused', !isPlaying);
+				if (!isPlaying) return;
+				var activeDot = hero.querySelector('.hero-dots button.on');
+				if (!activeDot) return;
+				activeDot.classList.remove('on');
+				void activeDot.offsetWidth; // lets the progress animation start again
+				activeDot.classList.add('on');
+			}
 		});
 
 		onClickShow(dots, rotator);

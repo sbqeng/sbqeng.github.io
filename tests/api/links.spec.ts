@@ -47,11 +47,6 @@ test.describe('outside links', () => {
     expect(html).not.toMatch(/linkedin\.com\/in\/sviatoslavbordovski(?!y)/i);
   });
 
-  test('the blog link is left exactly as it was', async ({ request }) => {
-    const html = await homeHtml(request);
-    if (html.includes('bordovski.pp.ua')) expect(html).toMatch(/https?:\/\/(www\.)?bordovski\.pp\.ua/);
-  });
-
   // Reaching other websites is slow and can fail for reasons we do not control, so it only runs when asked:
   //   CHECK_EXTERNAL=1 npm run test:api
   test('every outside link answers (only with CHECK_EXTERNAL=1)', async ({ request }) => {

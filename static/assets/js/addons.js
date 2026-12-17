@@ -2,7 +2,7 @@
    GitHub Pages has no server routing, so 404.html sends a direct visit to "/?s=<name>" and this script
    scrolls to that section and shows the clean URL again. */
 (function () {
-	var R = window.SiteRoutes;
+	var routes = window.SiteRoutes;
 
 	function go(id) {
 		var link = document.querySelector('#nav a[href="#' + id + '"]');
@@ -13,16 +13,15 @@
 	}
 
 	function route() {
-		var id = R.sectionFromLocation(location.search, location.hash);
+		var id = routes.sectionFromLocation(location.search, location.hash);
 		if (!id) return;
-		if (id === 'mission' && !location.search && !location.hash) return;
 		go(id);
 	}
 
 	// Old-style links such as /#resume keep working and get the clean URL.
 	window.addEventListener('hashchange', function () {
-		var id = R.sectionFromLocation('', location.hash);
-		if (id) history.replaceState(null, '', R.pathFor(id));
+		var id = routes.sectionFromLocation('', location.hash);
+		if (id) history.replaceState(null, '', routes.pathFor(id));
 	});
 
 	if (document.readyState === 'complete') route();

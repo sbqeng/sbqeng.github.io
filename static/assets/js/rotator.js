@@ -28,6 +28,7 @@
 	 * options.delay      milliseconds each item stays visible
 	 * options.area       element that pauses the rotation on hover and keyboard focus
 	 * options.watch      element that must be on screen for the rotation to run
+ * options.threshold  share of `watch` that must be visible (0 to 1, default 0 = any part)
 	 * options.show(i)    draws item i
 	 * options.onPlayState(isPlaying)  optional, called whenever the rotation pauses or resumes
 	 *
@@ -70,7 +71,7 @@
 			new IntersectionObserver(function (entries) {
 				onScreen = entries[0].isIntersecting;
 				schedule();
-			}, { threshold: 0.25 }).observe(options.watch);
+			}, { threshold: options.threshold || 0 }).observe(options.watch);
 		}
 
 		show(0);

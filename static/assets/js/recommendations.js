@@ -54,7 +54,7 @@
 	}
 
 	rotator = SiteRotator.create({
-		count: total, delay: DELAY_MS, area: card, watch: section,
+		count: total, delay: DELAY_MS, area: card, watch: section, threshold: 0.25,
 		show: showSlide, onPlayState: showPlayState
 	});
 

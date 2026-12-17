@@ -53,10 +53,15 @@ describe('sectionFromLocation', () => {
     expect(routes.sectionFromLocation('', 'resume')).toBe('resume');
   });
 
-  it('is exact: no partial names, no different case', () => {
+  it('is exact about names (no partial matches) but ignores letter case, like the path does', () => {
     expect(routes.sectionFromLocation('?s=res', '')).toBeNull();
     expect(routes.sectionFromLocation('?s=resumes', '')).toBeNull();
-    expect(routes.sectionFromLocation('?s=RESUME', '')).toBeNull();
+    expect(routes.sectionFromLocation('?s=RESUME', '')).toBe('resume');
+    expect(routes.sectionFromLocation('', '#Resume')).toBe('resume');
+  });
+
+  it('decodes percent codes in the hash the same way as in ?s=', () => {
+    expect(routes.sectionFromLocation('', '#%72esume')).toBe('resume');
   });
 
   it.each([
