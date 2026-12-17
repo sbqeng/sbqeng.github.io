@@ -40,6 +40,7 @@ CHECK_EXTERNAL=1 npm run test:api # also checks that outside links answer
 ```
 
 CI (`.github/workflows/tests.yml`) runs all of this on every pull request. Do not merge on red.
+`.github/workflows/code-review.yml` runs an automatic code review on every pull request and posts inline comments. It needs the `ANTHROPIC_API_KEY` or `CLAUDE_CODE_OAUTH_TOKEN` repository secret; without one it skips quietly. Fix or answer its findings before merging.
 
 ## Rules for the website content
 
