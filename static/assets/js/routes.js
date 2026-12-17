@@ -9,17 +9,29 @@
 	// "/resume", "/resume/", "/Resume" -> "resume". Anything else -> null.
 	function sectionFromPath(pathname) {
 		var name = String(pathname || '').replace(/^\/+|\/+$/g, '').toLowerCase();
-		return SECTIONS.indexOf(name) === -1 ? null : name;
+		return knownSection(name);
+	}
+
+	// Percent codes such as "%72esume" mean "resume". Broken codes such as "%" give null instead of an error.
+	function decode(text) {
+		try { return decodeURIComponent(text); } catch (error) { return ''; }
+	}
+
+	function knownSection(id) {
+		return SECTIONS.indexOf(id) === -1 ? null : id;
 	}
 
 	// "?s=resume" (set by 404.html) wins over "#resume". Anything unknown -> null.
 	function sectionFromLocation(search, hash) {
-		var m = /(?:^|[?&])s=([^&]*)/.exec(String(search || ''));
-		var id = m ? decodeURIComponent(m[1]) : String(hash || '').replace(/^#/, '');
-		return SECTIONS.indexOf(id) === -1 ? null : id;
+		var match = /(?:^|[?&])s=([^&]*)/.exec(String(search || ''));
+		var id = match ? decode(match[1]) : String(hash || '').replace(/^#/, '');
+		return knownSection(id);
 	}
 
-	function pathFor(id) { return '/' + id; }
+	// "resume" -> "/resume". Names that are not sections -> null.
+	function pathFor(id) {
+		return knownSection(id) ? '/' + id : null;
+	}
 
 	return { SECTIONS: SECTIONS, sectionFromPath: sectionFromPath, sectionFromLocation: sectionFromLocation, pathFor: pathFor };
 });

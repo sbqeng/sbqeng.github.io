@@ -14,7 +14,9 @@ const TYPES: Record<string, string> = {
 http.createServer((req, res) => {
   const urlPath = decodeURIComponent((req.url || '/').split('?')[0]);
   let file = path.join(ROOT, urlPath);
-  if (!file.startsWith(ROOT)) { res.writeHead(403).end(); return; }
+  const insideRepo = file.startsWith(ROOT + path.sep) || file === ROOT;
+  const isHiddenFolder = path.relative(ROOT, file).split(path.sep).some((part) => part.startsWith('.'));
+  if (!insideRepo || isHiddenFolder) { res.writeHead(404, { 'Content-Type': TYPES['.html'] }); res.end(fs.readFileSync(path.join(ROOT, '404.html'))); return; }
   if (fs.existsSync(file) && fs.statSync(file).isDirectory()) file = path.join(file, 'index.html');
   if (fs.existsSync(file) && fs.statSync(file).isFile()) {
     res.writeHead(200, { 'Content-Type': TYPES[path.extname(file)] || 'application/octet-stream' });

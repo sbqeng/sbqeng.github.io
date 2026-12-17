@@ -1,79 +1,77 @@
-// Recommendations spotlight: auto-advances every few seconds (paused on hover, focus, hidden tab,
-// off-screen and for reduced-motion users), plus arrows, dots, keyboard and swipe.
+/**
+ * Recommendations spotlight: one quote at a time, with arrows, dots, keyboard and swipe.
+ * The auto-advance and its pause rules live in rotator.js.
+ */
 (function () {
-	var root = document.getElementById('recommendations');
-	if (!root) return;
-	var slides = root.querySelectorAll('.rec-slide');
-	var dotsBox = root.querySelector('.rec-dots');
-	var counter = root.querySelector('.rec-count');
-	var total = slides.length, current = 0;
-	var DELAY = 8000, timer = null, hovering = false, focused = false, visible = true;
-	var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+	var section = document.getElementById('recommendations');
+	if (!section) return;
+
+	var DELAY_MS = 8000;
+	var SWIPE_MIN_PX = 50;
+	var slides = section.querySelectorAll('.rec-slide');
+	var dotsBox = section.querySelector('.rec-dots');
+	var counter = section.querySelector('.rec-count');
+	var card = section.querySelector('.rec-card');
+	var total = slides.length;
 	if (!total) return;
 
-	for (var i = 0; i < total; i++) {
-		var b = document.createElement('button');
-		b.type = 'button';
-		b.setAttribute('aria-label', 'Show recommendation ' + (i + 1) + ' of ' + total);
-		b.addEventListener('click', (function (n) { return function () { show(n); }; })(i));
-		dotsBox.appendChild(b);
-	}
-	var dots = dotsBox.querySelectorAll('button');
-	var card = root.querySelector('.rec-card');
+	var rotator;
+	var dots = createDots();
 
-	function pad(n) { return (n < 10 ? '0' : '') + n; }
-	function show(n) {
-		current = (n + total) % total;
+	function createDots() {
 		for (var i = 0; i < total; i++) {
-			var on = i === current;
-			slides[i].classList.toggle('is-active', on);
-			slides[i].setAttribute('aria-hidden', on ? 'false' : 'true');
-			dots[i].classList.toggle('is-active', on);
-			dots[i].setAttribute('aria-current', on ? 'true' : 'false');
+			var dot = document.createElement('button');
+			dot.type = 'button';
+			dot.setAttribute('aria-label', 'Show recommendation ' + (i + 1) + ' of ' + total);
+			dot.addEventListener('click', (function (index) { return function () { rotator.show(index); }; })(i));
+			dotsBox.appendChild(dot);
 		}
-		counter.textContent = pad(current + 1) + ' / ' + pad(total);
-		schedule();
+		return dotsBox.querySelectorAll('button');
 	}
 
-	function canPlay() { return !reduce && !hovering && !focused && visible && !document.hidden; }
-	function schedule() {
-		window.clearTimeout(timer);
-		dots[current].classList.remove('is-timing');
-		if (!canPlay()) { card.classList.add('is-paused'); return; }
-		card.classList.remove('is-paused');
-		void dots[current].offsetWidth; // restart the progress animation
-		dots[current].classList.add('is-timing');
-		timer = window.setTimeout(function () { show(current + 1); }, DELAY);
+	/** Draws slide `current` as the visible one. */
+	function showSlide(current) {
+		for (var i = 0; i < total; i++) {
+			var active = i === current;
+			slides[i].classList.toggle('is-active', active);
+			slides[i].setAttribute('aria-hidden', active ? 'false' : 'true');
+			dots[i].classList.toggle('is-active', active);
+			dots[i].classList.remove('is-timing');
+			dots[i].setAttribute('aria-current', active ? 'true' : 'false');
+		}
+		counter.textContent = SiteRotator.padTwo(current + 1) + ' / ' + SiteRotator.padTwo(total);
 	}
 
-	root.querySelector('.rec-btn.prev').addEventListener('click', function () { show(current - 1); });
-	root.querySelector('.rec-btn.next').addEventListener('click', function () { show(current + 1); });
+	/** Restarts the progress bar on the active dot while playing, freezes it while paused. */
+	function showPlayState(isPlaying) {
+		var activeDot = dots[rotator ? rotator.current() : 0];
+		card.classList.toggle('is-paused', !isPlaying);
+		activeDot.classList.remove('is-timing');
+		if (isPlaying) {
+			void activeDot.offsetWidth; // lets the animation start again
+			activeDot.classList.add('is-timing');
+		}
+	}
 
-	card.addEventListener('keydown', function (e) {
-		if (e.key === 'ArrowLeft') { show(current - 1); e.preventDefault(); }
-		if (e.key === 'ArrowRight') { show(current + 1); e.preventDefault(); }
+	rotator = SiteRotator.create({
+		count: total, delay: DELAY_MS, area: card, watch: section,
+		show: showSlide, onPlayState: showPlayState
 	});
 
-	var startX = null;
-	card.addEventListener('touchstart', function (e) { startX = e.touches[0].clientX; }, { passive: true });
-	card.addEventListener('touchend', function (e) {
-		if (startX === null) return;
-		var dx = e.changedTouches[0].clientX - startX;
-		if (Math.abs(dx) > 50) show(current + (dx < 0 ? 1 : -1));
-		startX = null;
+	section.querySelector('.rec-btn.prev').addEventListener('click', rotator.previous);
+	section.querySelector('.rec-btn.next').addEventListener('click', rotator.next);
+
+	card.addEventListener('keydown', function (event) {
+		if (event.key === 'ArrowLeft') { rotator.previous(); event.preventDefault(); }
+		if (event.key === 'ArrowRight') { rotator.next(); event.preventDefault(); }
 	});
 
-	card.addEventListener('mouseenter', function () { hovering = true; schedule(); });
-	card.addEventListener('mouseleave', function () { hovering = false; schedule(); });
-	card.addEventListener('focusin', function (e) { focused = !!(e.target.matches && e.target.matches(':focus-visible')); schedule(); });
-	card.addEventListener('focusout', function () { focused = false; schedule(); });
-	document.addEventListener('visibilitychange', schedule);
-	if ('IntersectionObserver' in window) {
-		new IntersectionObserver(function (entries) {
-			visible = entries[0].isIntersecting;
-			schedule();
-		}, { threshold: 0.25 }).observe(root);
-	}
-
-	show(0);
+	var swipeStartX = null;
+	card.addEventListener('touchstart', function (event) { swipeStartX = event.touches[0].clientX; }, { passive: true });
+	card.addEventListener('touchend', function (event) {
+		if (swipeStartX === null) return;
+		var distance = event.changedTouches[0].clientX - swipeStartX;
+		if (Math.abs(distance) > SWIPE_MIN_PX) distance < 0 ? rotator.next() : rotator.previous();
+		swipeStartX = null;
+	});
 })();

@@ -46,12 +46,12 @@ Ensure you have the following installed:
 
 ## Tests
 
+See `CLAUDE.md` for the rules. Quick start:
+
 ```bash
 npm install
 npx playwright install chromium   # once
-npm run test:unit                 # Vitest: small script logic (routes)
+npm run test:unit                 # Vitest: small script logic (routes, carousel timing)
 npm run test:e2e                  # Playwright UI + API tests against a GitHub-Pages-like local server
 BASE_URL=https://sbqeng.github.io npm run test:api   # same API checks against the live site
 ```
-
-The local server (`tests/support/ghpages-server.ts`) serves `404.html` with status 404 for unknown paths, like GitHub Pages does.
