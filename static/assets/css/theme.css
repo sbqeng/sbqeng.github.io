@@ -1,0 +1,66 @@
+/* Light (default) and dark theme. The switch lives in the sidebar and is remembered in localStorage. */
+:root {
+	--t-bg: #ffffff;
+	--t-bg-alt: #fafafa;
+	--t-fg: #888888;
+	--t-head: #3d4449;
+	--t-line: #f4f4f4;
+	--t-muted: #7f7f7f;
+	--t-accent: #4acaa8;
+	--t-accent-text: #1f9d86;
+	--t-card: #ffffff;
+	--t-card-line: #e6e9ec;
+	--t-card-shadow: 0 6px 18px rgba(15, 23, 36, 0.06);
+	--t-chip-bg: rgba(74, 202, 168, 0.12);
+	--t-chip-line: rgba(31, 157, 134, 0.35);
+	--t-chip-fg: #17795f;
+	--t-ring: #ffffff;
+	--t-hl: #2f353a;
+}
+html[data-theme="dark"] {
+	--t-bg: #0f1724;
+	--t-bg-alt: #0b121d;
+	--t-fg: #9fb0c2;
+	--t-head: #f1f5f9;
+	--t-line: rgba(255, 255, 255, 0.09);
+	--t-muted: #8a9bb0;
+	--t-accent: #4acaa8;
+	--t-accent-text: #5fe0bf;
+	--t-card: rgba(255, 255, 255, 0.04);
+	--t-card-line: rgba(255, 255, 255, 0.1);
+	--t-card-shadow: none;
+	--t-chip-bg: rgba(74, 202, 168, 0.1);
+	--t-chip-line: rgba(74, 202, 168, 0.35);
+	--t-chip-fg: #bff3e5;
+	--t-ring: #0f1724;
+	--t-hl: #ffffff;
+	color-scheme: dark;
+}
+
+/* Smooth switch, only while the class is set by theme.js */
+html.theme-fade, html.theme-fade * { transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease !important; }
+
+/* Site-wide dark overrides (the teal sidebar keeps its own colors) */
+html[data-theme="dark"] body,
+html[data-theme="dark"] #wrapper { background: var(--t-bg); }
+html[data-theme="dark"] body,
+html[data-theme="dark"] #wrapper p,
+html[data-theme="dark"] #wrapper li { color: var(--t-fg); }
+html[data-theme="dark"] #wrapper h1,
+html[data-theme="dark"] #wrapper h2,
+html[data-theme="dark"] #wrapper h3,
+html[data-theme="dark"] #wrapper h4,
+html[data-theme="dark"] #wrapper strong,
+html[data-theme="dark"] #wrapper b { color: var(--t-head); }
+html[data-theme="dark"] #wrapper header.major h2 { color: #4acaa8; }
+html[data-theme="dark"] #main > section { border-top-color: var(--t-line); }
+html[data-theme="dark"] #wrapper hr { border-bottom-color: var(--t-line); }
+html[data-theme="dark"] .features article { border-top-color: var(--t-line); }
+html[data-theme="dark"] #footer { background: var(--t-bg-alt); color: #5d7084; }
+html[data-theme="dark"] #footer .copyright,
+html[data-theme="dark"] #footer .copyright li,
+html[data-theme="dark"] #footer a { color: #5d7084; }
+html[data-theme="dark"] #wrapper a { border-bottom-color: rgba(159, 176, 194, 0.35); }
+
+/* Theme switch in the sidebar */
+#theme-toggle { cursor: pointer; }

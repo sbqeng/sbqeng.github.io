@@ -1,26 +1,5 @@
-/* Recommendations section */
-#recommendations .rec-card {
-	--rec-accent: #4acaa8;
-	position: relative;
-	overflow: hidden;
-	overflow: clip;
-	background: radial-gradient(circle at 15% 0%, #1e3a4c 0, #0f1724 55%);
-	border-radius: 18px;
-	padding: 3em 3.25em 2.5em;
-	color: #cfd8e3;
-	box-shadow: 0 20px 50px rgba(15, 23, 36, 0.35);
-}
-#recommendations .rec-card:after {
-	content: "";
-	position: absolute;
-	width: 420px;
-	height: 420px;
-	right: -140px;
-	bottom: -180px;
-	background: radial-gradient(circle, rgba(74, 202, 168, 0.35), transparent 65%);
-	pointer-events: none;
-}
-#recommendations .rec-card > * { position: relative; z-index: 1; }
+/* Recommendations: flat section that follows the site theme (light by default, dark via the switch) */
+#recommendations .rec-card { position: relative; }
 
 #recommendations .rec-top {
 	display: flex;
@@ -28,7 +7,7 @@
 	justify-content: space-between;
 	flex-wrap: wrap;
 	gap: 1em 1.5em;
-	margin-bottom: 2em;
+	margin-bottom: 2.2em;
 }
 @media screen and (min-width: 1281px) {
 	#recommendations .rec-top h3 { white-space: nowrap; }
@@ -37,48 +16,49 @@
 	font-size: 0.75em;
 	letter-spacing: 0.2em;
 	text-transform: uppercase;
-	color: var(--rec-accent);
+	color: var(--t-accent-text);
 	font-weight: 700;
 }
 #recommendations .rec-top h3 {
-	color: #fff;
+	color: var(--t-head);
 	font-size: 2em;
 	line-height: 1.15;
 	margin: 0.2em 0 0.3em;
 }
-#recommendations .rec-sub {
-	margin: 0;
-	color: #9fb0c2;
-	font-size: 0.95em;
-	line-height: 1.5;
-}
-#recommendations .rec-sub a { color: #7ee8fa; border-bottom-color: rgba(126, 232, 250, 0.4); }
-#recommendations .rec-sub b {
-	background: linear-gradient(90deg, #4acaa8, #7ee8fa);
-	-webkit-background-clip: text;
-	background-clip: text;
-	color: transparent;
-}
+#recommendations .rec-sub { margin: 0; color: var(--t-muted); font-size: 0.95em; line-height: 1.5; }
+#recommendations .rec-sub a { color: var(--t-accent-text); border-bottom-color: var(--t-chip-line); }
+#recommendations .rec-sub b { color: var(--t-accent-text); }
 
-#recommendations .rec-stack { display: flex; flex: 0 0 auto; }
-#recommendations .rec-stack span {
-	width: 3em;
-	height: 3em;
+/* Photo stack */
+#recommendations .rec-stack { display: flex; align-items: center; flex: 0 0 auto; }
+#recommendations .rec-st, #recommendations .rec-more {
+	width: 2.3em;
+	height: 2.3em;
 	box-sizing: border-box;
-	margin-left: -0.7em;
-	border: 3px solid #0f1724;
+	margin-left: -0.75em;
+	border: 3px solid var(--t-ring);
 	border-radius: 50%;
+	object-fit: cover;
+	background: #dfe5ea;
+	display: block;
+}
+#recommendations .rec-stack > :first-child { margin-left: 0; }
+#recommendations .rec-more {
 	display: inline-flex;
 	align-items: center;
 	justify-content: center;
-	color: #fff;
-	font-size: 0.7em;
+	background: var(--t-head);
+	color: var(--t-bg);
+	font-size: 0.72em;
 	font-weight: 700;
 	line-height: 1;
+	width: 3.2em;
+	height: 3.2em;
+	margin-left: -0.95em;
 }
-#recommendations .rec-stack span:first-child { margin-left: 0; }
+html[data-theme="dark"] #recommendations .rec-more { background: #e7edf3; color: #0f1724; }
 
-/* Slides are stacked in one grid cell so the card keeps the height of the longest one */
+/* Slides are stacked in one grid cell so the section keeps the height of the longest one */
 #recommendations .rec-slides { display: grid; }
 #recommendations .rec-slide {
 	grid-area: 1 / 1;
@@ -86,7 +66,7 @@
 	opacity: 0;
 	visibility: hidden;
 	transform: translateY(8px);
-	transition: opacity 0.35s ease, transform 0.35s ease, visibility 0s linear 0.35s;
+	transition: opacity 0.4s ease, transform 0.4s ease, visibility 0s linear 0.4s;
 	display: flex;
 	flex-direction: column;
 }
@@ -94,109 +74,141 @@
 	opacity: 1;
 	visibility: visible;
 	transform: none;
-	transition: opacity 0.35s ease, transform 0.35s ease;
+	transition: opacity 0.4s ease, transform 0.4s ease;
 }
+
+/* Pull quote: one opening mark on top and a softer modern serif */
 #recommendations .rec-quote {
-	font-family: Georgia, "Times New Roman", serif;
-	font-size: 2.3em;
-	line-height: 1.25;
-	color: #fff;
-	margin: 0 0 0.6em;
+	font-family: "Fraunces", Georgia, serif;
+	font-weight: 500;
+	font-size: 1.9em;
+	line-height: 1.3;
+	letter-spacing: -0.005em;
+	color: var(--t-head);
+	margin: 0 0 0.75em;
 	padding: 0;
 	border: 0;
 	font-style: normal;
 }
-#recommendations .rec-quote .q {
-	color: var(--rec-accent);
-	font-size: 1.4em;
-	line-height: 0;
-	vertical-align: -0.3em;
+#recommendations .rec-quote:before {
+	content: "";
+	display: block;
+	width: 1.5em;
+	height: 1.5em;
+	margin: 0 0 0.35em;
+	background: var(--t-accent);
+	-webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 17h3l2-4V7H5v6h3l-2 4zm8 0h3l2-4V7h-6v6h3l-2 4z'/%3E%3C/svg%3E") no-repeat center / contain;
+	mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 17h3l2-4V7H5v6h3l-2 4zm8 0h3l2-4V7h-6v6h3l-2 4z'/%3E%3C/svg%3E") no-repeat center / contain;
 }
 #recommendations .rec-text {
 	font-size: 0.95em;
 	line-height: 1.75;
-	color: #9fb0c2;
+	color: var(--t-fg);
 	max-width: 44em;
 	margin: 0 0 1.75em;
 }
-#recommendations .rec-text mark { background: none; color: #fff; font-weight: 700; }
+#recommendations .rec-text mark { background: none; color: var(--t-hl); font-weight: 700; }
 
 #recommendations .rec-who { display: flex; align-items: center; gap: 0.9em; }
 #recommendations .rec-av {
-	flex: 0 0 3em;
-	width: 3em;
-	height: 3em;
+	flex: 0 0 3.2em;
+	width: 3.2em;
+	height: 3.2em;
 	border-radius: 50%;
-	color: #fff;
+	object-fit: cover;
+	display: block;
+	background: #dfe5ea;
+	box-shadow: 0 0 0 3px var(--t-bg), 0 0 0 5px rgba(74, 202, 168, 0.55);
+}
+#recommendations .rec-av--none {
 	display: flex;
 	align-items: center;
 	justify-content: center;
-	font-weight: 700;
-	box-shadow: 0 0 0 4px rgba(74, 202, 168, 0.25);
+	color: #fff;
+	background: linear-gradient(160deg, #8fb7ad, #5f8f86);
+	overflow: hidden;
 }
-#recommendations .rec-name { color: #fff; font-weight: 700; line-height: 1.4; }
+#recommendations .rec-av--none svg { width: 72%; height: 72%; fill: currentColor; margin-top: 12%; }
+#recommendations .rec-name { color: var(--t-head); font-weight: 700; line-height: 1.4; }
 #recommendations .rec-name, #recommendations .rec-meta { display: block; }
-#recommendations .rec-meta { font-size: 0.8em; color: #7f93a8; line-height: 1.5; }
+#recommendations .rec-meta { font-size: 0.8em; color: var(--t-muted); line-height: 1.5; }
 
 #recommendations .rec-foot {
 	display: flex;
 	align-items: center;
 	justify-content: flex-end;
 	gap: 1em;
-	margin-top: 1.75em;
+	margin-top: 1.9em;
 }
 #recommendations .rec-dots { display: flex; flex-wrap: wrap; gap: 0.35em; margin-right: auto; }
 #recommendations .rec-dots button {
+	position: relative;
+	overflow: hidden;
 	width: 0.55em;
 	height: 0.55em;
 	min-width: 0;
 	padding: 0;
 	border: 0;
-	border-radius: 50%;
-	background: rgba(255, 255, 255, 0.22);
+	border-radius: 1em;
+	background: var(--t-card-line);
 	box-shadow: none;
 	cursor: pointer;
 	transition: width 0.25s ease, background 0.25s ease;
 	line-height: 0;
 }
-#recommendations .rec-dots button.is-active { background: var(--rec-accent); width: 1.5em; border-radius: 1em; }
-#recommendations .rec-count { color: #7f93a8; font-size: 0.85em; white-space: nowrap; }
+html[data-theme="dark"] #recommendations .rec-dots button { background: rgba(255, 255, 255, 0.2); }
+#recommendations .rec-dots button.is-active { width: 2em; background: rgba(74, 202, 168, 0.3); }
+#recommendations .rec-dots button.is-active:after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	background: var(--t-accent);
+	transform-origin: left center;
+	transform: scaleX(1);
+}
+#recommendations .rec-dots button.is-timing:after { animation: rec-fill 8s linear forwards; }
+#recommendations .rec-card.is-paused .rec-dots button.is-active:after { animation: none; transform: scaleX(1); }
+@keyframes rec-fill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+#recommendations .rec-count { color: var(--t-muted); font-size: 0.85em; white-space: nowrap; }
 #recommendations .rec-btn {
 	width: 2.8em;
 	height: 2.8em;
 	min-width: 0;
 	padding: 0;
 	border-radius: 50%;
-	border: 1px solid rgba(255, 255, 255, 0.25);
+	border: 1px solid var(--t-card-line);
 	background: transparent;
 	box-shadow: none;
-	color: #fff;
-	font-size: 1.15em;
+	color: var(--t-head);
+	font-size: 1.1em;
 	line-height: 1;
 	display: inline-flex;
 	align-items: center;
 	justify-content: center;
 	cursor: pointer;
-	transition: background 0.2s ease, transform 0.2s ease;
+	transition: background 0.2s ease, transform 0.2s ease, border-color 0.2s ease;
 }
-#recommendations .rec-btn:hover { background: rgba(255, 255, 255, 0.1); transform: translateY(-1px); }
-#recommendations .rec-btn.next { background: var(--rec-accent); border-color: var(--rec-accent); color: #0f1724; }
+html[data-theme="dark"] #recommendations .rec-btn { border-color: rgba(255, 255, 255, 0.25); }
+#recommendations .rec-btn:hover { border-color: var(--t-accent); transform: translateY(-1px); }
+#recommendations .rec-btn.next { background: var(--t-accent); border-color: var(--t-accent); color: #0f1724; }
 #recommendations .rec-btn.next:hover { background: #5fd9b8; }
-#recommendations .rec-btn:focus-visible, #recommendations .rec-dots button:focus-visible { outline: 2px solid #7ee8fa; outline-offset: 2px; }
+#recommendations .rec-btn:focus-visible, #recommendations .rec-dots button:focus-visible { outline: 2px solid var(--t-accent-text); outline-offset: 2px; }
 
 @media screen and (max-width: 736px) {
-	#recommendations .rec-card { padding: 2em 1.5em 1.75em; border-radius: 14px; }
 	#recommendations .rec-top { flex-direction: column; align-items: flex-start; }
 	#recommendations .rec-top h3 { font-size: 1.6em; }
-	#recommendations .rec-quote { font-size: 1.6em; }
+	#recommendations .rec-quote { font-size: 1.45em; }
 	#recommendations .rec-dots { display: none; }
 	#recommendations .rec-foot { justify-content: space-between; }
 }
+@media screen and (max-width: 480px) {
+	#recommendations .rec-quote { font-size: 1.28em; }
+	#recommendations .rec-text { font-size: 0.9em; }
+	#recommendations .rec-st { width: 2.2em; height: 2.2em; }
+	#recommendations .rec-more { width: 3em; height: 3em; }
+}
 @media (prefers-reduced-motion: reduce) {
 	#recommendations .rec-slide, #recommendations .rec-slide.is-active { transition: none; transform: none; }
-}
-@media screen and (max-width: 480px) {
-	#recommendations .rec-card { padding: 1.6em 1.1em 1.5em; }
-	#recommendations .rec-quote { font-size: 1.4em; }
-	#recommendations .rec-text { font-size: 0.9em; }
+	#recommendations .rec-dots button.is-timing:after { animation: none; }
 }
