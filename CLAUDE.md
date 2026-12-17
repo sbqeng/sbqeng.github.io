@@ -83,4 +83,5 @@ Apply these in a practical way, not as a ceremony:
 
 - Show a mockup or preview before building a visual change; the owner decides.
 - One pull request per topic. Commits end with the Claude co-author lines; pull request text ends with the Claude Code line.
+- Before asking for a merge, run the `code-review` skill on the pull request and fix or answer its findings (it checks bugs and the rules in this file).
 - Develop on the branch you were given; do not push to `master` directly.
