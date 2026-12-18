@@ -29,11 +29,24 @@ def write(name: str, content: str) -> None:
 
 
 def banner() -> str:
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="880" height="150" viewBox="0 0 880 150" role="img" aria-label="sbqeng.github.io: personal site of Sviatoslav Bordovskyi">
+    chips = [("Test automation", 150), ("AI &amp; LLM quality", 160), ("High-load API testing", 190)]
+    gap = 14
+    start = (880 - (sum(w for _, w in chips) + gap * (len(chips) - 1))) / 2
+    chip_svg, x = [], start
+    for text, width in chips:
+        chip_svg.append(f'<rect x="{x:.0f}" y="128" width="{width}" height="32" rx="16" fill="#fff" fill-opacity=".22" stroke="#fff" stroke-opacity=".55"/>'
+                        f'<text x="{x + width / 2:.0f}" y="149" text-anchor="middle" {FONT} font-size="14" font-weight="600" fill="#fff">{text}</text>')
+        x += width + gap
+    flask = ('<g transform="translate(212 52)" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">'
+             '<path d="M-6 -22 h12 M-4 -22 v12 l-14 24 a5 5 0 0 0 4.4 7.5 h27.2 a5 5 0 0 0 4.4 -7.5 l-14 -24 v-12"/>'
+             '<path d="M-12 6 h24" stroke-opacity=".8"/></g>')
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="880" height="180" viewBox="0 0 880 180" role="img" aria-label="sbqeng.github.io: personal site of Sviatoslav Bordovskyi. Test automation, AI and LLM quality, high-load API testing.">
 <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff9a3c"/><stop offset=".55" stop-color="#ff5e62"/><stop offset="1" stop-color="#7b4bd8"/></linearGradient></defs>
-<rect width="880" height="150" rx="14" fill="url(#g)"/>
-<text x="440" y="70" text-anchor="middle" {FONT} font-size="40" font-weight="700" fill="#fff" textLength="400" lengthAdjust="spacingAndGlyphs">sbqeng.github.io</text>
-<text x="440" y="108" text-anchor="middle" {FONT} font-size="17" fill="#fff" textLength="560" lengthAdjust="spacingAndGlyphs">Personal site of Sviatoslav Bordovskyi. One static page, {TOTAL_CHECKS} automated checks.</text>
+<rect width="880" height="180" rx="14" fill="url(#g)"/>
+{flask}
+<text x="450" y="66" text-anchor="middle" {FONT} font-size="40" font-weight="700" fill="#fff" textLength="400" lengthAdjust="spacingAndGlyphs">sbqeng.github.io</text>
+<text x="440" y="101" text-anchor="middle" {FONT} font-size="17" fill="#fff" textLength="610" lengthAdjust="spacingAndGlyphs">Personal site of Sviatoslav Bordovskyi. One static page, {TOTAL_CHECKS} automated checks.</text>
+{"".join(chip_svg)}
 </svg>
 """
 

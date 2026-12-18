@@ -1,8 +1,6 @@
 <div align="center">
 
-<img src="assets/readme/banner.svg" alt="sbqeng.github.io: personal site of Sviatoslav Bordovskyi" width="880">
-
-Test automation, AI/LLM quality, high-load API testing.
+<img src="assets/readme/banner.svg" alt="sbqeng.github.io: personal site of Sviatoslav Bordovskyi. Test automation, AI and LLM quality, high-load API testing." width="880">
 
 [<img src="assets/readme/badge-live.svg" alt="live: sbqeng.github.io">](https://sbqeng.github.io/)
 [<img src="assets/readme/badge-tests.svg" alt="tests: 294 checks">](https://github.com/sbqeng/sbqeng.github.io/actions/workflows/tests.yml)
