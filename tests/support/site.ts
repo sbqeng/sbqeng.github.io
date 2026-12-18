@@ -1,16 +1,21 @@
 /**
- * Shared helpers for the browser tests, so each spec reads like a short story.
+ * The shared `test` for every browser test.
  *
- * - `test` is Playwright's test with one extra rule: a test fails if the page logs a JavaScript error.
- * - The small functions below answer plain questions such as "where is the Resume section on screen?".
+ * It adds two things to Playwright's own `test`:
+ *  - `home`: the page object for the whole website (see tests/pages).
+ *  - a rule that fails any test where the page logs a JavaScript error.
  */
-import { test as base, expect, type Page, type Locator } from '@playwright/test';
+import { test as base, expect } from '@playwright/test';
+import { HomePage } from '../pages/HomePage';
 
 export { expect };
 export { SECTION_IDS } from './sections';
 
-/** Same as Playwright's `test`, but every test also checks that the page did not log an error. */
-export const test = base.extend<{ pageErrors: string[] }>({
+export const test = base.extend<{ pageErrors: string[]; home: HomePage }>({
+  home: async ({ page }, use) => {
+    await use(new HomePage(page));
+  },
+
   pageErrors: [
     async ({ page }, use) => {
       const errors: string[] = [];
@@ -26,47 +31,3 @@ export const test = base.extend<{ pageErrors: string[] }>({
     { auto: true },
   ],
 });
-
-/** The side-menu link of a section. */
-export function menuLink(page: Page, sectionId: string): Locator {
-  return page.locator(`#nav a[href="#${sectionId}"]`);
-}
-
-/** How far the first thing in a section (its heading) is from the top of the window, in pixels. */
-export async function contentTop(page: Page, sectionId: string): Promise<number> {
-  return page.locator(`#${sectionId} .container > :first-child`).evaluate((el) => Math.round(el.getBoundingClientRect().top));
-}
-
-/** How far the page is scrolled down. */
-export async function scrolledDown(page: Page): Promise<number> {
-  return page.evaluate(() => Math.round(window.scrollY));
-}
-
-/** Opens the home page and waits until the page scripts have started. */
-export async function openHome(page: Page): Promise<void> {
-  await page.goto('/');
-  await page.waitForLoadState('load');
-}
-
-/** Scrolls an element into view so carousels (which pause when off-screen) start running. */
-export async function bringIntoView(locator: Locator): Promise<void> {
-  await locator.scrollIntoViewIfNeeded();
-}
-
-/**
- * Waits until the browser has reported that an element is on screen (or off screen).
- * Carousels pause when off-screen; the browser tells them asynchronously, so tests must wait for that report.
- */
-export async function waitForVisibility(page: Page, selector: string, visible: boolean): Promise<void> {
-  await page.evaluate(
-    ([css, wanted]) =>
-      new Promise<void>((resolve) => {
-        const element = document.querySelector(css as string)!;
-        const observer = new IntersectionObserver((entries) => {
-          if (entries[0].isIntersecting === wanted) { observer.disconnect(); resolve(); }
-        }, { threshold: 0.25 });
-        observer.observe(element);
-      }),
-    [selector, visible] as const,
-  );
-}

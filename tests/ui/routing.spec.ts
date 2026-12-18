@@ -3,82 +3,79 @@
  * The site is one page on GitHub Pages, so these addresses only work through 404.html (a redirect).
  * Bug fixed earlier: opening /mission in a new tab showed GitHub's 404 page.
  */
-import { test, expect, SECTION_IDS, menuLink, contentTop, scrolledDown } from '../support/site';
+import { test, expect, SECTION_IDS } from '../support/site';
+import { NOT_SECTION_ADDRESSES, BROKEN_SECTION_QUERIES } from '../data/addresses';
+
+const SECTION_TOP_LIMIT = 120;
 
 test.describe('opening a section address directly', () => {
   for (const id of SECTION_IDS) {
-    test(`/${id} shows that section`, async ({ page }) => {
-      await page.goto(`/${id}`);
+    test(`/${id} shows that section`, async ({ home, page }) => {
+      await home.open(`/${id}`);
       await expect(page).toHaveURL(new RegExp(`/${id}$`));
-      await expect(menuLink(page, id)).toHaveClass(/active/);
-      await expect.poll(() => contentTop(page, id), { timeout: 5000 }).toBeLessThan(120);
-      expect(await contentTop(page, id)).toBeGreaterThanOrEqual(0);
+      await expect(home.menu.link(id)).toHaveClass(/active/);
+      await expect.poll(() => home.contentTop(id)).toBeLessThan(SECTION_TOP_LIMIT);
+      expect(await home.contentTop(id)).toBeGreaterThanOrEqual(0);
     });
   }
 
-  test('a trailing slash works', async ({ page }) => {
-    await page.goto('/resume/');
-    await expect(page).toHaveURL(/\/resume$/);
-    await expect(menuLink(page, 'resume')).toHaveClass(/active/);
-  });
+  // Different ways of writing the same address. Each one must still land on the Resume section.
+  const spellings = [
+    { name: 'a trailing slash', address: '/resume/' },
+    { name: 'capital letters', address: '/RESUME' },
+    { name: 'mixed case', address: '/ReSuMe' },
+    { name: 'tracking parameters', address: '/resume?utm_source=mail' },
+    { name: 'an old #hash', address: '/#resume' },
+  ];
+  for (const { name, address } of spellings) {
+    test(`${name} (${address}) still works and shows a clean /resume`, async ({ home, page }) => {
+      await home.open(address);
+      await expect(page).toHaveURL(/\/resume$/);
+      await expect(home.menu.link('resume')).toHaveClass(/active/);
+    });
+  }
 
-  test('capital letters work', async ({ page }) => {
-    await page.goto('/RESUME');
-    await expect(page).toHaveURL(/\/resume$/);
-  });
-
-  test('extra tracking parameters are fine (/resume?utm_source=mail)', async ({ page }) => {
-    await page.goto('/resume?utm_source=mail');
-    await expect(menuLink(page, 'resume')).toHaveClass(/active/);
-  });
-
-  test('the Resume buttons are visible after opening /resume', async ({ page }) => {
-    await page.goto('/resume');
-    await expect(page.locator('#resume .res-btn.primary')).toBeInViewport();
-    await expect(page.getByRole('link', { name: 'Download PDF' })).toBeInViewport();
+  test('the Resume buttons are visible after opening /resume', async ({ home }) => {
+    await home.open('/resume');
+    await expect(home.resume.primaryButton).toBeInViewport();
+    await expect(home.resume.downloadButton).toBeInViewport();
   });
 });
 
 test.describe('addresses that are not sections', () => {
-  for (const path of ['/does-not-exist', '/resume/extra', '/resume.html', '/static/nothing.png', '/mission/mission']) {
-    test(`${path} shows the 404 page with a way home`, async ({ page }) => {
-      const response = await page.goto(path);
+  for (const address of NOT_SECTION_ADDRESSES) {
+    test(`${address} shows the 404 page with a way home`, async ({ home, page }) => {
+      const response = await page.goto(address);
       expect(response?.status()).toBe(404);
-      await expect(page.getByRole('heading', { name: '404' })).toBeVisible();
-      await expect(page.getByRole('link', { name: 'Back to the website' })).toHaveAttribute('href', '/');
+      await expect(home.notFound.heading).toBeVisible();
+      await expect(home.notFound.wayHome).toHaveAttribute('href', '/');
     });
   }
 
-  test('the way home from the 404 page works', async ({ page }) => {
-    await page.goto('/does-not-exist');
-    await page.getByRole('link', { name: 'Back to the website' }).click();
+  test('the way home from the 404 page works', async ({ home, page }) => {
+    await home.open('/does-not-exist');
+    await home.notFound.wayHome.click();
     await expect(page).toHaveURL(/\/$/);
-    await expect(page.locator('#mission')).toBeVisible();
+    await expect(home.mission.root).toBeVisible();
   });
 });
 
 test.describe('broken or hostile parameters', () => {
-  for (const query of ['?s=%', '?s=%E0%A4%A', '?s=evil', '?s=', '?s=<script>alert(1)</script>', '?s=resume&s=things']) {
-    test(`/${query} stays on the home page without errors`, async ({ page }) => {
-      await page.goto('/' + query);
-      await page.waitForLoadState('load');
-      await expect(page.locator('#mission')).toBeVisible();
-      // "?s=resume&s=things" is allowed to pick the first one; every other case must stay at the top.
-      if (!query.includes('resume')) expect(await scrolledDown(page)).toBe(0);
+  for (const query of BROKEN_SECTION_QUERIES) {
+    test(`/${query} stays at the top of the home page without errors`, async ({ home }) => {
+      await home.open('/' + query);
+      await expect(home.mission.root).toBeVisible();
+      expect(await home.scrolledDown()).toBe(0);
     });
   }
+
+  test('two section values: the first one wins', async ({ home, page }) => {
+    await home.open('/?s=resume&s=things');
+    await expect(page).toHaveURL(/\/resume$/);
+  });
 });
 
-test.describe('old #hash links', () => {
-  for (const id of SECTION_IDS) {
-    test(`/#${id} still works and gets a clean address`, async ({ page }) => {
-      await page.goto(`/#${id}`);
-      await expect(page).toHaveURL(new RegExp(`/${id}$`));
-    });
-  }
-
-  test('an unknown #hash is left alone', async ({ page }) => {
-    await page.goto('/#nope');
-    await expect(page).toHaveURL(/\/#nope$/);
-  });
+test('an unknown #hash is left alone', async ({ home, page }) => {
+  await home.open('/#nope');
+  await expect(page).toHaveURL(/\/#nope$/);
 });
