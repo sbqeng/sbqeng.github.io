@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="149" height="30" viewBox="0 0 149 30" role="img" aria-label="tests: 294 checks">
+<rect width="55" height="30" rx="6" fill="#4b5563"/><rect x="55" width="94" height="30" rx="6" fill="#2da44e"/><rect x="49" width="12" height="30" fill="#4b5563"/><rect x="55" width="6" height="30" fill="#2da44e"/>
+<text x="28" y="20" text-anchor="middle" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="12" font-weight="600" fill="#fff" textLength="35" lengthAdjust="spacingAndGlyphs">tests</text>
+<text x="102" y="20" text-anchor="middle" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="12" font-weight="700" fill="#fff" textLength="74" lengthAdjust="spacingAndGlyphs">294 checks</text>
+</svg>

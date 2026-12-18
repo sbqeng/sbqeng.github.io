@@ -22,6 +22,7 @@ Sections, in page order: `mission`, `things`, `accomplishments`, `resume`, `reco
 | `tests/pages/` | Page objects: `HomePage` plus one small component per part of the page (menu, hero, mission, ...) and the shared `carousels.ts` |
 | `tests/data/` | What the tests expect (`site-facts.ts`) and the web addresses they try (`addresses.ts`) |
 | `tests/support/` | The shared `test` (adds `home` and the "no JavaScript errors" rule), HTML helpers for API tests, and the GitHub-Pages-like test server |
+| `assets/readme/`, `scripts/readme_art.py` | The pictures in README.md and the script that draws them. Never edit an SVG by hand: run `python3 scripts/readme_art.py` (it reads the real test counts and the README roadmap), then `python3 scripts/readme_art.py --check` to see if numbers typed in the README text are stale |
 | `server.py`, `templates/` | Flask helper for local development (see README); GitHub Pages does not run it. `templates/sviatoslav.html` is a plain example page for testing. Note: `server.py` renders `index.html` from `templates/`, but `index.html` now lives at the repo root, so check this before relying on it |
 
 ## How addresses work (important)

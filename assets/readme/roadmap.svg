@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="56" viewBox="0 0 880 56" role="img" aria-label="Roadmap: 3 of 11 done">
+<defs><linearGradient id="r" x1="0" x2="1"><stop offset="0" stop-color="#2da44e"/><stop offset="1" stop-color="#0f9d9a"/></linearGradient></defs>
+<rect x="1" y="1" width="878" height="54" rx="14" fill="#fff" stroke="#d0d7de"/>
+<rect x="16" y="14" width="848" height="14" rx="7" fill="#eaeef2"/>
+<rect x="16" y="14" width="231" height="14" rx="7" fill="url(#r)"/>
+<text x="16" y="47" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="12" fill="#57606a">3 of 11 roadmap items done</text>
+</svg>
