@@ -1,59 +1,224 @@
-# 🧑‍💻 sbqeng.github.io — Personal Website
+<div align="center">
 
-Welcome to the repository of my personal portfolio website!  
-Built with Flask, this site showcases my projects, skills, and a bit of my personality.  
-Whether you're here to explore my work or looking for inspiration, you're in the right place.
+# sbqeng.github.io
 
----
+**Personal website of Sviatoslav Bordovskyi, Senior & Lead SDET**
+Test automation, AI/LLM quality, high-load API testing.
 
-## 🛠️ Project Overview
+[![Live site](https://img.shields.io/badge/live-sbqeng.github.io-4acaa8?style=for-the-badge)](https://sbqeng.github.io/)
+[![Tests](https://img.shields.io/github/actions/workflow/status/sbqeng/sbqeng.github.io/tests.yml?branch=master&label=tests&style=for-the-badge)](https://github.com/sbqeng/sbqeng.github.io/actions/workflows/tests.yml)
+[![Code review](https://img.shields.io/github/actions/workflow/status/sbqeng/sbqeng.github.io/code-review.yml?label=auto%20review&style=for-the-badge)](https://github.com/sbqeng/sbqeng.github.io/actions/workflows/code-review.yml)
+[![Last commit](https://img.shields.io/github/last-commit/sbqeng/sbqeng.github.io?style=for-the-badge)](https://github.com/sbqeng/sbqeng.github.io/commits/master)
 
-This is a Flask-based web application that serves as my personal portfolio.  
-It includes sections like About Me, Things I do, Contacts, and Resume.  
-The site is designed to be simple, responsive, and easy to navigate.
-
----
-
-## 📦 Features
-
-- Built with [Flask](https://flask.palletsprojects.com/) — a lightweight WSGI web application framework.
-- Responsive design using HTML5, CSS3, and JavaScript.
-- Modular structure for easy maintenance and scalability.
-- Deployed on GitHub Pages for seamless hosting.
+</div>
 
 ---
 
-## 🚀 Getting Started
+## Contents
 
-Follow these instructions to set up and run the project locally on your machine.
+[Why this site exists](#-why-this-site-exists) ·
+[What it does](#-what-it-does) ·
+[What it does not do](#-what-it-does-not-do) ·
+[Tech stack](#-tech-stack) ·
+[Project structure](#-project-structure) ·
+[Run it locally](#-run-it-locally) ·
+[How section addresses work](#-how-section-addresses-work) ·
+[Tests](#-tests) ·
+[Test coverage](#-test-coverage-whats-checked-and-whats-not) ·
+[Working on it](#-working-on-it) ·
+[Roadmap](#-roadmap) ·
+[Status](#-status)
 
-### Prerequisites
+---
 
-Ensure you have the following installed:
+## 🎯 Why this site exists
 
-- [Python 3.6+](https://www.python.org/downloads/)
-- [Git](https://git-scm.com/)
+A recruiter, an engineering manager or a fellow engineer should understand in about a minute **what I can build for them and why they can trust it**.
+The site is my shop window as a test automation engineer, and a small, honest example of how I work: plain code, automated tests for the things that matter, and a review on every change.
 
-### Installation
+The three kinds of visitors it is written for:
 
-1. **Clone the repository:**
+| Visitor | What they look for | Where they find it |
+| --- | --- | --- |
+| Recruiters / HR | Role, stack, proof, a way to contact me | Top banner, Online Resume, "Talk to me" button, PDF download |
+| Engineering managers | Ownership, results, how colleagues describe working with me | Accomplishments, 20 LinkedIn recommendations |
+| Fellow engineers | Real tools and real depth | Services cards, Online Resume, this repository and its tests |
 
-   ```bash
-   git clone https://github.com/sbqeng/sbqeng.github.io.git
-   cd sbqeng.github.io
+## ✨ What it does
 
+One scrolling page with five sections and a side menu:
 
+| Section | What you see |
+| --- | --- |
+| **Top banner** | Five rotating service cards ("What I can build for you"): test frameworks (UI, API, WebSocket, mobile), AI & LLM quality, high-load API testing, data and database testing, CI/CD. A "Talk to me" button opens my LinkedIn. |
+| **Mission** | "I make software *boringly reliable*" with five rotating phrases, each with its own four achievement badges, plus my mission paragraph. |
+| **Things I Can Do** | A short, light-hearted list of what I do. |
+| **A Few Accomplishments** | Light-hearted cards on mentoring, reliability and results. |
+| **Online Resume** | Three expandable cards with a typed terminal "test run", then "View full resume" and "Download PDF". |
+| **Recommendations** | All 20 LinkedIn recommendations, one at a time, with photos, arrows, dots, keyboard and swipe. |
 
-## Tests
+Also:
 
-See `CLAUDE.md` for the rules. Quick start:
+- **Light and dark theme** (light by default, your choice is remembered).
+- **Clean section addresses** such as `/resume` that also work when opened directly in a new tab.
+- **Responsive**: a side menu on desktop, a top bar on tablet and phone.
+- **Polite motion**: carousels pause on hover and keyboard focus, when the tab is hidden or the carousel is off-screen, and never move for visitors who prefer reduced motion.
 
-```bash
-npm install
-npx playwright install chromium   # once
-npm run test:unit                 # Vitest: small script logic (routes, carousel timing)
-npm run test:e2e                  # Playwright UI + API tests against a GitHub-Pages-like local server
-BASE_URL=https://sbqeng.github.io npm run test:api   # same API checks against the live site
+## 🚫 What it does not do
+
+- No backend, database, login, forms or cookies. It is a static site.
+- No analytics or tracking.
+- No blog (my blog lives elsewhere and is linked from my profiles).
+- No build step: the files in this repository are exactly what GitHub Pages serves.
+- It does not show a phone number, by choice.
+
+## 🧰 Tech stack
+
+| Area | Tools |
+| --- | --- |
+| Site | HTML5, CSS3, plain JavaScript (jQuery only from the original template), based on the "Read Only" template by [HTML5 UP](https://html5up.net) |
+| Fonts and icons | Lato, Fraunces, Source Code Pro, Font Awesome, inline SVG |
+| Hosting | GitHub Pages (static, no server code) |
+| Unit tests | [Vitest](https://vitest.dev/) |
+| UI and API tests | [Playwright](https://playwright.dev/) with TypeScript |
+| CI | GitHub Actions: tests, and an automatic AI code review on every pull request |
+| Local helper | Flask (`server.py`) for local development, see [Run it locally](#-run-it-locally) |
+
+## 🗂 Project structure
+
+```text
+.
+├── index.html                  the whole page
+├── 404.html                    redirect page for /resume etc. and the "not found" page
+├── static/
+│   ├── assets/css/             main.css (template), theme.css, mission.css, recommendations.css, resume.css
+│   ├── assets/js/              routes.js, rotator.js, addons.js, main.js, theme.js,
+│   │                           mission.js, recommendations.js, resume.js
+│   ├── images/                 photos, banners, recommender photos
+│   └── files/                  resume PDF
+├── tests/
+│   ├── unit/                   Vitest: routing rules, carousel timer
+│   ├── ui/                     Playwright: what a visitor sees and does
+│   ├── api/                    Playwright: HTTP answers, files, links
+│   └── support/                shared helpers and a GitHub-Pages-like test server
+├── .github/workflows/          tests.yml, code-review.yml
+├── CLAUDE.md                   rules for anyone changing this repo (human or AI)
+├── server.py, templates/       Flask helper for local development
+└── package.json                test tooling only
 ```
 
-Every pull request also gets an automatic code review (`.github/workflows/code-review.yml`).
+Two small shared scripts keep the code simple:
+
+- `routes.js`: the list of sections and the address rules. Used by the site, the 404 page and the tests.
+- `rotator.js`: the one auto-rotation helper behind all three carousels.
+
+## 🚀 Run it locally
+
+You need [Git](https://git-scm.com/) and [Node.js 20+](https://nodejs.org/). Python is only needed for the optional Flask helper.
+
+```bash
+git clone https://github.com/sbqeng/sbqeng.github.io.git
+cd sbqeng.github.io
+npm install
+npx playwright install chromium     # once, downloads the test browser
+```
+
+**Look at the site** with a server that behaves like GitHub Pages (including the 404 redirect for `/resume`):
+
+```bash
+npm run serve                       # then open http://localhost:8766
+```
+
+Plain `python3 -m http.server` also shows the page, but section addresses such as `/resume` will not work there, because that tiny server has no 404 page.
+
+**Flask helper (optional):** `pip install flask && python server.py`. Heads-up: `server.py` renders `index.html` from the `templates/` folder, but `index.html` now lives in the repository root, so this route needs a small fix before you rely on it.
+
+## 🔗 How section addresses work
+
+GitHub Pages has no server routing, so `/resume` is not a real file. This is how it still works:
+
+```mermaid
+flowchart LR
+    A["Visitor opens /resume"] --> B["GitHub Pages: no such file, serves 404.html"]
+    B --> C["404.html: known section? yes"]
+    C --> D["redirect to /?s=resume"]
+    D --> E["addons.js scrolls to the section"]
+    E --> F["address bar shows /resume again"]
+    B -. "unknown address" .-> G["Shows the 404 page with a link home"]
+```
+
+Clicking the side menu uses the same code, so clicking and opening directly behave the same.
+
+## 🧪 Tests
+
+```bash
+npm run test:unit                  # fast, no browser
+npm run test:e2e                   # UI + API tests (starts its own local server)
+npm run test:ui                    # only UI tests
+npm run test:api                   # only API tests
+BASE_URL=https://sbqeng.github.io npm run test:api   # API tests against the live site
+CHECK_EXTERNAL=1 npm run test:api  # also check that outside links answer
+```
+
+| Kind | Tool | Count (Dec 2026) | What it proves |
+| --- | --- | --- | --- |
+| Unit | Vitest | 69 | Address rules and carousel timing, including broken input |
+| UI | Playwright | 124 | What a visitor sees and does, in a real Chromium |
+| API | Playwright request client | 72 (1 gated by `CHECK_EXTERNAL=1`) | HTTP answers, files, link hygiene |
+
+Every pull request runs all of it on GitHub, plus the automatic code review. Carousel timing uses a fake clock, so tests are fast and never flaky from waiting.
+
+## 📊 Test coverage: what's checked and what's not
+
+There is no line-coverage percentage because the site is plain browser scripts. This table is a hand-kept map of behaviour instead.
+
+| Area | Checked by tests | Not checked yet |
+| --- | --- | --- |
+| **Section addresses** | All five addresses open on the right section, trailing slash, capital letters, tracking parameters, old `#hash` links, broken or hostile parameters, unknown addresses show 404, reload keeps the section | Behaviour on the real GitHub Pages host (only a look-alike local server is tested) |
+| **Side menu** | Scroll target, one active item, clean address, double click, Resume buttons visible, phone menu opens and closes, heading not hidden under the top bar | Swipe gestures to open the phone menu |
+| **Top banner** | Five cards, dots, click to switch, 10 s rotation, pause on hover and off-screen, reduced motion, "Talk to me" target, square corners, height on wide screens | Visual look (colours, gradients) |
+| **Mission** | Paragraph word for word, five phrases with four different badges each, rotation and pause, keyboard use | Emoji rendering on every operating system |
+| **Recommendations** | 20 quotes, photos load, arrows centred, dots, keyboard, wrap-around, 8 s rotation and pauses, reduced motion | Touch swipe, the stack of small photos in the header |
+| **Online Resume** | Three cards, one open at a time, keyboard, title and badges, buttons and their targets | The typed terminal animation text |
+| **Theme** | Light default even on a dark computer, remembered after reload, bad saved value, both switches, phone button | Colour contrast of every text and background pair |
+| **Layout** | Sidebar without a scrollbar (windows 600 px tall and up), no sideways scroll at nine widths, sidebar or top bar by size | Very small windows (under 600 px tall), print layout |
+| **Content rules** | Name spelling, no phone number, no stock banner, contact links | Spelling and grammar of the whole text |
+| **Accessibility** | Alt text, names for buttons and links, keyboard menu, page language | A full audit (screen reader runs, contrast) |
+| **Files and links** | Every file the page uses exists with the right type, PDF is a PDF, anchors point somewhere, https only, `rel="noopener"`, old names are gone | Outside links answering (only with `CHECK_EXTERNAL=1`, not in CI) |
+| **Browsers** | Chromium | Firefox, Safari (WebKit), real phones |
+| **Not covered at all** | | Page speed and weight, SEO tags, `server.py`, pixel-by-pixel visual comparison |
+
+## 🧑‍🔧 Working on it
+
+1. Read [`CLAUDE.md`](CLAUDE.md): content rules, code style (KISS, DRY, YAGNI, plain names) and test rules.
+2. Make a branch, change the code, add or update tests. A bug fix gets a test that fails without the fix.
+3. Run `npm run test:unit && npm run test:e2e`.
+4. Open a pull request. Tests and the automatic code review run by themselves. Fix or answer the review comments, then merge when everything is green.
+
+**Add a carousel:** call `SiteRotator.create({ count, delay, area, watch, show })` and only describe how to draw one item.
+**Add a section:** add it to `SECTIONS` in `routes.js`, to `index.html` and the side menu, then add tests for it.
+
+## 🗺 Roadmap
+
+Ideas, not promises. Order is roughly by value.
+
+- [ ] Run the UI tests in Firefox and WebKit as well
+- [ ] Fix or retire the Flask helper (`server.py` and `templates/`)
+- [ ] Accessibility audit with an automated tool (contrast, landmarks) added to CI
+- [ ] Page-weight and speed budget check in CI
+- [ ] Visual snapshot tests for the banner and the Mission section
+- [ ] Share preview (Open Graph tags and image) for links to the site
+- [ ] Optional external-link check on a weekly schedule
+- [ ] Test coverage for touch swipe and the terminal typing animation
+
+## 📈 Status
+
+| | |
+| --- | --- |
+| Live site | https://sbqeng.github.io/ |
+| Latest big changes (Dec 2026) | Light/dark theme, flat Recommendations with photos, services banner, new Mission section, clean section addresses, full test suite, automatic code review |
+| Work in progress | See the [open pull requests](https://github.com/sbqeng/sbqeng.github.io/pulls) and the [commit history](https://github.com/sbqeng/sbqeng.github.io/commits/master) |
+
+---
+
+<sub>Template: "Read Only" by [HTML5 UP](https://html5up.net), licensed [CCA 3.0](https://html5up.net/license). Everything else © Sviatoslav Bordovskyi.</sub>
