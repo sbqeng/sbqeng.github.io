@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/readme/banner.svg" alt="sbqeng.github.io: personal site of a Senior and Lead SDET" width="880">
+<img src="assets/readme/banner.svg" alt="sbqeng.github.io: personal site of Sviatoslav Bordovskyi" width="880">
 
 Test automation, AI/LLM quality, high-load API testing.
 

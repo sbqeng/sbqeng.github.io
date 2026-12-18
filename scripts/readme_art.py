@@ -29,11 +29,11 @@ def write(name: str, content: str) -> None:
 
 
 def banner() -> str:
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="880" height="150" viewBox="0 0 880 150" role="img" aria-label="sbqeng.github.io: personal site of a Senior and Lead SDET">
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="880" height="150" viewBox="0 0 880 150" role="img" aria-label="sbqeng.github.io: personal site of Sviatoslav Bordovskyi">
 <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff9a3c"/><stop offset=".55" stop-color="#ff5e62"/><stop offset="1" stop-color="#7b4bd8"/></linearGradient></defs>
 <rect width="880" height="150" rx="14" fill="url(#g)"/>
 <text x="440" y="70" text-anchor="middle" {FONT} font-size="40" font-weight="700" fill="#fff" textLength="400" lengthAdjust="spacingAndGlyphs">sbqeng.github.io</text>
-<text x="440" y="108" text-anchor="middle" {FONT} font-size="17" fill="#fff" textLength="560" lengthAdjust="spacingAndGlyphs">Personal site of a Senior &amp; Lead SDET. One static page, {TOTAL_CHECKS} automated checks.</text>
+<text x="440" y="108" text-anchor="middle" {FONT} font-size="17" fill="#fff" textLength="560" lengthAdjust="spacingAndGlyphs">Personal site of Sviatoslav Bordovskyi. One static page, {TOTAL_CHECKS} automated checks.</text>
 </svg>
 """
 
