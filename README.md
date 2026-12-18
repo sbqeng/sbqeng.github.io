@@ -131,7 +131,7 @@ Also:
 │   ├── data/                   what the tests expect, and the addresses they try
 │   └── support/                shared test, HTML helpers, GitHub-Pages-like test server
 ├── assets/readme/              pictures used by this README (made by scripts/readme_art.py)
-├── scripts/readme_art.py       redraws those pictures from the test counts
+├── scripts/readme_art.py       redraws those pictures from the real test counts
 ├── .github/workflows/          tests.yml, code-review.yml
 ├── CLAUDE.md                   rules for anyone changing this repo (human or AI)
 ├── server.py, templates/       Flask helper for local development
@@ -234,7 +234,7 @@ There is no line-coverage percentage because the site is plain browser scripts. 
 4. Open a pull request. Tests and the automatic code review run by themselves. Fix or answer the review comments, then merge when everything is green.
 
 **Add a test for a part of the page:** put its selectors in a small class in `tests/pages/`, its expected wording in `tests/data/site-facts.ts`, and write the check in the matching spec in `tests/ui/`.
-**Update the pictures in this README:** change the numbers at the top of `scripts/readme_art.py`, run `python3 scripts/readme_art.py`, commit the new files in `assets/readme/`.
+**Update the pictures in this README:** run `python3 scripts/readme_art.py` (it reads the real test counts and the roadmap checkboxes), commit the new files in `assets/readme/`, and run `python3 scripts/readme_art.py --check` to see whether numbers typed in this text are stale.
 **Add a carousel:** call `SiteRotator.create({ count, delay, area, watch, show })` and only describe how to draw one item.
 **Add a section:** add it to `SECTIONS` in `routes.js`, to `index.html` and the side menu, then add tests for it.
 
