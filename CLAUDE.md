@@ -19,7 +19,9 @@ Sections, in page order: `mission`, `things`, `accomplishments`, `resume`, `reco
 | `static/assets/js/rotator.js` | The one auto-rotation helper used by every carousel |
 | `static/assets/js/` others | `main.js` (template + menu scrolling), `addons.js` (address handling), `theme.js`, `mission.js`, `recommendations.js`, `resume.js` |
 | `tests/unit`, `tests/ui`, `tests/api` | Vitest unit tests, Playwright browser tests, Playwright HTTP tests |
-| `tests/support/` | Shared test helpers and the GitHub-Pages-like test server |
+| `tests/pages/` | Page objects: `HomePage` plus one small component per part of the page (menu, hero, mission, ...) and the shared `carousels.ts` |
+| `tests/data/` | What the tests expect (`site-facts.ts`) and the web addresses they try (`addresses.ts`) |
+| `tests/support/` | The shared `test` (adds `home` and the "no JavaScript errors" rule), HTML helpers for API tests, and the GitHub-Pages-like test server |
 | `server.py`, `templates/` | Flask helper for local development (see README); GitHub Pages does not run it. `templates/sviatoslav.html` is a plain example page for testing. Note: `server.py` renders `index.html` from `templates/`, but `index.html` now lives at the repo root, so check this before relying on it |
 
 ## How addresses work (important)
@@ -35,7 +37,9 @@ Do not add a real file or folder named like a section: it would hide this redire
 npm install
 npx playwright install chromium   # once
 npm run test:unit                 # fast, no browser
-npm run test:e2e                  # UI + API tests (starts the local server by itself)
+npm run test:ui                   # browser tests only (starts the local server by itself)
+npm run test:api                  # HTTP tests only
+npm run test:e2e                  # UI + API together
 CHECK_EXTERNAL=1 npm run test:api # also checks that outside links answer
 ```
 
@@ -74,7 +78,11 @@ Apply these in a practical way, not as a ceremony:
 
 - Every bug fix gets a test that fails without the fix. Name the test after the behaviour, not the code.
 - Test good cases, bad cases (broken input, unknown addresses) and edge cases (first and last item, wrap-around, empty values).
-- Use the shared helpers in `tests/support/site.ts`. Its `test` fails any test where the page logs a JavaScript error.
+- Import `test` and `expect` from `tests/support/site.ts`. Its `test` gives every test a `home` page object and fails any test where the page logs a JavaScript error.
+- Page object model: selectors live only in `tests/pages/` (one component per part of the page). A spec never writes a selector for a part that already has a component; it calls `home.hero`, `home.menu`, and so on.
+- No hard-coded wording or numbers in specs: expected texts, counts, delays and window sizes live in `tests/data/site-facts.ts`, addresses in `tests/data/addresses.ts`. Repeat a check over a list with a `for` loop so each value gets its own named test.
+- Rules that are the same for every carousel go in `tests/ui/carousels.spec.ts`; add the new carousel to `tests/pages/carousels.ts`.
+- Test titles read as plain sentences; helper functions have a one-line description.
 - Carousel timing is tested with Playwright's fake clock (`page.clock`), never with real waiting.
 - Unit tests (`tests/unit`) cover pure logic; UI tests cover what a visitor sees; API tests cover HTTP answers and files.
 - No test depends on another test. No test depends on outside websites unless it is gated by `CHECK_EXTERNAL=1`.

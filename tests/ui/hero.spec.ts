@@ -1,104 +1,58 @@
-/** The top banner: five services, a "Talk to me" button, and an auto-rotation that behaves politely. */
-import { test, expect, openHome, waitForVisibility } from '../support/site';
+/** The top banner: five services, a "Talk to me" button, and clicking. (Timing is in carousels.spec.ts.) */
+import { test, expect } from '../support/site';
+import { HERO_SERVICES, HERO_SERVICE_COUNT, HERO_TOPICS, OWNER } from '../data/site-facts';
 
-const FIRST = { card: 'Frameworks from scratch', headline: 'Test automation that scales with your product' };
-const SECOND = { card: 'AI & LLM quality', headline: 'Quality gates for AI products' };
+const [first, second] = HERO_SERVICES;
 
-test('starts on the first service', async ({ page }) => {
-  await openHome(page);
-  await expect(page.locator('.hero-card[data-pos="0"] b')).toHaveText(FIRST.card);
-  await expect(page.locator('.hero-heads h1.on')).toHaveText(FIRST.headline);
+test.beforeEach(async ({ home }) => { await home.open(); });
+
+test('starts on the first service', async ({ home }) => {
+  await expect(home.hero.frontCardTitle).toHaveText(first.card);
+  await expect(home.hero.headline).toHaveText(first.headline);
 });
 
-test('has five services, five dots, and exactly one front card', async ({ page }) => {
-  await openHome(page);
-  await expect(page.locator('.hero-card')).toHaveCount(5);
-  await expect(page.locator('.hero-dots button')).toHaveCount(5);
-  await expect(page.locator('.hero-card[data-pos="0"]')).toHaveCount(1);
-  await expect(page.locator('.hero-dots button.on')).toHaveCount(1);
+test('has five services, five dots, and exactly one front card', async ({ home }) => {
+  await expect(home.hero.cards).toHaveCount(HERO_SERVICE_COUNT);
+  await expect(home.hero.dots).toHaveCount(HERO_SERVICE_COUNT);
+  await expect(home.hero.frontCard).toHaveCount(1);
+  await expect(home.hero.activeDot).toHaveCount(1);
 });
 
-test('mentions mobile testing, databases and vector databases (things we agreed to include)', async ({ page }) => {
-  await openHome(page);
-  const text = await page.locator('#hero').evaluate((el) => el.textContent ?? '');
-  for (const word of ['Appium', 'MongoDB', 'PostgreSQL', 'MySQL', 'Vector DBs', 'FIX API', 'Jenkins']) {
-    expect(text).toContain(word);
-  }
+test('mentions the topics the owner asked for', async ({ home }) => {
+  const text = await home.hero.text();
+  for (const topic of HERO_TOPICS) expect(text, topic).toContain(topic);
 });
 
-test('"Talk to me" is one button that opens LinkedIn in a new tab', async ({ page }) => {
-  await openHome(page);
-  const button = page.getByRole('link', { name: /Talk to me/ });
-  await expect(button).toHaveCount(1);
-  await expect(button).toHaveAttribute('href', 'https://www.linkedin.com/in/sviatoslavbordovskyi/');
-  await expect(button).toHaveAttribute('target', '_blank');
-  await expect(button).toHaveAttribute('rel', /noopener/);
+test('"Talk to me" is one button that opens LinkedIn in a new tab', async ({ home }) => {
+  await expect(home.hero.talkToMe).toHaveCount(1);
+  await expect(home.hero.talkToMe).toHaveAttribute('href', OWNER.linkedIn);
+  await expect(home.hero.talkToMe).toHaveAttribute('target', '_blank');
+  await expect(home.hero.talkToMe).toHaveAttribute('rel', /noopener/);
 });
 
 test.describe('clicking', () => {
-  test('a dot shows that service', async ({ page }) => {
-    await openHome(page);
-    await page.locator('.hero-dots button').nth(1).click();
-    await expect(page.locator('.hero-card[data-pos="0"] b')).toHaveText(SECOND.card);
-    await expect(page.locator('.hero-heads h1.on')).toHaveText(SECOND.headline);
+  test('a dot shows that service', async ({ home }) => {
+    await home.hero.showService(1);
+    await expect(home.hero.frontCardTitle).toHaveText(second.card);
+    await expect(home.hero.headline).toHaveText(second.headline);
   });
 
-  test('a card behind the front one brings it forward', async ({ page }) => {
-    await openHome(page);
-    await page.locator('.hero-card[data-pos="1"]').click();
-    await expect(page.locator('.hero-card[data-pos="0"] b')).toHaveText(SECOND.card);
+  test('a card behind the front one brings it forward', async ({ home }) => {
+    await home.hero.cardBehind(1).click();
+    await expect(home.hero.frontCardTitle).toHaveText(second.card);
   });
 
-  test('every dot works, and the first dot goes back', async ({ page }) => {
-    await openHome(page);
-    for (let i = 4; i >= 0; i--) {
-      await page.locator('.hero-dots button').nth(i).click();
-      await expect(page.locator('.hero-dots button').nth(i)).toHaveAttribute('aria-current', 'true');
+  test('every dot works, going backwards, and the first dot returns to the start', async ({ home }) => {
+    for (let index = HERO_SERVICE_COUNT - 1; index >= 0; index--) {
+      await home.hero.showService(index);
+      await expect(home.hero.dots.nth(index)).toHaveAttribute('aria-current', 'true');
     }
-    await expect(page.locator('.hero-card[data-pos="0"] b')).toHaveText(FIRST.card);
-  });
-});
-
-test.describe('auto-rotation (with a fake clock)', () => {
-  test.beforeEach(async ({ page }) => { await page.clock.install(); });
-
-  test('moves on after 10 seconds, not before', async ({ page }) => {
-    await openHome(page);
-    await page.clock.runFor(9000);
-    await expect(page.locator('.hero-card[data-pos="0"] b')).toHaveText(FIRST.card);
-    await page.clock.runFor(1500);
-    await expect(page.locator('.hero-card[data-pos="0"] b')).toHaveText(SECOND.card);
+    await expect(home.hero.frontCardTitle).toHaveText(first.card);
   });
 
-  test('comes back to the first service after all five', async ({ page }) => {
-    await openHome(page);
-    await page.clock.runFor(50_500);
-    await expect(page.locator('.hero-card[data-pos="0"] b')).toHaveText(FIRST.card);
-  });
-
-  test('stops while the mouse is over the banner', async ({ page }) => {
-    await openHome(page);
-    await page.locator('#hero').hover();
-    await page.clock.runFor(60_000);
-    await expect(page.locator('.hero-card[data-pos="0"] b')).toHaveText(FIRST.card);
-  });
-
-  test('stops while the banner is off-screen', async ({ page }) => {
-    await openHome(page);
-    await page.evaluate(() => window.scrollTo(0, 2500));
-    await waitForVisibility(page, '#hero', false);
-    await page.clock.runFor(60_000);
-    await page.evaluate(() => window.scrollTo(0, 0));
-    await expect(page.locator('.hero-card[data-pos="0"] b')).toHaveText(FIRST.card);
-  });
-});
-
-test.describe('for visitors who prefer reduced motion', () => {
-  test.use({ reducedMotion: 'reduce' });
-  test('never rotates on its own', async ({ page }) => {
-    await page.clock.install();
-    await openHome(page);
-    await page.clock.runFor(60_000);
-    await expect(page.locator('.hero-card[data-pos="0"] b')).toHaveText(FIRST.card);
+  test('clicking the dot that is already shown changes nothing', async ({ home }) => {
+    await home.hero.showService(0);
+    await expect(home.hero.frontCardTitle).toHaveText(first.card);
+    await expect(home.hero.frontCard).toHaveCount(1);
   });
 });

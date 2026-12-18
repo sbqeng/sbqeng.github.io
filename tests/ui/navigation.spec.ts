@@ -1,84 +1,88 @@
 /** The side menu: where it scrolls to, the address it shows, and how it behaves on a phone. */
-import { test, expect, SECTION_IDS, openHome, menuLink, contentTop, scrolledDown } from '../support/site';
+import { test, expect, SECTION_IDS } from '../support/site';
+import { PHONE } from '../data/site-facts';
+
+const SECTION_TOP_LIMIT = 120; // a section heading must land within this many pixels of the window top
 
 test.describe('desktop menu', () => {
+  test.beforeEach(async ({ home }) => { await home.open(); });
+
   for (const id of SECTION_IDS) {
-    test(`"${id}" scrolls to the section content and shows /${id}`, async ({ page }) => {
-      await openHome(page);
-      await menuLink(page, id).click();
+    test(`"${id}" scrolls to the section content and shows /${id}`, async ({ home, page }) => {
+      await home.menu.link(id).click();
       await expect(page).toHaveURL(new RegExp(`/${id}$`));
-      await expect.poll(() => contentTop(page, id), { timeout: 5000 }).toBeLessThan(120);
-      await expect.poll(() => contentTop(page, id), { timeout: 5000 }).toBeGreaterThanOrEqual(0);
-      await expect(menuLink(page, id)).toHaveClass(/active/);
+      await expect.poll(() => home.contentTop(id)).toBeLessThan(SECTION_TOP_LIMIT);
+      await expect.poll(() => home.contentTop(id)).toBeGreaterThanOrEqual(0);
+      await expect(home.menu.link(id)).toHaveClass(/active/);
     });
   }
 
-  test('only one menu item is highlighted at a time', async ({ page }) => {
-    await openHome(page);
-    await menuLink(page, 'things').click();
+  test('only one menu item is highlighted at a time', async ({ home, page }) => {
+    await home.menu.link('things').click();
     await expect(page).toHaveURL(/\/things$/);
-    await expect(page.locator('#nav a.active')).toHaveCount(1);
+    await expect(home.menu.highlightedLinks).toHaveCount(1);
   });
 
-  test('going to Mission lands on the Mission heading, not on the banner', async ({ page }) => {
-    await openHome(page);
-    await menuLink(page, 'resume').click();
-    await expect(page.locator('#resume .res-btn.primary')).toBeInViewport(); // wait until the first scroll has finished
-    await menuLink(page, 'mission').click();
-    await expect.poll(() => scrolledDown(page)).toBeGreaterThan(200); // below the banner, not at the very top
-    await expect(page.locator('#mission h2')).toBeInViewport();
+  test('going to Mission lands on the Mission heading, not on the banner', async ({ home }) => {
+    await home.menu.link('resume').click();
+    await expect(home.resume.primaryButton).toBeInViewport(); // wait until the first scroll has finished
+    await home.menu.link('mission').click();
+    await expect.poll(() => home.scrolledDown()).toBeGreaterThan(200); // below the banner, not at the very top
+    await expect(home.section('mission').locator('h2')).toBeInViewport();
   });
 
-  test('reloading keeps the section', async ({ page }) => {
-    await openHome(page);
-    await menuLink(page, 'recommendations').click();
+  test('reloading keeps the section', async ({ home, page }) => {
+    await home.menu.link('recommendations').click();
     await expect(page).toHaveURL(/\/recommendations$/);
     await page.reload();
     await expect(page).toHaveURL(/\/recommendations$/);
-    await expect(menuLink(page, 'recommendations')).toHaveClass(/active/);
+    await expect(home.menu.link('recommendations')).toHaveClass(/active/);
   });
 
-  test('clicking the same item twice does not break anything', async ({ page }) => {
-    await openHome(page);
-    await menuLink(page, 'resume').click();
-    await menuLink(page, 'resume').click();
+  test('clicking the same item twice does not break anything', async ({ home, page }) => {
+    await home.menu.link('resume').click();
+    await home.menu.link('resume').click();
     await expect(page).toHaveURL(/\/resume$/);
-    await expect(page.locator('#resume .res-btn.primary')).toBeInViewport();
+    await expect(home.resume.primaryButton).toBeInViewport();
   });
 
-  test('the Resume buttons are visible after choosing Online Resume', async ({ page }) => {
-    await openHome(page);
-    await menuLink(page, 'resume').click();
-    await expect(page.locator('#resume .res-btn.primary')).toBeInViewport();
+  test('clicking every item one after another always ends on the last one', async ({ home, page }) => {
+    for (const id of SECTION_IDS) await home.menu.link(id).click();
+    const last = SECTION_IDS[SECTION_IDS.length - 1];
+    await expect(page).toHaveURL(new RegExp(`/${last}$`));
+    await expect(home.menu.highlightedLinks).toHaveCount(1);
   });
 
-  test('the menu lists exactly the five sections, in page order', async ({ page }) => {
-    await openHome(page);
-    const hrefs = await page.locator('#nav a').evaluateAll((links) => links.map((a) => a.getAttribute('href')));
-    expect(hrefs).toEqual(SECTION_IDS.map((id) => `#${id}`));
-    const order = await page.locator('#main > section[id]').evaluateAll((s) => s.map((e) => e.id));
-    expect(order).toEqual([...SECTION_IDS]);
+  test('the Resume buttons are visible after choosing Online Resume', async ({ home }) => {
+    await home.menu.link('resume').click();
+    await expect(home.resume.primaryButton).toBeInViewport();
+  });
+
+  test('the menu lists exactly the sections, in page order', async ({ home }) => {
+    expect(await home.menu.linkTargets()).toEqual(SECTION_IDS.map((id) => `#${id}`));
+    const pageOrder = await home.page.locator('#main > section[id]').evaluateAll((sections) => sections.map((s) => s.id));
+    expect(pageOrder).toEqual([...SECTION_IDS]);
   });
 });
 
 test.describe('phone menu', () => {
-  test.use({ viewport: { width: 390, height: 800 } });
+  test.use({ viewport: PHONE });
+  test.beforeEach(async ({ home }) => { await home.open(); });
 
-  test('opens, closes after choosing a section, and shows the address', async ({ page }) => {
-    await openHome(page);
-    await page.locator('#titleBar .toggle').click();
+  test('opens, closes after choosing a section, and shows the address', async ({ home, page }) => {
+    await home.menu.phoneToggle.click();
     await expect(page.locator('body')).toHaveClass(/header-visible/);
-    await menuLink(page, 'resume').click();
+    await home.menu.link('resume').click();
     await expect(page.locator('body')).not.toHaveClass(/header-visible/);
     await expect(page).toHaveURL(/\/resume$/);
   });
 
-  test('the section heading is not hidden under the top bar', async ({ page }) => {
-    await openHome(page);
-    await page.locator('#titleBar .toggle').click();
-    await menuLink(page, 'things').click();
-    await expect(page).toHaveURL(/\/things$/);
-    const barBottom = await page.locator('#titleBar').evaluate((el) => el.getBoundingClientRect().bottom);
-    await expect.poll(() => contentTop(page, 'things')).toBeGreaterThanOrEqual(barBottom);
-  });
+  for (const id of SECTION_IDS) {
+    test(`the "${id}" heading is not hidden under the top bar`, async ({ home, page }) => {
+      await home.menu.chooseOnPhone(id);
+      await expect(page).toHaveURL(new RegExp(`/${id}$`));
+      const barBottom = await home.menu.topBar.evaluate((el) => el.getBoundingClientRect().bottom);
+      await expect.poll(() => home.contentTop(id)).toBeGreaterThanOrEqual(barBottom);
+    });
+  }
 });

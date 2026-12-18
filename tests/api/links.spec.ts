@@ -1,20 +1,14 @@
 /** Links in the page: anchors point somewhere, outside links are safe, and old names are gone. */
 import { test, expect } from '@playwright/test';
 import { SECTION_IDS } from '../support/sections';
+import { homeHtml, anchorTags, attributeOf, outsideAnchors } from '../support/html';
 
-/** The home page HTML without comments (the template still carries commented-out example links). */
-async function homeHtml(request: import('@playwright/test').APIRequestContext): Promise<string> {
-  return (await (await request.get('/')).text()).replace(/<!--[\s\S]*?-->/g, '');
-}
-
-const anchors = (html: string) => [...html.matchAll(/<a\b[^>]*>/g)].map((m) => m[0]);
-const attr = (tag: string, name: string) => new RegExp(`\\b${name}="([^"]*)"`).exec(tag)?.[1];
 
 test('every #anchor link points to an element that exists', async ({ request }) => {
   const html = await homeHtml(request);
   const ids = new Set([...html.matchAll(/\bid="([^"]+)"/g)].map((m) => m[1]));
-  const broken = anchors(html)
-    .map((tag) => attr(tag, 'href'))
+  const broken = anchorTags(html)
+    .map((tag) => attributeOf(tag, 'href'))
     .filter((href): href is string => !!href && href.startsWith('#') && href.length > 1)
     .filter((href) => !ids.has(href.slice(1)));
   expect(broken).toEqual([]);
@@ -28,8 +22,7 @@ test('the menu links match the five section addresses', async ({ request }) => {
 });
 
 test.describe('outside links', () => {
-  const external = async (request: import('@playwright/test').APIRequestContext) =>
-    anchors(await homeHtml(request)).filter((tag) => /href="(https?:)?\/\//.test(tag));
+  const external = async (request: import('@playwright/test').APIRequestContext) => outsideAnchors(await homeHtml(request));
 
   test('all use https', async ({ request }) => {
     const insecure = (await external(request)).filter((tag) => /href="http:\/\//.test(tag));
@@ -51,7 +44,7 @@ test.describe('outside links', () => {
   //   CHECK_EXTERNAL=1 npm run test:api
   test('every outside link answers (only with CHECK_EXTERNAL=1)', async ({ request }) => {
     test.skip(!process.env.CHECK_EXTERNAL, 'set CHECK_EXTERNAL=1 to check outside websites');
-    const urls = new Set((await external(request)).map((tag) => attr(tag, 'href')!).filter((u) => u.startsWith('http')));
+    const urls = new Set((await external(request)).map((tag) => attributeOf(tag, 'href')!).filter((u) => u.startsWith('http')));
     const failed: string[] = [];
     for (const url of urls) {
       const response = await request.get(url, { failOnStatusCode: false, timeout: 15_000 }).catch(() => null);
