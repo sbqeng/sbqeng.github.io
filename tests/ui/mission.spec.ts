@@ -1,97 +1,65 @@
-/** The Mission section: the rotating headline, its achievements, and the paragraph that must stay as written. */
-import { test, expect, openHome, bringIntoView, waitForVisibility } from '../support/site';
+/** The Mission section: the headline phrases, their achievements, and the paragraph that must stay as written. */
+import { test, expect } from '../support/site';
+import { MISSION_PARAGRAPH, MISSION_PHRASES, ACHIEVEMENTS_PER_PHRASE } from '../data/site-facts';
 
-const PHRASES = ['boringly reliable', 'predictable', 'release-day calm', 'unbreakable', 'quietly thorough'];
+test.beforeEach(async ({ home }) => { await home.open(); });
 
-/** The paragraph exactly as the owner wrote it. Do not change it without being asked. */
-const MISSION_PARAGRAPH =
-  "My mission? To ensure no bug survives the gauntlet of automation! From taming flaky tests to wrestling rogue APIs, " +
-  "I bring harmony to chaotic codebases. Think of me as the software whisperer, armed with scripts and caffeine, " +
-  "ensuring your app shines like a fresh latte macchiato. Quality isn't just a goal. It's my relentless pursuit!";
-
-test('the mission paragraph is unchanged', async ({ page }) => {
-  await openHome(page);
-  await expect(page.locator('#mission .container > p')).toHaveText(MISSION_PARAGRAPH);
+test('the mission paragraph is unchanged', async ({ home }) => {
+  await expect(home.mission.paragraph).toHaveText(MISSION_PARAGRAPH);
 });
 
-test('the old "Coding Smarter ... Connect with me" line is gone', async ({ page }) => {
-  await openHome(page);
-  await expect(page.locator('#mission')).not.toContainText('Coding Smarter');
-  await expect(page.locator('#mission')).not.toContainText('Connect with me');
+test('the old "Coding Smarter ... Connect with me" line is gone', async ({ home }) => {
+  await expect(home.mission.root).not.toContainText('Coding Smarter');
+  await expect(home.mission.root).not.toContainText('Connect with me');
 });
 
-test('starts with "boringly reliable" and has the five phrases in order', async ({ page }) => {
-  await openHome(page);
-  await expect(page.locator('.mission-line em')).toHaveText('boringly reliable.');
-  expect(await page.locator('.mission-opts button').allTextContents()).toEqual(PHRASES);
+test('starts with the first phrase and lists all phrases in order', async ({ home }) => {
+  await expect(home.mission.headingLine).toHaveText(`${MISSION_PHRASES[0]}.`);
+  expect(await home.mission.phraseNames()).toEqual(MISSION_PHRASES);
 });
 
-test('no phrase carries a star or other small-print mark', async ({ page }) => {
-  await openHome(page);
-  expect((await page.locator('.mission-opts button').allTextContents()).join('')).not.toContain('*');
-  await expect(page.locator('#mission')).not.toContainText('Terms and conditions');
+test('no phrase carries a star or other small-print mark', async ({ home }) => {
+  expect((await home.mission.phraseNames()).join('')).not.toContain('*');
+  await expect(home.mission.root).not.toContainText('Terms and conditions');
 });
 
-test('each phrase has four different achievements', async ({ page }) => {
-  await openHome(page);
-  const all: string[] = [];
-  for (const phrase of PHRASES) {
-    await page.getByRole('tab', { name: phrase }).click();
-    const panel = page.locator('.mission-ach > div.on .ach b');
-    await expect(panel).toHaveCount(4);
-    all.push(...(await panel.allTextContents()));
+test('each phrase has its own four achievements, and no achievement is used twice', async ({ home }) => {
+  const everyTitle: string[] = [];
+  for (const phrase of MISSION_PHRASES) {
+    await home.mission.phrase(phrase).click();
+    await expect(home.mission.visibleAchievements).toHaveCount(ACHIEVEMENTS_PER_PHRASE);
+    everyTitle.push(...(await home.mission.visibleAchievements.allTextContents()));
   }
-  expect(new Set(all).size).toBe(20);
+  expect(new Set(everyTitle).size).toBe(MISSION_PHRASES.length * ACHIEVEMENTS_PER_PHRASE);
 });
 
-test('clicking a phrase changes the headline and marks it selected', async ({ page }) => {
-  await openHome(page);
-  await page.getByRole('tab', { name: 'release-day calm' }).click();
-  await expect(page.locator('.mission-line em')).toHaveText('release-day calm.');
-  await expect(page.getByRole('tab', { name: 'release-day calm' })).toHaveAttribute('aria-selected', 'true');
-  await expect(page.locator('.mission-opts button[aria-selected="true"]')).toHaveCount(1);
-  await expect(page.locator('.mission-ach > div.on')).toContainText('Friday Deploy Survivor');
-});
-
-test('only the visible achievements can be reached by screen readers', async ({ page }) => {
-  await openHome(page);
-  await expect(page.locator('.mission-ach > div[aria-hidden="false"]')).toHaveCount(1);
-  await expect(page.locator('.mission-ach > div[aria-hidden="true"]')).toHaveCount(4);
-});
-
-test('the bug-report line links to LinkedIn', async ({ page }) => {
-  await openHome(page);
-  const link = page.locator('.mission-tip a');
-  await expect(link).toHaveAttribute('href', /linkedin\.com\/in\/sviatoslavbordovskyi/);
-  await expect(link).toHaveAttribute('rel', /noopener/);
-});
-
-test.describe('auto-rotation (with a fake clock)', () => {
-  test.beforeEach(async ({ page }) => { await page.clock.install(); });
-
-  test('moves on after 8 seconds and wraps around after five phrases', async ({ page }) => {
-    await openHome(page);
-    await bringIntoView(page.locator('#mission-rot'));
-    await waitForVisibility(page, '#mission-rot', true);
-    await page.clock.runFor(8500);
-    await expect(page.locator('.mission-line em')).toHaveText('predictable.');
-    await page.clock.runFor(8000 * 4);
-    await expect(page.locator('.mission-line em')).toHaveText('boringly reliable.');
+// Choosing a phrase must work from any starting point, including the last one and going back to the first.
+for (const phrase of MISSION_PHRASES) {
+  test(`choosing "${phrase}" changes the headline and marks only it as selected`, async ({ home }) => {
+    await home.mission.phrase(phrase).click();
+    await expect(home.mission.headingLine).toHaveText(`${phrase}.`);
+    await expect(home.mission.phrase(phrase)).toHaveAttribute('aria-selected', 'true');
+    await expect(home.page.locator('.mission-opts button[aria-selected="true"]')).toHaveCount(1);
   });
+}
 
-  test('stops while the mouse is over it', async ({ page }) => {
-    await openHome(page);
-    await bringIntoView(page.locator('#mission-rot'));
-    await waitForVisibility(page, '#mission-rot', true);
-    await page.locator('.mission-ach').hover();
-    await page.clock.runFor(60_000);
-    await expect(page.locator('.mission-line em')).toHaveText('boringly reliable.');
-  });
+test('the achievements change together with the phrase', async ({ home }) => {
+  await home.mission.phrase('release-day calm').click();
+  await expect(home.page.locator('.mission-ach > div.on')).toContainText('Friday Deploy Survivor');
 });
 
-test('keyboard users can pick a phrase with Tab and Enter', async ({ page }) => {
-  await openHome(page);
-  await page.getByRole('tab', { name: 'predictable' }).focus();
+test('only the visible achievements can be reached by screen readers', async ({ home }) => {
+  await expect(home.page.locator('.mission-ach > div[aria-hidden="false"]')).toHaveCount(1);
+  await expect(home.page.locator('.mission-ach > div[aria-hidden="true"]')).toHaveCount(MISSION_PHRASES.length - 1);
+});
+
+test('the bug-report line links to LinkedIn and opens safely', async ({ home }) => {
+  await expect(home.mission.bugReportLink).toHaveAttribute('href', /linkedin\.com\/in\/sviatoslavbordovskyi/);
+  await expect(home.mission.bugReportLink).toHaveAttribute('rel', /noopener/);
+});
+
+test('keyboard users can pick a phrase with Tab and Enter', async ({ home, page }) => {
+  await home.mission.phrase('predictable').focus();
   await page.keyboard.press('Enter');
-  await expect(page.locator('.mission-line em')).toHaveText('predictable.');
+  await expect(home.mission.headingLine).toHaveText('predictable.');
 });

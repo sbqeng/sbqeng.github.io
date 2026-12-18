@@ -1,6 +1,7 @@
 /** HTTP answers for pages: what is served, what is a 404, and what must never be served. */
 import { test, expect } from '@playwright/test';
 import { SECTION_IDS } from '../support/sections';
+import { NOT_SECTION_ADDRESSES, ODD_ADDRESSES, PRIVATE_ADDRESSES } from '../data/addresses';
 
 test.describe('pages that exist', () => {
   for (const path of ['/', '/index.html']) {
@@ -33,7 +34,7 @@ test.describe('section addresses are redirect pages, not real files', () => {
 });
 
 test.describe('unknown addresses', () => {
-  for (const path of ['/definitely-not-here', '/resume/extra', '/index', '/static/missing.css', '/%00', '/%', '/%E0%A4%A', '/a/b/c/d']) {
+  for (const path of [...NOT_SECTION_ADDRESSES, ...ODD_ADDRESSES]) {
     test(`${path} answers 404 with the custom page`, async ({ request }) => {
       const response = await request.get(path);
       expect(response.status()).toBe(404);
@@ -49,7 +50,7 @@ test.describe('unknown addresses', () => {
 
 // GitHub Pages publishes the repository files, but never the .git folder or anything outside the repository.
 test.describe('things that must not be served', () => {
-  for (const path of ['/.git/config', '/.git/HEAD', '/../etc/passwd', '/%2e%2e/%2e%2e/etc/passwd']) {
+  for (const path of PRIVATE_ADDRESSES) {
     test(`${path} gives nothing private`, async ({ request }) => {
       const body = await (await request.get(path)).text();
       expect(body).not.toContain('[core]');

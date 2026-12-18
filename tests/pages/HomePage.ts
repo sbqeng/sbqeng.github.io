@@ -1,0 +1,80 @@
+import type { Locator, Page } from '@playwright/test';
+import { MenuComponent } from './MenuComponent';
+import { ThemeComponent } from './ThemeComponent';
+import { HeroComponent } from './HeroComponent';
+import { MissionComponent } from './MissionComponent';
+import { RecommendationsComponent } from './RecommendationsComponent';
+import { ResumeComponent } from './ResumeComponent';
+import { NotFoundPage } from './NotFoundPage';
+
+/**
+ * The whole one-page website, as a visitor sees it.
+ * Tests talk to this object instead of repeating selectors; each part of the page has its own small component.
+ */
+export class HomePage {
+  readonly menu: MenuComponent;
+  readonly theme: ThemeComponent;
+  readonly hero: HeroComponent;
+  readonly mission: MissionComponent;
+  readonly recommendations: RecommendationsComponent;
+  readonly resume: ResumeComponent;
+  readonly notFound: NotFoundPage;
+
+  constructor(readonly page: Page) {
+    this.menu = new MenuComponent(page);
+    this.theme = new ThemeComponent(page);
+    this.hero = new HeroComponent(page);
+    this.mission = new MissionComponent(page);
+    this.recommendations = new RecommendationsComponent(page);
+    this.resume = new ResumeComponent(page);
+    this.notFound = new NotFoundPage(page);
+  }
+
+  /** Opens an address (the home page by default) and waits until the page scripts have started. */
+  async open(address = '/'): Promise<void> {
+    await this.page.goto(address);
+    await this.page.waitForLoadState('load');
+  }
+
+  section(sectionId: string): Locator {
+    return this.page.locator(`#${sectionId}`);
+  }
+
+  /** How far the first thing in a section (its heading) is from the top of the window, in pixels. */
+  async contentTop(sectionId: string): Promise<number> {
+    return this.page.locator(`#${sectionId} .container > :first-child`)
+      .evaluate((el) => Math.round(el.getBoundingClientRect().top));
+  }
+
+  /** How far the page is scrolled down, in pixels. */
+  async scrolledDown(): Promise<number> {
+    return this.page.evaluate(() => Math.round(window.scrollY));
+  }
+
+  async scrollTo(locator: Locator): Promise<void> {
+    await locator.scrollIntoViewIfNeeded();
+  }
+
+  /** Everything a visitor can read on the page. */
+  async visibleText(): Promise<string> {
+    return this.page.locator('body').innerText();
+  }
+
+  /**
+   * Waits until the browser has reported that an element is on screen (or off screen).
+   * Carousels pause when off-screen; the browser tells them asynchronously, so tests must wait for that report.
+   */
+  async waitForVisibility(selector: string, visible: boolean): Promise<void> {
+    await this.page.evaluate(
+      ([css, wanted]) =>
+        new Promise<void>((resolve) => {
+          const element = document.querySelector(css as string)!;
+          const observer = new IntersectionObserver((entries) => {
+            if (entries[0].isIntersecting === wanted) { observer.disconnect(); resolve(); }
+          }, { threshold: 0.25 });
+          observer.observe(element);
+        }),
+      [selector, visible] as const,
+    );
+  }
+}
