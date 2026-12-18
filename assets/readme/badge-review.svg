@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="231" height="30" viewBox="0 0 231 30" role="img" aria-label="code review: every pull request">
+<rect width="91" height="30" rx="6" fill="#4b5563"/><rect x="91" width="140" height="30" rx="6" fill="#8250df"/><rect x="85" width="12" height="30" fill="#4b5563"/><rect x="91" width="6" height="30" fill="#8250df"/>
+<text x="45.5" y="20" text-anchor="middle" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="12" font-weight="600" fill="#fff">code review</text>
+<text x="161.0" y="20" text-anchor="middle" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="12" font-weight="700" fill="#fff">every pull request</text>
+</svg>

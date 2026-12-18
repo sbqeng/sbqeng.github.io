@@ -4,10 +4,10 @@
 
 Test automation, AI/LLM quality, high-load API testing.
 
-[![Live site](https://img.shields.io/badge/live-sbqeng.github.io-4acaa8?style=for-the-badge)](https://sbqeng.github.io/)
-[![Tests](https://img.shields.io/github/actions/workflow/status/sbqeng/sbqeng.github.io/tests.yml?branch=master&label=tests&style=for-the-badge)](https://github.com/sbqeng/sbqeng.github.io/actions/workflows/tests.yml)
-[![Code review](https://img.shields.io/github/actions/workflow/status/sbqeng/sbqeng.github.io/code-review.yml?label=auto%20review&style=for-the-badge)](https://github.com/sbqeng/sbqeng.github.io/actions/workflows/code-review.yml)
-[![Last commit](https://img.shields.io/github/last-commit/sbqeng/sbqeng.github.io?style=for-the-badge)](https://github.com/sbqeng/sbqeng.github.io/commits/master)
+[<img src="assets/readme/badge-live.svg" alt="live: sbqeng.github.io">](https://sbqeng.github.io/)
+[<img src="assets/readme/badge-tests.svg" alt="tests: 294 checks">](https://github.com/sbqeng/sbqeng.github.io/actions/workflows/tests.yml)
+[<img src="assets/readme/badge-review.svg" alt="code review: every pull request">](https://github.com/sbqeng/sbqeng.github.io/actions/workflows/code-review.yml)
+[<img src="assets/readme/badge-hosting.svg" alt="hosted on GitHub Pages">](https://pages.github.com/)
 
 <img src="assets/readme/cards.svg" alt="Why: show real work, not just a CV. How: plain HTML, CSS and JS, no build step. Proof: 294 automated checks on every change." width="880">
 
@@ -263,6 +263,7 @@ Ideas, not promises. Order is roughly by value.
 | | |
 | --- | --- |
 | Live site | https://sbqeng.github.io/ |
+| Latest test and review runs | [Tests](https://github.com/sbqeng/sbqeng.github.io/actions/workflows/tests.yml) · [Code review](https://github.com/sbqeng/sbqeng.github.io/actions/workflows/code-review.yml) |
 | Latest big changes (Dec 2026) | Light/dark theme, flat Recommendations with photos, services banner, new Mission section, clean section addresses, full test suite, automatic code review |
 | Work in progress | See the [open pull requests](https://github.com/sbqeng/sbqeng.github.io/pulls) and the [commit history](https://github.com/sbqeng/sbqeng.github.io/commits/master) |
 

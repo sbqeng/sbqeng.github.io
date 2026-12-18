@@ -92,7 +92,27 @@ def roadmap() -> str:
 """
 
 
+# Badges: file name, left label, right text, colour of the right part.
+BADGES = [("badge-live.svg", "live", "sbqeng.github.io", "#0f9d9a"),
+          ("badge-tests.svg", "tests", f"{TOTAL_CHECKS} checks", "#2da44e"),
+          ("badge-review.svg", "code review", "every pull request", "#8250df"),
+          ("badge-hosting.svg", "hosted on", "GitHub Pages", "#0969da")]
+
+
+def badge(label: str, value: str, colour: str) -> str:
+    """A flat two-part badge. Width is estimated from the text length (7 pixels per letter)."""
+    left, right = 14 + 7 * len(label), 14 + 7 * len(value)
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{left + right}" height="30" viewBox="0 0 {left + right} 30" role="img" aria-label="{label}: {value}">
+<rect width="{left}" height="30" rx="6" fill="#4b5563"/><rect x="{left}" width="{right}" height="30" rx="6" fill="{colour}"/><rect x="{left - 6}" width="12" height="30" fill="#4b5563"/><rect x="{left}" width="6" height="30" fill="{colour}"/>
+<text x="{left / 2}" y="20" text-anchor="middle" {FONT} font-size="12" font-weight="600" fill="#fff">{label}</text>
+<text x="{left + right / 2}" y="20" text-anchor="middle" {FONT} font-size="12" font-weight="700" fill="#fff">{value}</text>
+</svg>
+"""
+
+
 if __name__ == "__main__":
+    for name, label, value, colour in BADGES:
+        write(name, badge(label, value, colour))
     write("banner.svg", banner())
     write("cards.svg", cards())
     write("test-pyramid.svg", donut("Test pyramid", PYRAMID, TOTAL_CHECKS, "checks"))
