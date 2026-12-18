@@ -55,3 +55,5 @@ npm run test:unit                 # Vitest: small script logic (routes, carousel
 npm run test:e2e                  # Playwright UI + API tests against a GitHub-Pages-like local server
 BASE_URL=https://sbqeng.github.io npm run test:api   # same API checks against the live site
 ```
+
+Every pull request also gets an automatic code review (`.github/workflows/code-review.yml`).
