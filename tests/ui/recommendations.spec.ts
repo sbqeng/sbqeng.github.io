@@ -93,6 +93,7 @@ test('a manual click restarts the waiting time before the next automatic move', 
   await home.open();
   await home.scrollTo(home.recommendations.card);
   await home.waitForVisibility('#recommendations', true);
+  await home.freezeClock();
   await page.clock.runFor(ROTATION_DELAY.recommendations - 1000);
   await home.recommendations.nextArrow.click();
   await page.mouse.move(0, 0);

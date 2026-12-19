@@ -30,7 +30,7 @@ Sections, in page order: `mission`, `things`, `accomplishments`, `resume`, `reco
 GitHub Pages has no server routing. `/resume` is not a file, so GitHub answers 404 and runs `404.html`.
 `404.html` sends known section names to `/?s=resume`; `addons.js` then scrolls to the section and shows the clean `/resume` address.
 Menu clicks use the same code path (`main.js`), so clicking and opening directly look the same.
-Do not add a real file or folder named like a section: it would hide this redirect.
+Do not add a real file or folder named like a section (also not `resume.html`: GitHub Pages serves it at `/resume`): it would hide this redirect.
 
 ## Commands
 

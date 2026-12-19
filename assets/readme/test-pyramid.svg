@@ -1,12 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="440" height="200" viewBox="0 0 440 200" role="img" aria-label="Test pyramid">
 <rect x="1" y="1" width="438" height="198" rx="14" fill="#fff" stroke="#d0d7de"/>
 <circle cx="100" cy="100" r="64" fill="none" stroke="#eaeef2" stroke-width="24"/>
-<circle cx="100" cy="100" r="64" fill="none" stroke="#0969da" stroke-width="24" stroke-dasharray="94.38 402.12" stroke-dashoffset="-0.00" transform="rotate(-90 100 100)"/>
-<circle cx="100" cy="100" r="64" fill="none" stroke="#2da44e" stroke-width="24" stroke-dasharray="205.17 402.12" stroke-dashoffset="-94.38" transform="rotate(-90 100 100)"/>
-<circle cx="100" cy="100" r="64" fill="none" stroke="#e8590c" stroke-width="24" stroke-dasharray="102.58 402.12" stroke-dashoffset="-299.54" transform="rotate(-90 100 100)"/>
-<text x="100" y="106" text-anchor="middle" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="38" font-weight="700" fill="#1f2328">294</text><text x="100" y="128" text-anchor="middle" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="11" fill="#57606a">checks</text>
+<circle cx="100" cy="100" r="64" fill="none" stroke="#0969da" stroke-width="24" stroke-dasharray="94.70 402.12" stroke-dashoffset="-0.00" transform="rotate(-90 100 100)"/>
+<circle cx="100" cy="100" r="64" fill="none" stroke="#2da44e" stroke-width="24" stroke-dasharray="205.87 402.12" stroke-dashoffset="-94.70" transform="rotate(-90 100 100)"/>
+<circle cx="100" cy="100" r="64" fill="none" stroke="#e8590c" stroke-width="24" stroke-dasharray="101.56 402.12" stroke-dashoffset="-300.56" transform="rotate(-90 100 100)"/>
+<text x="100" y="106" text-anchor="middle" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="38" font-weight="700" fill="#1f2328">293</text><text x="100" y="128" text-anchor="middle" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="11" fill="#57606a">checks</text>
 <text x="214" y="60" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="20" font-weight="700" fill="#1f2328">Test pyramid</text>
 <rect x="214" y="76" width="14" height="14" rx="3" fill="#0969da"/><text x="236" y="89" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="15" fill="#1f2328"><tspan font-weight="700">69</tspan> unit (Vitest)</text>
 <rect x="214" y="106" width="14" height="14" rx="3" fill="#2da44e"/><text x="236" y="119" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="15" fill="#1f2328"><tspan font-weight="700">150</tspan> browser (Playwright UI)</text>
-<rect x="214" y="136" width="14" height="14" rx="3" fill="#e8590c"/><text x="236" y="149" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="15" fill="#1f2328"><tspan font-weight="700">75</tspan> HTTP (Playwright API)</text>
+<rect x="214" y="136" width="14" height="14" rx="3" fill="#e8590c"/><text x="236" y="149" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="15" fill="#1f2328"><tspan font-weight="700">74</tspan> HTTP (Playwright API)</text>
 </svg>

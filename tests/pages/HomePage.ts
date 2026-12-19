@@ -55,6 +55,14 @@ export class HomePage {
     await locator.scrollIntoViewIfNeeded();
   }
 
+  /**
+   * Stops the fake clock, so from here on only `page.clock.runFor` moves time.
+   * Needed for exact timing checks: otherwise real seconds pass too (slow on a live site) and add to the fake ones.
+   */
+  async freezeClock(): Promise<void> {
+    await this.page.clock.pauseAt(await this.page.evaluate(() => Date.now() + 50));
+  }
+
   /** Everything a visitor can read on the page. */
   async visibleText(): Promise<string> {
     return this.page.locator('body').innerText();

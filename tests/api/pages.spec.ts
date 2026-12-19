@@ -1,7 +1,7 @@
 /** HTTP answers for pages: what is served, what is a 404, and what must never be served. */
 import { test, expect } from '@playwright/test';
 import { SECTION_IDS } from '../support/sections';
-import { NOT_SECTION_ADDRESSES, ODD_ADDRESSES, PRIVATE_ADDRESSES } from '../data/addresses';
+import { NOT_SECTION_ADDRESSES, ODD_ADDRESSES, BROKEN_ENCODING_ADDRESSES, PRIVATE_ADDRESSES } from '../data/addresses';
 
 test.describe('pages that exist', () => {
   for (const path of ['/', '/index.html']) {
@@ -39,6 +39,14 @@ test.describe('unknown addresses', () => {
       const response = await request.get(path);
       expect(response.status()).toBe(404);
       expect(await response.text()).toContain('Back to the website');
+    });
+  }
+
+  for (const path of BROKEN_ENCODING_ADDRESSES) {
+    test(`${path} (broken percent code) answers with an error, not a page`, async ({ request }) => {
+      const response = await request.get(path);
+      expect([400, 404]).toContain(response.status()); // GitHub Pages says 400, the local servers say 404
+      expect(await response.text()).not.toContain('id="mission"');
     });
   }
 

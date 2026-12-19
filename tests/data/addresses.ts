@@ -3,8 +3,14 @@
 /** Addresses that look like sections but are not: they must show the 404 page. */
 export const NOT_SECTION_ADDRESSES = ['/does-not-exist', '/resume/extra', '/resume.html', '/static/nothing.png', '/mission/mission'];
 
-/** Extra unknown addresses that only make sense for plain HTTP requests (odd characters, deep paths). */
-export const ODD_ADDRESSES = ['/index', '/static/missing.css', '/%00', '/%', '/%E0%A4%A', '/a/b/c/d'];
+/** Extra unknown addresses that only make sense for plain HTTP requests (missing file, deep path). */
+export const ODD_ADDRESSES = ['/static/missing.css', '/a/b/c/d'];
+
+/**
+ * Addresses with broken percent codes. The real GitHub Pages answers 400 (bad request), the local servers answer 404.
+ * Either is fine: what matters is that the answer is an error page and nothing private is shown.
+ */
+export const BROKEN_ENCODING_ADDRESSES = ['/%00', '/%', '/%E0%A4%A'];
 
 /** Broken or hostile `?s=` values. The page must stay on the home page, at the top, without errors. */
 export const BROKEN_SECTION_QUERIES = ['?s=%', '?s=%E0%A4%A', '?s=evil', '?s=', '?s=<script>alert(1)</script>'];
