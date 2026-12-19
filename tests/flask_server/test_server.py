@@ -29,11 +29,18 @@ class LocalServerTest(unittest.TestCase):
                 self.assertIn(b"routes.js", response.data)
 
     def test_unknown_address_shows_the_404_page(self):
-        for address in ["/does-not-exist", "/resume/extra", "/a/b/c", "/%", "/%E0%A4%A"]:
+        for address in ["/does-not-exist", "/resume/extra", "/a/b/c", "/%", "/%00", "/%E0%A4%A"]:
             with self.subTest(address=address):
                 response = self.client.get(address)
                 self.assertEqual(response.status_code, 404)
                 self.assertIn(b"Back to the website", response.data)
+
+    def test_name_without_html_finds_the_page_like_github_pages(self):
+        for address in ["/index", "/index.html"]:
+            with self.subTest(address=address):
+                response = self.client.get(address, follow_redirects=True)  # Flask may redirect /index.html to /
+                self.assertEqual(response.status_code, 200)
+                self.assertIn(b'id="mission"', response.data)
 
     def test_hidden_and_outside_files_are_not_served(self):
         for address in ["/.git/config", "/.git/HEAD", "/../etc/passwd", "/%2e%2e/%2e%2e/etc/passwd", "/.github/workflows/tests.yml"]:

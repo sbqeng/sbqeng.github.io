@@ -3,11 +3,11 @@
 <img src="assets/readme/banner.svg" alt="sbqeng.github.io: personal site of Sviatoslav Bordovskyi. Test automation, AI and LLM quality, high-load API testing." width="880">
 
 [<img src="assets/readme/badge-live.svg" alt="live: sbqeng.github.io">](https://sbqeng.github.io/)
-[<img src="assets/readme/badge-tests.svg" alt="tests: 293 checks">](https://github.com/sbqeng/sbqeng.github.io/actions/workflows/tests.yml)
+[<img src="assets/readme/badge-tests.svg" alt="tests: 299 checks">](https://github.com/sbqeng/sbqeng.github.io/actions/workflows/tests.yml)
 [<img src="assets/readme/badge-review.svg" alt="code review: every pull request">](https://github.com/sbqeng/sbqeng.github.io/actions/workflows/code-review.yml)
 [<img src="assets/readme/badge-hosting.svg" alt="hosted on GitHub Pages">](https://pages.github.com/)
 
-<img src="assets/readme/cards.svg" alt="Why: show real work, not just a CV. How: plain HTML, CSS and JS, no build step. Proof: 293 automated checks on every change." width="880">
+<img src="assets/readme/cards.svg" alt="Why: show real work, not just a CV. How: plain HTML, CSS and JS, no build step. Proof: 299 automated checks on every change." width="880">
 
 </div>
 
@@ -36,8 +36,8 @@
 
 <table>
 <tr>
-<td width="50%"><img src="assets/readme/test-pyramid.svg" alt="Test pyramid: 69 unit, 150 browser and 74 HTTP tests, 293 in total" width="440"></td>
-<td width="50%"><img src="assets/readme/test-coverage.svg" alt="Coverage of the 225 browser and HTTP tests: 67 addresses and menu, 64 page sections, 49 files and links, 33 layout and theme, 11 content and accessibility" width="440"></td>
+<td width="50%"><img src="assets/readme/test-pyramid.svg" alt="Test pyramid: 69 unit, 150 browser, 74 HTTP and 6 local-server tests, 299 in total" width="440"></td>
+<td width="50%"><img src="assets/readme/test-coverage.svg" alt="Coverage of the 224 browser and HTTP tests: 67 addresses and menu, 64 page sections, 49 files and links, 33 layout and theme, 11 content and accessibility" width="440"></td>
 </tr>
 </table>
 
@@ -199,6 +199,7 @@ CHECK_EXTERNAL=1 npm run test:api  # also check that outside links answer
 | Unit | Vitest | 69 | Address rules and carousel timing, including broken input |
 | UI | Playwright | 150 | What a visitor sees and does, in a real Chromium |
 | API | Playwright request client | 74 (1 gated by `CHECK_EXTERNAL=1`) | HTTP answers, files, link hygiene |
+| Local server | Python unittest | 6 | The Flask helper serves files and the 404 page like GitHub Pages |
 
 Every pull request runs all of it on GitHub, plus the automatic code review. Carousel timing uses a fake clock, so tests are fast and never flaky from waiting.
 

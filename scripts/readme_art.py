@@ -35,18 +35,19 @@ class Facts:
     unit: int
     ui: int
     api: int
+    python: int
     per_file: dict
     roadmap_done: int
     roadmap_total: int
 
     @property
     def total(self) -> int:
-        return self.unit + self.ui + self.api
+        return self.unit + self.ui + self.api + self.python
 
     @property
     def pyramid(self) -> list:
-        return [("unit (Vitest)", self.unit, "#0969da"), ("browser (Playwright UI)", self.ui, "#2da44e"),
-                ("HTTP (Playwright API)", self.api, "#e8590c")]
+        return [("unit (Vitest)", self.unit, "#0969da"), ("browser (Playwright)", self.ui, "#2da44e"),
+                ("HTTP (Playwright)", self.api, "#e8590c"), ("local server (Python)", self.python, "#8250df")]
 
     @property
     def coverage(self) -> list:
@@ -82,13 +83,14 @@ def count_browser_tests() -> dict:
 def read_facts() -> Facts:
     per_file = count_browser_tests()
     unit = run_json(["npx", "vitest", "run", "--reporter=json"])["numTotalTests"]
+    python = sum(path.read_text(encoding="utf-8").count("    def test_") for path in (ROOT / "tests" / "flask_server").glob("test_*.py"))
     text = README.read_text(encoding="utf-8")
     roadmap = text[text.index("## 🗺 Roadmap"):text.index("## 📈 Status")]
     done = roadmap.count("- [x]")
     return Facts(unit=unit,
                  ui=sum(n for name, n in per_file.items() if name.startswith("ui/")),
                  api=sum(n for name, n in per_file.items() if name.startswith("api/")),
-                 per_file=per_file, roadmap_done=done, roadmap_total=done + roadmap.count("- [ ]"))
+                 python=python, per_file=per_file, roadmap_done=done, roadmap_total=done + roadmap.count("- [ ]"))
 
 
 # ---------------------------------------------------------------- drawing
@@ -199,7 +201,7 @@ def write_pictures(facts: Facts) -> None:
 def check_readme(facts: Facts) -> int:
     """Lists numbers in README.md that differ from the real ones. Returns how many are wrong."""
     text = README.read_text(encoding="utf-8")
-    expected = [f"| Unit | Vitest | {facts.unit} |", f"| UI | Playwright | {facts.ui} |", f"| API | Playwright request client | {facts.api} ",
+    expected = [f"| Unit | Vitest | {facts.unit} |", f"| UI | Playwright | {facts.ui} |", f"| API | Playwright request client | {facts.api} ", f"| Local server | Python unittest | {facts.python} |",
                 f"{facts.total} automated checks", f"{facts.roadmap_done} of {facts.roadmap_total}"]
     expected += [f"| {n} |" for _, n, _ in facts.coverage]
     missing = [item for item in expected if item not in text]
