@@ -127,6 +127,7 @@ Also:
 │   ├── unit/                   Vitest: routing rules, carousel timer
 │   ├── ui/                     Playwright: what a visitor sees and does
 │   ├── api/                    Playwright: HTTP answers, files, links
+│   ├── flask_server/           Python unittest: the local Flask helper
 │   ├── pages/                  page objects: one small class per part of the page
 │   ├── data/                   what the tests expect, and the addresses they try
 │   └── support/                shared test, HTML helpers, GitHub-Pages-like test server
@@ -134,7 +135,7 @@ Also:
 ├── scripts/readme_art.py       redraws those pictures from the real test counts
 ├── .github/workflows/          tests.yml, code-review.yml
 ├── CLAUDE.md                   rules for anyone changing this repo (human or AI)
-├── server.py, templates/       Flask helper for local development
+├── server.py, templates/       Flask helper for local development (templates/ holds a plain example page)
 └── package.json                test tooling only
 ```
 
@@ -164,7 +165,7 @@ npm run serve                       # then open http://localhost:8766
 
 Plain `python3 -m http.server` also shows the page, but section addresses such as `/resume` will not work there, because that tiny server has no 404 page.
 
-**Flask helper (optional):** `pip install flask && python server.py`. Heads-up: `server.py` renders `index.html` from the `templates/` folder, but `index.html` now lives in the repository root, so this route needs a small fix before you rely on it.
+**Flask helper (optional):** `pip install flask && python server.py`, then open http://127.0.0.1:5000. It serves the repository files and answers unknown addresses with `404.html`, like GitHub Pages, so `/resume` works too. Its own tests: `python -m unittest discover tests/flask_server`.
 
 ## 🔗 How section addresses work
 
@@ -240,15 +241,15 @@ There is no line-coverage percentage because the site is plain browser scripts. 
 
 ## 🗺 Roadmap
 
-<img src="assets/readme/roadmap.svg" alt="Roadmap: 3 of 11 items done" width="880">
+<img src="assets/readme/roadmap.svg" alt="Roadmap: 4 of 11 items done" width="880">
 
 Ideas, not promises. Order is roughly by value.
 
 - [x] Light and dark theme
 - [x] Automatic code review on every pull request
 - [x] Tests in CI (unit, UI and API as separate steps)
+- [x] Fix the Flask helper (`server.py`), with its own tests
 - [ ] Run the UI tests in Firefox and WebKit as well
-- [ ] Fix or retire the Flask helper (`server.py` and `templates/`)
 - [ ] Accessibility audit with an automated tool (contrast, landmarks) added to CI
 - [ ] Page-weight and speed budget check in CI
 - [ ] Visual snapshot tests for the banner and the Mission section

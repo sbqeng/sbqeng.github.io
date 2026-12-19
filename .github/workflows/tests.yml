@@ -13,6 +13,8 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      - name: Local server tests (Python)
+        run: pip install flask && python -W ignore -m unittest discover tests/flask_server
       - run: npx playwright install --with-deps chromium
       - run: npm run test:unit
       - name: UI tests (browser)

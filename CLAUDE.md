@@ -18,12 +18,12 @@ Sections, in page order: `mission`, `things`, `accomplishments`, `resume`, `reco
 | `static/assets/js/routes.js` | The list of sections and the address rules (shared by site, 404 page and tests) |
 | `static/assets/js/rotator.js` | The one auto-rotation helper used by every carousel |
 | `static/assets/js/` others | `main.js` (template + menu scrolling), `addons.js` (address handling), `theme.js`, `mission.js`, `recommendations.js`, `resume.js` |
-| `tests/unit`, `tests/ui`, `tests/api` | Vitest unit tests, Playwright browser tests, Playwright HTTP tests |
+| `tests/unit`, `tests/ui`, `tests/api`, `tests/flask_server` | Vitest unit tests, Playwright browser tests, Playwright HTTP tests, Python tests for `server.py` |
 | `tests/pages/` | Page objects: `HomePage` plus one small component per part of the page (menu, hero, mission, ...) and the shared `carousels.ts` |
 | `tests/data/` | What the tests expect (`site-facts.ts`) and the web addresses they try (`addresses.ts`) |
 | `tests/support/` | The shared `test` (adds `home` and the "no JavaScript errors" rule), HTML helpers for API tests, and the GitHub-Pages-like test server |
 | `assets/readme/`, `scripts/readme_art.py` | The pictures in README.md and the script that draws them. Never edit an SVG by hand: run `python3 scripts/readme_art.py` (it reads the real test counts and the README roadmap), then `python3 scripts/readme_art.py --check` to see if numbers typed in the README text are stale |
-| `server.py`, `templates/` | Flask helper for local development (see README); GitHub Pages does not run it. `templates/sviatoslav.html` is a plain example page for testing. Note: `server.py` renders `index.html` from `templates/`, but `index.html` now lives at the repo root, so check this before relying on it |
+| `server.py`, `templates/` | Flask helper for local development: serves the repo files and answers unknown addresses with `404.html`, like GitHub Pages (see README). Its tests are in `tests/flask_server` (`python -m unittest discover tests/flask_server`). `templates/sviatoslav.html` is a plain example page |
 
 ## How addresses work (important)
 
