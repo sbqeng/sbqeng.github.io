@@ -3,11 +3,11 @@
 <img src="assets/readme/banner.svg" alt="sbqeng.github.io: personal site of Sviatoslav Bordovskyi. Test automation, AI and LLM quality, high-load API testing." width="880">
 
 [<img src="assets/readme/badge-live.svg" alt="live: sbqeng.github.io">](https://sbqeng.github.io/)
-[<img src="assets/readme/badge-tests.svg" alt="tests: 294 checks">](https://github.com/sbqeng/sbqeng.github.io/actions/workflows/tests.yml)
+[<img src="assets/readme/badge-tests.svg" alt="tests: 299 checks">](https://github.com/sbqeng/sbqeng.github.io/actions/workflows/tests.yml)
 [<img src="assets/readme/badge-review.svg" alt="code review: every pull request">](https://github.com/sbqeng/sbqeng.github.io/actions/workflows/code-review.yml)
 [<img src="assets/readme/badge-hosting.svg" alt="hosted on GitHub Pages">](https://pages.github.com/)
 
-<img src="assets/readme/cards.svg" alt="Why: show real work, not just a CV. How: plain HTML, CSS and JS, no build step. Proof: 294 automated checks on every change." width="880">
+<img src="assets/readme/cards.svg" alt="Why: show real work, not just a CV. How: plain HTML, CSS and JS, no build step. Proof: 299 automated checks on every change." width="880">
 
 </div>
 
@@ -36,8 +36,8 @@
 
 <table>
 <tr>
-<td width="50%"><img src="assets/readme/test-pyramid.svg" alt="Test pyramid: 69 unit, 150 browser and 75 HTTP tests, 294 in total" width="440"></td>
-<td width="50%"><img src="assets/readme/test-coverage.svg" alt="Coverage of the 225 browser and HTTP tests: 68 addresses and menu, 64 page sections, 49 files and links, 33 layout and theme, 11 content and accessibility" width="440"></td>
+<td width="50%"><img src="assets/readme/test-pyramid.svg" alt="Test pyramid: 69 unit, 150 browser, 74 HTTP and 6 local-server tests, 299 in total" width="440"></td>
+<td width="50%"><img src="assets/readme/test-coverage.svg" alt="Coverage of the 224 browser and HTTP tests: 67 addresses and menu, 64 page sections, 49 files and links, 33 layout and theme, 11 content and accessibility" width="440"></td>
 </tr>
 </table>
 
@@ -45,7 +45,7 @@
 
 | | Area | Tests | Strength | Biggest gap |
 | --- | --- | ---: | --- | --- |
-| 🟢 | Addresses and menu | 68 | Strong | Real GitHub Pages host (a look-alike server is tested) |
+| 🟢 | Addresses and menu | 67 | Strong | Live-site run is by hand (`BASE_URL=...`), not in CI |
 | 🟢 | Page sections and carousels | 64 | Strong | Touch swipe, the typing animation |
 | 🟢 | Files and links | 49 | Solid | Outside links answer only on demand (`CHECK_EXTERNAL=1`) |
 | 🟡 | Layout and theme | 33 | Good | Windows under 600 px tall, print layout |
@@ -127,6 +127,7 @@ Also:
 │   ├── unit/                   Vitest: routing rules, carousel timer
 │   ├── ui/                     Playwright: what a visitor sees and does
 │   ├── api/                    Playwright: HTTP answers, files, links
+│   ├── flask_server/           Python unittest: the local Flask helper
 │   ├── pages/                  page objects: one small class per part of the page
 │   ├── data/                   what the tests expect, and the addresses they try
 │   └── support/                shared test, HTML helpers, GitHub-Pages-like test server
@@ -134,7 +135,7 @@ Also:
 ├── scripts/readme_art.py       redraws those pictures from the real test counts
 ├── .github/workflows/          tests.yml, code-review.yml
 ├── CLAUDE.md                   rules for anyone changing this repo (human or AI)
-├── server.py, templates/       Flask helper for local development
+├── server.py, templates/       Flask helper for local development (templates/ holds a plain example page)
 └── package.json                test tooling only
 ```
 
@@ -164,7 +165,7 @@ npm run serve                       # then open http://localhost:8766
 
 Plain `python3 -m http.server` also shows the page, but section addresses such as `/resume` will not work there, because that tiny server has no 404 page.
 
-**Flask helper (optional):** `pip install flask && python server.py`. Heads-up: `server.py` renders `index.html` from the `templates/` folder, but `index.html` now lives in the repository root, so this route needs a small fix before you rely on it.
+**Flask helper (optional):** `pip install flask && python server.py`, then open http://127.0.0.1:5000. It serves the repository files and answers unknown addresses with `404.html`, like GitHub Pages, so `/resume` works too. Its own tests: `python -m unittest discover tests/flask_server`.
 
 ## 🔗 How section addresses work
 
@@ -189,7 +190,7 @@ npm run test:unit                  # fast, no browser
 npm run test:e2e                   # UI + API tests (starts its own local server)
 npm run test:ui                    # only UI tests
 npm run test:api                   # only API tests
-BASE_URL=https://sbqeng.github.io npm run test:api   # API tests against the live site
+BASE_URL=https://sbqeng.github.io npm run test:e2e   # the same UI and API tests against the live site
 CHECK_EXTERNAL=1 npm run test:api  # also check that outside links answer
 ```
 
@@ -197,7 +198,8 @@ CHECK_EXTERNAL=1 npm run test:api  # also check that outside links answer
 | --- | --- | --- | --- |
 | Unit | Vitest | 69 | Address rules and carousel timing, including broken input |
 | UI | Playwright | 150 | What a visitor sees and does, in a real Chromium |
-| API | Playwright request client | 75 (1 gated by `CHECK_EXTERNAL=1`) | HTTP answers, files, link hygiene |
+| API | Playwright request client | 74 (1 gated by `CHECK_EXTERNAL=1`) | HTTP answers, files, link hygiene |
+| Local server | Python unittest | 6 | The Flask helper serves files and the 404 page like GitHub Pages |
 
 Every pull request runs all of it on GitHub, plus the automatic code review. Carousel timing uses a fake clock, so tests are fast and never flaky from waiting.
 
@@ -240,15 +242,15 @@ There is no line-coverage percentage because the site is plain browser scripts. 
 
 ## 🗺 Roadmap
 
-<img src="assets/readme/roadmap.svg" alt="Roadmap: 3 of 11 items done" width="880">
+<img src="assets/readme/roadmap.svg" alt="Roadmap: 4 of 11 items done" width="880">
 
 Ideas, not promises. Order is roughly by value.
 
 - [x] Light and dark theme
 - [x] Automatic code review on every pull request
 - [x] Tests in CI (unit, UI and API as separate steps)
+- [x] Fix the Flask helper (`server.py`), with its own tests
 - [ ] Run the UI tests in Firefox and WebKit as well
-- [ ] Fix or retire the Flask helper (`server.py` and `templates/`)
 - [ ] Accessibility audit with an automated tool (contrast, landmarks) added to CI
 - [ ] Page-weight and speed budget check in CI
 - [ ] Visual snapshot tests for the banner and the Mission section
