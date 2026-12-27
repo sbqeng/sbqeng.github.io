@@ -21,6 +21,7 @@
 [What it does](#-what-it-does) ·
 [What it does not do](#-what-it-does-not-do) ·
 [Tech stack](#-tech-stack) ·
+[Architecture](#-architecture) ·
 [Project structure](#-project-structure) ·
 [Run it locally](#-run-it-locally) ·
 [Write a blog post](#️-write-a-blog-post) ·
@@ -110,6 +111,94 @@ Also:
 | CI | GitHub Actions: tests, and an automatic AI code review on every pull request |
 | Local helper | Flask (`server.py`) for local development, see [Run it locally](#-run-it-locally) |
 
+## 🏛 Architecture
+
+The site has no server code and no database. Everything is a file in this repository, and GitHub turns the files into a website.
+
+### The website on one map
+
+```mermaid
+%%{init: {'theme': 'base', 'themeVariables': {'fontFamily': 'Lato, Helvetica, Arial, sans-serif', 'cScale0': '#4acaa8', 'cScale1': '#ffb84d', 'cScale2': '#f58ab5', 'cScale3': '#a9a2f2', 'cScale4': '#7fc4f5', 'cScale5': '#ffd98a', 'git0': '#1f9d86', 'gitBranchLabel0': '#ffffff', 'cScaleLabel0': '#1f2328', 'cScaleLabel1': '#1f2328', 'cScaleLabel2': '#1f2328', 'cScaleLabel3': '#1f2328', 'cScaleLabel4': '#1f2328', 'cScaleLabel5': '#1f2328'}}}%%
+mindmap
+  root((sbqeng.github.io))
+    Pages
+      Home page
+        Mission
+        Blog
+        Accomplishments
+        Resume
+        Recommendations
+      All posts
+      One post
+      Not found page
+    Content
+      Blog posts
+      Sticky notes
+      Photos
+      Resume PDF
+    Look
+      Page layouts
+      Shared side menu
+      Light and dark theme
+    Behaviour
+      Section addresses
+      Carousels
+      Theme switch
+    Quality
+      Unit tests
+      Browser tests
+      HTTP tests
+      Code review
+```
+
+### From a change to a visitor
+
+```mermaid
+%%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#d9f5ec', 'primaryTextColor': '#1f2328', 'primaryBorderColor': '#1f9d86', 'lineColor': '#8a94a0', 'edgeLabelBackground': '#eef1f4', 'fontFamily': 'Lato, Helvetica, Arial, sans-serif'}}}%%
+flowchart LR
+    P["New blog post"]:::write --> M["master branch"]:::build
+    C["Code change"]:::write --> R["Pull request"]:::check
+    R --> T["Tests, review"]:::check
+    T --> M
+    M --> J["Jekyll build"]:::build
+    J --> W["Live website"]:::show
+    classDef write fill:#ffe9a8,stroke:#c98a00,color:#1f2328
+    classDef check fill:#d9d6fb,stroke:#7b4bd8,color:#1f2328
+    classDef build fill:#c9f0e2,stroke:#1f9d86,color:#1f2328
+    classDef show fill:#ffd3e2,stroke:#d6336c,color:#1f2328
+```
+
+A blog post can go straight to `master`. Code goes through a pull request, where the tests and the automatic review run first.
+
+### What a page is made of
+
+```mermaid
+%%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#d9f5ec', 'primaryTextColor': '#1f2328', 'primaryBorderColor': '#1f9d86', 'lineColor': '#8a94a0', 'edgeLabelBackground': '#eef1f4', 'fontFamily': 'Lato, Helvetica, Arial, sans-serif'}}}%%
+flowchart LR
+    I["index.html"]:::write --> J["Jekyll"]:::build
+    N["_posts: the texts"]:::write --> J
+    D["_data: sticky notes"]:::write --> J
+    L["_layouts and _includes: the frame and shared parts"]:::write --> J
+    J --> H["Ready HTML pages"]:::build
+    S["static: styles, scripts, pictures"]:::write --> B["Visitor's browser"]:::show
+    H --> B
+    classDef write fill:#ffe9a8,stroke:#c98a00,color:#1f2328
+    classDef check fill:#d9d6fb,stroke:#7b4bd8,color:#1f2328
+    classDef build fill:#c9f0e2,stroke:#1f9d86,color:#1f2328
+    classDef show fill:#ffd3e2,stroke:#d6336c,color:#1f2328
+```
+
+### Which script does what
+
+| Script | Job | Used by |
+| --- | --- | --- |
+| `routes.js` | The list of sections and the address rules | Home page, 404 page, tests |
+| `addons.js` | Opens the right section for an address such as `/resume` | Home page |
+| `main.js` | Side menu, smooth scrolling, phone menu | Every page except 404 |
+| `theme.js` | Light and dark switch, remembers the choice in the browser | Every page except 404 |
+| `rotator.js` | Timing and pausing for everything that rotates | Banner, Mission, Recommendations |
+| `mission.js`, `recommendations.js`, `resume.js` | One part of the home page each | Home page |
+
 ## 🗂 Project structure
 
 <details>
@@ -148,11 +237,6 @@ Also:
 ```
 
 </details>
-
-Two small shared scripts keep the code simple:
-
-- `routes.js`: the list of sections and the address rules. Used by the site, the 404 page and the tests.
-- `rotator.js`: the one auto-rotation helper behind all three carousels.
 
 ## 🚀 Run it locally
 
