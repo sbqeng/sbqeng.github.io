@@ -57,8 +57,8 @@ export const SITE_URL = 'https://sbqeng.github.io';
 
 /** What Google reads about the home page. Google cuts longer texts, and stops trusting the owner when the code goes missing. */
 export const HOME_PAGE_FOR_GOOGLE = {
-  title: 'Sviatoslav Bordovskyi | Test automation with a sense of humour',
-  description: 'I build automated tests that teams can trust, for AI products too. Fewer surprises on release day, and a blog with honest mistakes and a few jokes.',
+  title: 'Sviatoslav Bordovskyi | Your bugs already know my name',
+  description: 'Senior SDET. I build automated tests that teams can trust, for AI products too. I also lost my own resume on my own website. The blog explains how.',
   ownerCode: 'QdkQHQuk3U5LYS8hKgcpKN3AucAUJxQ_fcKr776s-0I',
 };
 
