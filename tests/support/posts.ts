@@ -40,10 +40,10 @@ function readTopLines(text: string): Record<string, string> {
   return Object.fromEntries(Object.entries(readRawTopLines(text)).map(([name, value]) => [name, value.replace(/^(["'])(.*)\1$/, '$2')]));
 }
 
-/** True when Jekyll would misread the value: a colon breaks the top lines, " #" cuts the text off, and some first characters have a special meaning. */
+/** True when Jekyll would misread the value: a colon breaks the top lines, " #" cuts the text off, and some first characters (also a quote mark) have a special meaning. */
 function needsQuotes(value: string): boolean {
-  const isQuoted = /^(["']).*\1$/.test(value);
-  return !isQuoted && /: |:$| #|^[[\]{}*&!|>%@`#,?-]/.test(value);
+  const isQuoted = /^("([^"\\]|\\.)*"|'([^']|'')*')$/.test(value);
+  return !isQuoted && /: |:$| #|^["'[\]{}*&!|>%@`#,?-]/.test(value);
 }
 
 /** Turns one post file into facts. A mistake that would break the post on the website gives an error that says what to fix. */

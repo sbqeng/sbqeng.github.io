@@ -25,6 +25,12 @@ describe('parsePost', () => {
     expect(parsePost(GOOD_FILE, GOOD_TEXT.replace('My post', `"${title}"`)).title).toBe(title);
   });
 
+  it('asks for single quotes around a title that starts with a quotation', () => {
+    const title = '"Who tested this?!" I shouted';
+    expect(() => parsePost(GOOD_FILE, GOOD_TEXT.replace('My post', title))).toThrow(/"title:" line needs quotes/);
+    expect(parsePost(GOOD_FILE, GOOD_TEXT.replace('My post', `'${title}'`)).title).toBe(title);
+  });
+
   it.each(['No jokes, but jokes included', 'It works at 10:30', "It's C# time", 'Well-known bugs'])('accepts the title %j without quotes', (title) => {
     expect(parsePost(GOOD_FILE, GOOD_TEXT.replace('My post', title)).title).toBe(title);
   });

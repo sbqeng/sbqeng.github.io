@@ -11,7 +11,7 @@ A post is one Markdown file. A file in `_posts/` on `master` is public a minute 
 
 1. **Ask before writing.** Three or four short questions: what happened, why it mattered, what was hard, what the owner thinks now. Name the exact situation in every question ("when you opened /resume and got a 404, what did you think?", not "that moment"). Use the answers. If an answer is too thin for the story, ask once more instead of stretching it. Never invent a motive, a feeling, an event or a number: readers will ask the owner about them in an interview.
    Notes can hold things that must stay private (see below). Leave them out, and if a password or key was in them, tell the owner to change it.
-2. **Suggest a title and the headings.** Offer two to four titles when the owner has none. Read how the newest post ends: if it promises another topic next, ask which one comes first.
+2. **Suggest a title and the headings.** Offer two to four titles when the owner has none. Titles are short and funny, with the punchline at the end. A title that explains its own joke is not funny. Read how the newest post ends: if it promises another topic next, ask which one comes first.
 3. **Write the file** on a branch, following the rules below.
 4. **Make the pictures:** one cover for the list and about three pictures in the text (two at least). See Pictures.
 5. **Check it** with the list at the end, then show a preview of the post, the list and the home page card.
@@ -35,7 +35,7 @@ The text starts here.
 
 | Line | Needed? | What for |
 | --- | --- | --- |
-| `title` | Yes | Put it in "quotes" when it has a colon or a `#`. Without them the website loses the title |
+| `title` | Yes | Put it in "quotes" when it has a colon or a `#`. Without them the website loses the title. A title that starts with a quotation goes in 'single quotes' |
 | `description` | Yes | Up to 160 characters, the home page cuts the rest. The same rule for "quotes" |
 | `icon` | No | The home page card, and the list when there is no `image`. A free solid Font Awesome 5 name without `fa-`. Default: `pen` |
 | `image` | No, but better with it | The picture in the list and in link previews. A wide JPG or PNG; the list shows its left and middle part |
