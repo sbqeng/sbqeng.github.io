@@ -55,6 +55,13 @@ export const SAMPLE_POST = { title: 'Sample post', icon: 'users', date: '31 Dece
 /** The public address, which stays the same in the sitemap of a local build. */
 export const SITE_URL = 'https://sbqeng.github.io';
 
+/** What Google reads about the home page. Google cuts longer texts, and stops trusting the owner when the code goes missing. */
+export const HOME_PAGE_FOR_GOOGLE = {
+  title: 'Sviatoslav Bordovskyi | Test automation with a sense of humour',
+  description: 'I build automated tests that teams can trust, for AI products too. Fewer surprises on release day, and a blog with honest mistakes and a few jokes.',
+  ownerCode: 'QdkQHQuk3U5LYS8hKgcpKN3AucAUJxQ_fcKr776s-0I',
+};
+
 /** The "Back to top" button: sections far enough down to need it, and one window for every width of the sidebar. */
 export const TOP_BUTTON_NAME = 'Back to top';
 export const SECTIONS_WITH_TOP_BUTTON = ['accomplishments', 'resume', 'recommendations'];
