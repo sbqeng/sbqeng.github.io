@@ -5,16 +5,19 @@ Guide for anyone (human or AI) changing this repository. Keep it short and true;
 ## What this is
 
 Sviatoslav Bordovskyi's personal website: https://sbqeng.github.io/
-A static one-page site (HTML5 UP "Read Only" template) on GitHub Pages. No build step.
-Sections, in page order: `mission`, `things`, `accomplishments`, `resume`, `recommendations`.
+A static one-page site (HTML5 UP "Read Only" template) on GitHub Pages, plus a small blog at `/posts/`. GitHub Pages builds the blog with Jekyll by itself.
+Sections, in page order: `mission`, `blog`, `accomplishments`, `resume`, `recommendations`.
 
 ## Where things are
 
 | Path | What it holds |
 | --- | --- |
-| `index.html` | The whole page |
+| `index.html` | The home page. Jekyll fills in the sidebar and the Blog section, so look at it with `npm run serve`, not by opening the file |
+| `_posts/`, `_drafts/` | Blog posts as Markdown. `_posts/2026-12-27-my-post.md` is published at `/posts/my-post/`. Drafts are never published; tests use the sample posts in `_drafts/` |
+| `_layouts/`, `posts/index.html`, `_config.yml` | `blog.html` (frame), `post.html` (one post), the list of posts, Jekyll settings |
+| `_includes/`, `_data/known_issues.yml` | `sidebar.html` (the one side menu for every page), `blog_section.html` (Blog section of the home page: newest posts and sticky notes); the texts on the sticky notes |
 | `404.html` | Redirect page for section addresses (`/resume`) and the "not found" page |
-| `static/assets/css/` | `main.css` (template, do not edit), `theme.css` (light/dark, sidebar), `mission.css` (hero, Mission), `recommendations.css`, `resume.css` |
+| `static/assets/css/` | `main.css` (template, do not edit), `theme.css` (light/dark, sidebar), `mission.css` (hero, Mission), `recommendations.css`, `resume.css`, `blog.css` |
 | `static/assets/js/routes.js` | The list of sections and the address rules (shared by site, 404 page and tests) |
 | `static/assets/js/rotator.js` | The one auto-rotation helper used by every carousel |
 | `static/assets/js/` others | `main.js` (template + menu scrolling), `addons.js` (address handling), `theme.js`, `mission.js`, `recommendations.js`, `resume.js` |
@@ -23,7 +26,7 @@ Sections, in page order: `mission`, `things`, `accomplishments`, `resume`, `reco
 | `tests/data/` | What the tests expect (`site-facts.ts`) and the web addresses they try (`addresses.ts`) |
 | `tests/support/` | The shared `test` (adds `home` and the "no JavaScript errors" rule), HTML helpers for API tests, and the GitHub-Pages-like test server |
 | `assets/readme/`, `scripts/readme_art.py` | The pictures in README.md and the script that draws them. Never edit an SVG by hand: run `python3 scripts/readme_art.py` (it reads the real test counts and the README roadmap), then `python3 scripts/readme_art.py --check` to see if numbers typed in the README text are stale |
-| `server.py`, `templates/` | Flask helper for local development: serves the repo files and answers unknown addresses with `404.html`, like GitHub Pages (see README). Its tests are in `tests/flask_server` (`python -m unittest discover tests/flask_server`). `templates/sviatoslav.html` is a plain example page |
+| `server.py`, `templates/` | Flask helper for local development: serves the built site (`npm run build` first) and answers unknown addresses with `404.html`, like GitHub Pages (see README). Its tests are in `tests/flask_server` (`python -m unittest discover tests/flask_server`). `templates/sviatoslav.html` is a plain example page |
 
 ## How addresses work (important)
 
@@ -36,6 +39,7 @@ Do not add a real file or folder named like a section (also not `resume.html`: G
 
 ```bash
 npm install
+bundle install                    # once, Jekyll for the blog (Ruby 3.3)
 npx playwright install chromium   # once
 npm run test:unit                 # fast, no browser
 npm run test:ui                   # browser tests only (starts the local server by itself)
@@ -54,6 +58,7 @@ CI (`.github/workflows/tests.yml`) runs all of this on every pull request. Do no
 - The Mission paragraph ("My mission? To ensure ...") stays word for word unless the owner asks.
 - Do not change the resume PDF unless asked.
 - Do not repeat numbers or claims across sections (for example the "6000 nightly tests" lives only in Accomplishments).
+- Jokes must make sense to people who do not write code (recruiters read this too).
 - Ask before naming a new employer publicly.
 - Light theme is the default; it does not follow the computer's setting.
 - The sidebar must never get its own scrollbar; keep it fitting windows 600px tall and up.
@@ -64,7 +69,7 @@ CI (`.github/workflows/tests.yml`) runs all of this on every pull request. Do no
 
 Apply these in a practical way, not as a ceremony:
 
-- **KISS**: plain JavaScript, no framework, no build step. Prefer the simplest thing that works.
+- **KISS**: plain JavaScript, no framework, no build step beyond the Jekyll that GitHub Pages runs. Prefer the simplest thing that works.
 - **DRY**: one place for each rule. Section names live in `routes.js`; carousel timing and pausing live in `rotator.js`; tests import the same section list.
 - **YAGNI**: do not add options, files or abstractions "for later".
 - **Single responsibility**: one file, one job. A function does one thing and its name says what.
@@ -73,7 +78,7 @@ Apply these in a practical way, not as a ceremony:
 - **Comments**: short, plain English, say *why* and *what for*. Every function that is not obvious gets a one-line description.
 - JavaScript in `static/assets/js/` is classic browser code (`var`, IIFE, no modules) so it runs without a build. Shared logic is written so that tests can `require` it (see the small wrapper at the top of `routes.js`).
 - Style that depends on the theme uses the CSS variables in `theme.css` (`--t-*`), never hard-coded colours.
-- Unique class names per feature (`hero-`, `mission-`, `rec-`, `res-`) because the template has generic ones such as `.row`.
+- Unique class names per feature (`hero-`, `mission-`, `rec-`, `res-`, `blog-`, `note-`) because the template has generic ones such as `.row`.
 
 ## Rules for tests
 

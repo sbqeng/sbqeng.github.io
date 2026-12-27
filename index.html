@@ -1,3 +1,6 @@
+---
+# These two lines of dashes let Jekyll fill in the sidebar and the newest posts.
+---
 <!DOCTYPE HTML>
 <!--
 	Read Only by HTML5 UP
@@ -18,40 +21,12 @@
 		<link rel="stylesheet" href="static/assets/css/recommendations.css" />
 		<link rel="stylesheet" href="static/assets/css/mission.css" />
 		<link rel="stylesheet" href="static/assets/css/resume.css" />
+		<link rel="stylesheet" href="static/assets/css/blog.css" />
 	</head>
 	<body class="is-preload">
 
 		<!-- Header -->
-			<section id="header">
-				<div class="theme-switch" role="group" aria-label="Color theme">
-					<button type="button" data-theme-set="light" aria-pressed="true" aria-label="Light theme" title="Light theme"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
-					<button type="button" data-theme-set="dark" aria-pressed="false" aria-label="Dark theme" title="Dark theme"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
-				</div>
-				<header>
-					<span class="image avatar"><img src="static/images/sviatoslav.png" alt="sviatoslav's avatar" /></span>
-					<h1 id="logo"><a href="https://sbqeng.github.io">Sviatoslav Bordovskyi</a></h1>
-					<p>I got reprogrammed by a rogue AI<br />
-					and now I'm totally cray</p>
-				</header>
-				<nav id="nav">
-					<ul>
-						<li><a href="#mission" class="active">Mission</a></li>
-						<li><a href="#things">Things I Can Do</a></li>
-						<li><a href="#accomplishments">A Few Accomplishments</a></li>
-						<li><a href="#resume">Online Resume</a></li>
-						<li><a href="#recommendations">Recommendations</a></li>
-					</ul>
-				</nav>
-				<footer>
-					<ul class="icons">
-						<li><a href="https://linkedin.com/in/sviatoslavbordovskyi" class="icon brands fa-linkedin" target="_blank" rel="noopener"><span class="label">LinkedIn</span></a></li>
-						<li><a href="mailto:sbordovski@gmail.com" class="icon solid fa-envelope"><span class="label">Email</span></a></li>
-						<li><a href="https://github.com/sbqeng" class="icon brands fa-github" target="_blank" rel="noopener"><span class="label">Github</span></a></li>
-<!--						<li><a href="#" class="icon brands fa-facebook-f"><span class="label">Facebook</span></a></li>-->
-<!--						<li><a href="#" class="icon brands fa-instagram"><span class="label">Instagram</span></a></li>-->
-					</ul>
-				</footer>
-			</section>
+{% include sidebar.html blog="#blog" %}
 
 		<!-- Wrapper -->
 			<div id="wrapper">
@@ -87,21 +62,7 @@
 							</section>
 
 						<!-- Two -->
-							<section id="things">
-								<div class="container">
-									<h3>Things I Can Do</h3>
-									<p>I automate tests, debug like a detective, and battle flaky tests like a seasoned warrior. <br>
-										Basically, I make sure technology behaves better than your ex's Wi-Fi connection.</p>
-									<ul class="feature-icons">
-										<li class="icon solid fa-code">Write test automation code</li>
-										<li class="icon solid fa-bug">Find bugs before they find you</li>
-										<li class="icon solid fa-book">Read books and stuff</li>
-										<li class="icon solid fa-coffee">Drink much coffee</li>
-										<li class="icon solid fa-walking">Walk all day with my son</li>
-										<li class="icon solid fa-users">Shadow clone technique</li>
-									</ul>
-								</div>
-							</section>
+{% include blog_section.html %}
 
 						<!-- Three -->
 							<section id="accomplishments">

@@ -18,8 +18,8 @@ test.describe('desktop menu', () => {
   }
 
   test('only one menu item is highlighted at a time', async ({ home, page }) => {
-    await home.menu.link('things').click();
-    await expect(page).toHaveURL(/\/things$/);
+    await home.menu.link('blog').click();
+    await expect(page).toHaveURL(/\/blog$/);
     await expect(home.menu.highlightedLinks).toHaveCount(1);
   });
 

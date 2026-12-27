@@ -1,0 +1,96 @@
+/** The blog: the section on the home page, the list of posts, a post page, and the way between them. */
+import { test, expect, SECTION_IDS } from '../support/site';
+import { BLOG_ADDRESS, SAMPLE_POST_ADDRESS } from '../data/addresses';
+import { BLOG_TITLE, HOME_PAGE_POST_LIMIT, NOTE_COUNT, NOTES, PHONE, SAMPLE_POST, SIDEBAR_WINDOW_HEIGHTS } from '../data/site-facts';
+
+test.describe('getting to the blog and back', () => {
+  test('"All posts" on the home page opens the list, where Blog is highlighted in the menu', async ({ home, page }) => {
+    await home.open();
+    await home.blog.allPostsLink.click();
+    await expect(page).toHaveURL(new RegExp(`${BLOG_ADDRESS}$`));
+    await expect(home.blog.title).toHaveText(BLOG_TITLE);
+    await expect(home.menu.highlightedLinks).toHaveText([BLOG_TITLE]);
+  });
+
+  for (const id of SECTION_IDS.filter((section) => section !== 'blog')) {
+    test(`"${id}" in the blog menu opens that section of the home page`, async ({ home, page }) => {
+      await home.open(BLOG_ADDRESS);
+      await home.menu.linkFromBlog(id).click();
+      await expect(page).toHaveURL(new RegExp(`/${id}$`));
+      await expect(home.menu.link(id)).toHaveClass(/active/);
+    });
+  }
+
+  test('the chosen theme stays the same on the blog', async ({ home }) => {
+    await home.open();
+    await home.theme.choose('dark');
+    await home.open(BLOG_ADDRESS);
+    expect(await home.theme.isDark()).toBe(true);
+  });
+
+  for (const height of SIDEBAR_WINDOW_HEIGHTS) {
+    test(`the blog sidebar has no scrollbar when the window is ${height}px tall`, async ({ home, page }) => {
+      await page.setViewportSize({ width: 1440, height });
+      await home.open(BLOG_ADDRESS);
+      const { scroll, client } = await home.menu.sidebar.evaluate((el) => ({ scroll: el.scrollHeight, client: el.clientHeight }));
+      expect(scroll).toBeLessThanOrEqual(client);
+    });
+  }
+});
+
+test.describe('the Blog section on the home page', () => {
+  test('shows the newest posts in the same order as the full list', async ({ home }) => {
+    await home.open(BLOG_ADDRESS);
+    const newest = (await home.blog.listTitles.allTextContents()).slice(0, HOME_PAGE_POST_LIMIT);
+    await home.open();
+    await expect(home.blog.cardTitles).toHaveText(newest);
+  });
+
+  test('every sticky note has a habit and a status', async ({ home }) => {
+    await home.open();
+    await expect(home.blog.notes).toHaveCount(NOTE_COUNT);
+    for (const { habit, status } of NOTES) {
+      await expect(home.blog.notes.filter({ hasText: habit })).toContainText(status);
+    }
+  });
+});
+
+test.describe('posts', () => {
+  test.skip(!!process.env.BASE_URL, 'the sample post is a draft, so the live site does not have it');
+
+  test('the list shows the title, date and summary of a post', async ({ home }) => {
+    await home.open(BLOG_ADDRESS);
+    const item = home.blog.listItem(SAMPLE_POST.title);
+    await expect(item).toContainText(SAMPLE_POST.date);
+    await expect(item).toContainText(SAMPLE_POST.summary);
+  });
+
+  test('a post opens from the list at its own address, and "All posts" leads back', async ({ home, page }) => {
+    await home.open(BLOG_ADDRESS);
+    await home.blog.openFromList(SAMPLE_POST.title);
+    await expect(page).toHaveURL(new RegExp(`${SAMPLE_POST_ADDRESS}$`));
+    await expect(home.blog.title).toHaveText(SAMPLE_POST.title);
+    await expect(home.blog.date).toHaveText(SAMPLE_POST.date);
+    await home.blog.backToList.click();
+    await expect(page).toHaveURL(new RegExp(`${BLOG_ADDRESS}$`));
+  });
+
+  test('a card on the home page opens its post', async ({ home, page }) => {
+    await home.open();
+    await home.blog.cards.filter({ hasText: SAMPLE_POST.summary }).click();
+    await expect(page).toHaveURL(new RegExp(`${SAMPLE_POST_ADDRESS}$`));
+  });
+
+  test('Markdown becomes real headings, lists, code, tables and pictures', async ({ home }) => {
+    await home.open(SAMPLE_POST_ADDRESS);
+    for (const [name, element] of Object.entries(home.blog.formattedParts)) {
+      await expect(element, name).toBeVisible();
+    }
+  });
+
+  test('a post does not scroll sideways on a phone', async ({ home, page }) => {
+    await page.setViewportSize(PHONE);
+    await home.open(SAMPLE_POST_ADDRESS);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth)).toBe(false);
+  });
+});

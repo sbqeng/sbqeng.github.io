@@ -6,6 +6,7 @@ counts from the checkboxes in README.md, so the pictures cannot drift from the f
 `python3 scripts/readme_art.py --check` also fails when numbers typed in the README text differ from them.
 Every picture has its own light background, so it reads the same on GitHub's light and dark themes.
 """
+import base64
 import json
 import subprocess
 import sys
@@ -22,7 +23,15 @@ AREAS = [("addresses and menu", ["ui/routing", "ui/navigation", "api/pages"], "#
          ("page sections", ["ui/carousels", "ui/hero", "ui/mission", "ui/recommendations", "ui/resume"], "#2da44e"),
          ("files and links", ["api/assets", "api/links"], "#e8590c"),
          ("layout and theme", ["ui/layout", "ui/theme"], "#8250df"),
-         ("content and accessibility", ["ui/content", "ui/accessibility"], "#0f9d9a")]
+         ("content and accessibility", ["ui/content", "ui/accessibility"], "#0f9d9a"),
+         ("blog", ["ui/blog", "api/blog"], "#bf3989")]
+# The boxes under the banner: file name, title, text, width of the text, fill, accent colour, icon.
+CARDS = [("card-portfolio.svg", "Portfolio", "What I build, what colleagues say", 224, "#effaf6", "#1f9d86",
+          '<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>'),
+         ("card-blog.svg", "Blog", "Notes on testing, AI and life around it", 246, "#fff1f6", "#d6336c",
+          '<path d="M4 20l1-5L16 4l4 4L9 19z"/>'),
+         ("card-resume.svg", "Resume", "Read it online or download the PDF", 236, "#f5f1ff", "#7b4bd8",
+          '<path d="M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6"/>')]
 BADGES = [("badge-live.svg", "live", "sbqeng.github.io", "#0f9d9a"),
           ("badge-tests.svg", "tests", "{total} checks", "#2da44e"),
           ("badge-review.svg", "code review", "every pull request", "#8250df"),
@@ -95,45 +104,48 @@ def read_facts() -> Facts:
 
 # ---------------------------------------------------------------- drawing
 
-def banner(facts: Facts) -> str:
-    chips = [("Test automation", 150), ("AI &amp; LLM quality", 160), ("High-load API testing", 190)]
-    gap = 14
-    x = (880 - (sum(width for _, width in chips) + gap * (len(chips) - 1))) / 2
-    chip_svg = []
-    for text, width in chips:
-        chip_svg.append(f'<rect x="{x:.0f}" y="128" width="{width}" height="32" rx="16" fill="#fff" fill-opacity=".22" stroke="#fff" stroke-opacity=".55"/>'
-                        f'<text x="{x + width / 2:.0f}" y="149" text-anchor="middle" {FONT} font-size="14" font-weight="600" fill="#fff">{text}</text>')
-        x += width + gap
-    subtitle = f"Personal site of Sviatoslav Bordovskyi. One static page, {facts.total} automated checks."
-    flask = ('<g transform="translate(204 52)" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">'
-             '<path d="M-6 -22 h12 M-4 -22 v12 l-14 24 a5 5 0 0 0 4.4 7.5 h27.2 a5 5 0 0 0 4.4 -7.5 l-14 -24 v-12"/>'
-             '<path d="M-12 6 h24" stroke-opacity=".8"/></g>')
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="880" height="180" viewBox="0 0 880 180" role="img" aria-label="sbqeng.github.io: {subtitle} Test automation, AI and LLM quality, high-load API testing.">
-<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff9a3c"/><stop offset=".55" stop-color="#ff5e62"/><stop offset="1" stop-color="#7b4bd8"/></linearGradient></defs>
-<rect width="880" height="180" rx="14" fill="url(#g)"/>
-{flask}
-<text x="440" y="66" text-anchor="middle" {FONT} font-size="40" font-weight="700" fill="#fff" textLength="{16 * 25}" lengthAdjust="spacingAndGlyphs">sbqeng.github.io</text>
-<text x="440" y="101" text-anchor="middle" {FONT} font-size="17" fill="#fff" textLength="{len(subtitle) * 7}" lengthAdjust="spacingAndGlyphs">{subtitle}</text>
-{"".join(chip_svg)}
+def mini_website() -> str:
+    """A small drawing of the website in a browser window. The photo is embedded because GitHub blocks pictures inside pictures."""
+    photo = base64.b64encode((OUT / "avatar-small.jpg").read_bytes()).decode()
+    dots = "".join(f'<circle cx="{12 + i * 11}" cy="10" r="3.5" fill="{colour}"/>' for i, colour in enumerate(["#ff5f57", "#febc2e", "#28c840"]))
+    posts = "".join(f'<rect x="126" y="{y}" width="90" height="16" rx="3" fill="#e6e9ec"/>' for y in (70, 90, 110))
+    notes = "".join(f'<rect x="{8 + i * 53}" y="136" width="48" height="30" fill="{colour}"/>' for i, colour in enumerate(["#ffe9a8", "#c9f0e2", "#ffd3e2", "#d9d6fb"]))
+    menu = "".join(f'<rect x="240" y="{y}" width="44" height="5" rx="2.5" fill="#fff" fill-opacity=".8"/>' for y in range(80, 150, 14))
+    return f"""<g transform="translate(536 17)">
+<rect x="4" y="8" width="300" height="176" rx="10" fill="#000" fill-opacity=".22"/>
+<g clip-path="url(#window)"><rect width="300" height="176" fill="#fff"/><rect width="300" height="20" fill="#e9ecef"/>{dots}
+<text x="50" y="13.5" {FONT} font-size="9" fill="#57606a">sbqeng.github.io</text>
+<rect x="8" y="28" width="208" height="34" rx="4" fill="url(#sunrise)"/><rect x="8" y="70" width="110" height="56" rx="4" fill="url(#green)"/>
+{posts}{notes}<rect x="224" y="20" width="76" height="156" fill="#4acaa8"/>{menu}
+<image x="245" y="32" width="34" height="34" clip-path="url(#photo)" href="data:image/jpeg;base64,{photo}"/></g></g>"""
+
+
+def banner() -> str:
+    serif = 'font-family="Fraunces,Georgia,Times New Roman,serif"'
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="880" height="210" viewBox="0 0 880 210" role="img" aria-label="Sviatoslav Bordovskyi. Personal website and blog.">
+<defs><linearGradient id="sunrise" x1="0" y1="0" x2="1" y2=".4"><stop offset="0" stop-color="#141036"/><stop offset=".65" stop-color="#ec4899"/><stop offset="1" stop-color="#ffaa40"/></linearGradient>
+<linearGradient id="green"><stop offset="0" stop-color="#1f9d86"/><stop offset="1" stop-color="#4acaa8"/></linearGradient>
+<clipPath id="window"><rect width="300" height="176" rx="10"/></clipPath><clipPath id="photo"><circle cx="262" cy="49" r="17"/></clipPath></defs>
+<rect width="880" height="210" rx="14" fill="url(#sunrise)"/>
+<text x="44" y="104" {serif} font-size="38" font-weight="600" fill="#fff" textLength="410" lengthAdjust="spacingAndGlyphs">Sviatoslav Bordovskyi</text>
+<text x="44" y="139" {FONT} font-size="19" fill="#fff" textLength="220" lengthAdjust="spacingAndGlyphs">Personal website and blog</text>
+{mini_website()}
 </svg>
 """
 
 
-def cards(facts: Facts) -> str:
-    items = [("Why", "Show real work,", "not just a CV", "#f0f9f3", "#2da44e"),
-             ("How", "Plain HTML, CSS and JS.", "No build step", "#eef5ff", "#0969da"),
-             ("Proof", f"{facts.total} automated checks", "on every change", "#fff5ec", "#e8590c")]
-    width, gap = 280, 20
-    out = ['<svg xmlns="http://www.w3.org/2000/svg" width="880" height="150" viewBox="0 0 880 150" role="img" aria-label="Why, how and proof">']
-    for i, (title, line1, line2, fill, accent) in enumerate(items):
-        x = i * (width + gap)
-        cx = x + width / 2
-        out.append(f'<rect x="{x + 1}" y="1" width="{width - 2}" height="148" rx="14" fill="{fill}" stroke="{accent}" stroke-width="2"/>'
-                   f'<text x="{cx}" y="62" text-anchor="middle" {FONT} font-size="26" font-weight="700" fill="#1f2328">{title}</text>'
-                   f'<text x="{cx}" y="95" text-anchor="middle" {FONT} font-size="15" fill="#424a53">{line1}</text>'
-                   f'<text x="{cx}" y="116" text-anchor="middle" {FONT} font-size="15" fill="#424a53">{line2}</text>')
-    out.append("</svg>\n")
-    return "\n".join(out)
+def link_card(position: int, title: str, line: str, line_width: int, fill: str, accent: str, icon: str) -> str:
+    """One box under the banner. Each box is its own picture, so README.md can link it to that part of the website.
+    The three pictures touch each other; the empty space inside them makes equal gaps and lines the outer boxes up with the banner."""
+    slot, box = 293.33, 280
+    left = position * (slot - box) / 2
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{slot}" height="136" viewBox="{-left:.2f} 0 {slot} 136" role="img" aria-label="{title}: {line}">
+<rect x="1" y="1" width="278" height="134" rx="14" fill="{fill}" stroke="{accent}" stroke-width="2"/>
+<g transform="translate(125 16) scale(1.25)" fill="none" stroke="{accent}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">{icon}</g>
+<text x="140" y="78" text-anchor="middle" {FONT} font-size="22" font-weight="700" fill="#1f2328">{title}</text>
+<text x="140" y="106" text-anchor="middle" {FONT} font-size="14.5" fill="#424a53" textLength="{line_width}" lengthAdjust="spacingAndGlyphs">{line}</text>
+</svg>
+"""
 
 
 def donut(title: str, rows: list, centre_label: str) -> str:
@@ -146,7 +158,7 @@ def donut(title: str, rows: list, centre_label: str) -> str:
         arcs.append(f'<circle cx="{cx}" cy="{cy}" r="{radius}" fill="none" stroke="{colour}" stroke-width="24" '
                     f'stroke-dasharray="{length:.2f} {circumference:.2f}" stroke-dashoffset="{-offset:.2f}" transform="rotate(-90 {cx} {cy})"/>')
         offset += length
-    row_height, title_height = 30, 34
+    row_height, title_height = min(30, 156 // len(rows)), 34  # six rows still fit the card
     top = 100 - (title_height + row_height * len(rows)) / 2
     text = [f'<text x="214" y="{top + 22:.0f}" {FONT} font-size="20" font-weight="700" fill="#1f2328">{title}</text>']
     for i, (label, n, colour) in enumerate(rows):
@@ -188,9 +200,11 @@ def badge(label: str, value: str, colour: str) -> str:
 
 def write_pictures(facts: Facts) -> None:
     OUT.mkdir(parents=True, exist_ok=True)
-    files = {"banner.svg": banner(facts), "cards.svg": cards(facts), "roadmap.svg": roadmap(facts),
+    files = {"banner.svg": banner(), "roadmap.svg": roadmap(facts),
              "test-pyramid.svg": donut("Test pyramid", facts.pyramid, "checks"),
              "test-coverage.svg": donut("Coverage", facts.coverage, "browser + HTTP")}
+    for position, (name, *card) in enumerate(CARDS):
+        files[name] = link_card(position, *card)
     for name, label, value, colour in BADGES:
         files[name] = badge(label, value.format(total=facts.total), colour)
     for name, content in files.items():
@@ -202,7 +216,7 @@ def check_readme(facts: Facts) -> int:
     """Lists numbers in README.md that differ from the real ones. Returns how many are wrong."""
     text = README.read_text(encoding="utf-8")
     expected = [f"| Unit | Vitest | {facts.unit} |", f"| UI | Playwright | {facts.ui} |", f"| API | Playwright request client | {facts.api} ", f"| Local server | Python unittest | {facts.python} |",
-                f"{facts.total} automated checks", f"{facts.roadmap_done} of {facts.roadmap_total}"]
+                f"tests: {facts.total} checks", f"{facts.roadmap_done} of {facts.roadmap_total}"]
     expected += [f"| {n} |" for _, n, _ in facts.coverage]
     missing = [item for item in expected if item not in text]
     for item in missing:

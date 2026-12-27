@@ -1,10 +1,10 @@
-/* Tiny static server that behaves like GitHub Pages: files as-is, "/" -> index.html,
+/* Tiny static server that behaves like GitHub Pages: files of the built site (_site) as-is, "/" -> index.html,
    and any unknown path answers 404 with the content of 404.html. */
 import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
 
-const ROOT = path.resolve(__dirname, '../..');
+const ROOT = path.resolve(__dirname, '../../_site');
 const PORT = Number(process.env.PORT || 8766);
 const TYPES: Record<string, string> = {
   '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.json': 'application/json',

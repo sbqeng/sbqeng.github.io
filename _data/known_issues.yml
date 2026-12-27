@@ -1,0 +1,10 @@
+# The sticky notes under the newest posts on the home page: a habit, its ticket status and a Font Awesome icon.
+# mood is the colour of the status: good, busy or bad.
+- { habit: Drink much coffee, status: Works as designed, mood: good, icon: coffee }
+- { habit: Shadow clone technique, status: In progress, mood: busy, icon: users }
+- { habit: Read books and stuff, status: Backlog keeps growing, mood: busy, icon: book }
+- { habit: Walk all day with my son and daughter, status: Top priority, mood: good, icon: walking }
+- { habit: 'Ask a "quick question" for an hour', status: Still talking, mood: busy, icon: clock }
+- { habit: Turn a 5-minute task into a framework, status: Won't fix, mood: bad, icon: cogs }
+- { habit: Restart it and call it a fix, status: Closed as fixed, mood: good, icon: power-off }
+- { habit: Spend an hour naming one variable, status: Reopened, mood: bad, icon: tag }

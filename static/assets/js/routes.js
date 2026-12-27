@@ -4,7 +4,7 @@
 	if (typeof module === 'object' && module.exports) module.exports = api;
 	else root.SiteRoutes = api;
 })(typeof self !== 'undefined' ? self : this, function () {
-	var SECTIONS = ['mission', 'things', 'accomplishments', 'resume', 'recommendations'];
+	var SECTIONS = ['mission', 'blog', 'accomplishments', 'resume', 'recommendations'];
 
 	// Percent codes such as "%72esume" mean "resume". Broken codes such as "%" give "" instead of an error.
 	function decode(text) {

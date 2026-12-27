@@ -70,7 +70,7 @@ test.describe('broken or hostile parameters', () => {
   }
 
   test('two section values: the first one wins', async ({ home, page }) => {
-    await home.open('/?s=resume&s=things');
+    await home.open('/?s=resume&s=blog');
     await expect(page).toHaveURL(/\/resume$/);
   });
 });

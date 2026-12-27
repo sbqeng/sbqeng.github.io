@@ -37,6 +37,21 @@ export const RESUME = {
   pdfPath: 'static/files/Sviatoslav_Bordovskyi_Resume.pdf',
 };
 
+/** The name of the blog in the menu and at the top of the list of posts. */
+export const BLOG_TITLE = 'Blog';
+
+/** The home page shows only the newest posts; the list at /posts/ shows them all. */
+export const HOME_PAGE_POST_LIMIT = 4;
+/** A few of the sticky notes on the home page, with the status written on each. */
+export const NOTE_COUNT = 8;
+export const NOTES = [
+  { habit: 'Walk all day with my son and daughter', status: 'Top priority' },
+  { habit: 'Turn a 5-minute task into a framework', status: "Won't fix" },
+];
+
+/** The draft in _drafts/sample-post.md. Test builds show drafts; the live site never does. */
+export const SAMPLE_POST = { title: 'Sample post', date: '27 December 2026', summary: 'A page that shows how every kind of text looks.' };
+
 export const CONTACT_LINKS = [
   'https://linkedin.com/in/sviatoslavbordovskyi',
   'mailto:sbordovski@gmail.com',
