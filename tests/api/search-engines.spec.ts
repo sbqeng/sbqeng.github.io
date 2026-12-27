@@ -1,8 +1,8 @@
-/** What search engines read: the sitemap with every page, and robots.txt that tells them where it is. */
+/** What search engines read: the texts of the home page, the sitemap with every page, and robots.txt that tells them where it is. */
 import { test, expect } from '@playwright/test';
 import { draftAddresses, readPosts } from '../support/posts';
 import { BLOG_ADDRESS, ROBOTS_ADDRESS, SITEMAP_ADDRESS } from '../data/addresses';
-import { SITE_URL } from '../data/site-facts';
+import { HOME_PAGE_FOR_GOOGLE, SITE_URL } from '../data/site-facts';
 
 test('the sitemap lists the home page, the list of posts and every post, and nothing else', async ({ request }) => {
   const response = await request.get(SITEMAP_ADDRESS);
@@ -20,4 +20,11 @@ test('robots.txt leads search engines to the sitemap and blocks nothing', async 
   const text = await response.text();
   expect(text).toContain(`Sitemap: ${SITE_URL}${SITEMAP_ADDRESS}`);
   expect(text).not.toMatch(/^Disallow:\s*\/\s*$/m);
+});
+
+test('the home page has a title, a description and the owner code for Google', async ({ request }) => {
+  const html = await (await request.get('/')).text();
+  expect(html).toContain(`<title>${HOME_PAGE_FOR_GOOGLE.title}</title>`);
+  expect(html).toContain(`<meta name="description" content="${HOME_PAGE_FOR_GOOGLE.description}"`);
+  expect(html).toContain(`<meta name="google-site-verification" content="${HOME_PAGE_FOR_GOOGLE.ownerCode}"`);
 });
