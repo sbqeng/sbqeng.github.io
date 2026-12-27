@@ -18,3 +18,4 @@ playwright-report/
 # Jekyll build output
 _site/
 .jekyll-cache/
+vendor/
