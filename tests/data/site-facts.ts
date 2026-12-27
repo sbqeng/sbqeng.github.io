@@ -49,8 +49,8 @@ export const NOTES = [
   { habit: 'Turn a 5-minute task into a framework', status: "Won't fix" },
 ];
 
-/** The draft in _drafts/sample-post.md. Test builds show drafts; the live site never does. */
-export const SAMPLE_POST = { title: 'Sample post', date: '27 December 2026', summary: 'A page that shows how every kind of text looks.' };
+/** The draft in _drafts/sample-post.md. Its far-away date keeps it the newest post, so real posts never push it off the home page. Test builds show drafts; the live site never does. */
+export const SAMPLE_POST = { title: 'Sample post', date: '31 December 2099', summary: 'A page that shows how every kind of text looks.' };
 
 export const CONTACT_LINKS = [
   'https://linkedin.com/in/sviatoslavbordovskyi',
