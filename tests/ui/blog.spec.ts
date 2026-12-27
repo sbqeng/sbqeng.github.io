@@ -1,15 +1,15 @@
 /** The blog: getting there from the menu, the list of posts, a post page, and the way back to the home page. */
 import { test, expect, SECTION_IDS } from '../support/site';
 import { BLOG_ADDRESS, SAMPLE_POST_ADDRESS } from '../data/addresses';
-import { PHONE, SAMPLE_POST, SIDEBAR_WINDOW_HEIGHTS } from '../data/site-facts';
+import { BLOG_TITLE, PHONE, SAMPLE_POST, SIDEBAR_WINDOW_HEIGHTS } from '../data/site-facts';
 
 test.describe('getting to the blog and back', () => {
   test('the Blog menu item opens the list of posts and is highlighted there', async ({ home, page }) => {
     await home.open();
     await home.menu.blogLink.click();
     await expect(page).toHaveURL(new RegExp(`${BLOG_ADDRESS}$`));
-    await expect(home.blog.title).toHaveText('Blog');
-    await expect(home.menu.highlightedLinks).toHaveText(['Blog']);
+    await expect(home.blog.title).toHaveText(BLOG_TITLE);
+    await expect(home.menu.highlightedLinks).toHaveText([BLOG_TITLE]);
   });
 
   for (const id of SECTION_IDS) {
@@ -70,8 +70,8 @@ test.describe('posts', () => {
 
   test('Markdown becomes real headings, lists, code, tables and pictures', async ({ home }) => {
     await home.open(SAMPLE_POST_ADDRESS);
-    for (const element of ['h2', 'ul li', 'blockquote', 'pre code', 'table td', 'img']) {
-      await expect(home.blog.text.locator(element).first(), element).toBeVisible();
+    for (const [name, element] of Object.entries(home.blog.formattedParts)) {
+      await expect(element, name).toBeVisible();
     }
   });
 

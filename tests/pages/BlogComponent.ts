@@ -9,6 +9,15 @@ export class BlogComponent {
   get date(): Locator { return this.page.locator('.blog-post .blog-date'); }
   get backToList(): Locator { return this.page.locator('.blog-back'); }
 
+  /** The first element of each kind that Markdown can make inside a post. */
+  get formattedParts(): Record<string, Locator> {
+    const first = (selector: string) => this.text.locator(selector).first();
+    return {
+      heading: first('h2'), list: first('ul li'), quote: first('blockquote'),
+      code: first('pre code'), table: first('table td'), picture: first('img'),
+    };
+  }
+
   /** One post in the list, found by its title. */
   listItem(title: string): Locator {
     return this.page.locator('.blog-list li').filter({ has: this.page.getByRole('link', { name: title, exact: true }) });

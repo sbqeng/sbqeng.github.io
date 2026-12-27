@@ -37,6 +37,9 @@ export const RESUME = {
   pdfPath: 'static/files/Sviatoslav_Bordovskyi_Resume.pdf',
 };
 
+/** The name of the blog in the menu and at the top of the list of posts. */
+export const BLOG_TITLE = 'Blog';
+
 /** The draft in _drafts/sample-post.md. Test builds show drafts; the live site never does. */
 export const SAMPLE_POST = { title: 'Sample post', date: '27 December 2026', summary: 'A page that shows how every kind of text looks.' };
 
