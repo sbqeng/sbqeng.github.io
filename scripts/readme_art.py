@@ -22,7 +22,8 @@ AREAS = [("addresses and menu", ["ui/routing", "ui/navigation", "api/pages"], "#
          ("page sections", ["ui/carousels", "ui/hero", "ui/mission", "ui/recommendations", "ui/resume"], "#2da44e"),
          ("files and links", ["api/assets", "api/links"], "#e8590c"),
          ("layout and theme", ["ui/layout", "ui/theme"], "#8250df"),
-         ("content and accessibility", ["ui/content", "ui/accessibility"], "#0f9d9a")]
+         ("content and accessibility", ["ui/content", "ui/accessibility"], "#0f9d9a"),
+         ("blog", ["ui/blog", "api/blog"], "#bf3989")]
 BADGES = [("badge-live.svg", "live", "sbqeng.github.io", "#0f9d9a"),
           ("badge-tests.svg", "tests", "{total} checks", "#2da44e"),
           ("badge-review.svg", "code review", "every pull request", "#8250df"),
@@ -121,7 +122,7 @@ def banner(facts: Facts) -> str:
 
 def cards(facts: Facts) -> str:
     items = [("Why", "Show real work,", "not just a CV", "#f0f9f3", "#2da44e"),
-             ("How", "Plain HTML, CSS and JS.", "No build step", "#eef5ff", "#0969da"),
+             ("How", "Plain HTML, CSS and JS.", "No framework", "#eef5ff", "#0969da"),
              ("Proof", f"{facts.total} automated checks", "on every change", "#fff5ec", "#e8590c")]
     width, gap = 280, 20
     out = ['<svg xmlns="http://www.w3.org/2000/svg" width="880" height="150" viewBox="0 0 880 150" role="img" aria-label="Why, how and proof">']
@@ -146,7 +147,7 @@ def donut(title: str, rows: list, centre_label: str) -> str:
         arcs.append(f'<circle cx="{cx}" cy="{cy}" r="{radius}" fill="none" stroke="{colour}" stroke-width="24" '
                     f'stroke-dasharray="{length:.2f} {circumference:.2f}" stroke-dashoffset="{-offset:.2f}" transform="rotate(-90 {cx} {cy})"/>')
         offset += length
-    row_height, title_height = 30, 34
+    row_height, title_height = min(30, 156 // len(rows)), 34  # six rows still fit the card
     top = 100 - (title_height + row_height * len(rows)) / 2
     text = [f'<text x="214" y="{top + 22:.0f}" {FONT} font-size="20" font-weight="700" fill="#1f2328">{title}</text>']
     for i, (label, n, colour) in enumerate(rows):

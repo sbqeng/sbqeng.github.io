@@ -1,0 +1,22 @@
+# Settings for Jekyll, the tool GitHub Pages runs on every publish. It turns the Markdown files in _posts into pages.
+# index.html and everything in static/ are copied as they are.
+title: Sviatoslav Bordovskyi
+description: Notes on test automation, AI quality and building software that works.
+url: https://sbqeng.github.io
+repository: sbqeng/sbqeng.github.io
+
+# _posts/2026-12-27-my-first-post.md is published at /posts/my-first-post/
+permalink: /posts/:title/
+# A post dated "today" must not stay hidden because the build server is in an earlier time zone.
+future: true
+
+# Notes, tools and test reports for people working on the code, not pages of the website.
+exclude: [README.md, CLAUDE.md, Gemfile, Gemfile.lock, node_modules, package.json, package-lock.json, tests, test-results, playwright-report]
+
+plugins:
+  - jekyll-feed      # /feed.xml for RSS readers
+  - jekyll-seo-tag   # page title, description and link previews
+
+defaults:
+  - scope: { path: "", type: posts }
+    values: { layout: post }

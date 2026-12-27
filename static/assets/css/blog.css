@@ -1,0 +1,28 @@
+/* Blog: the list of posts and the post page. Colours come from theme.css, so both themes work. */
+#main .blog-title { font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: 2.4em; line-height: 1.15; color: var(--t-head); margin: 0 0 0.3em; }
+.blog-date { display: block; font-size: 0.85em; color: var(--t-muted); }
+
+.blog-list { list-style: none; margin: 2em 0 0; padding: 0; }
+.blog-list li { padding: 1.6em 0; border-top: 1px solid var(--t-card-line); }
+.blog-list h2 { font-size: 1.4em; margin: 0.2em 0 0.3em; }
+.blog-list h2 a { color: var(--t-head); border-bottom: 0; }
+.blog-list h2 a:hover { color: var(--t-accent-text); }
+.blog-list p { margin: 0; }
+
+#main .blog-back { display: inline-flex; align-items: center; gap: 0.4em; margin-bottom: 1.6em; font-size: 0.9em; color: var(--t-accent-text); border-bottom: 0; }
+
+.blog-text { margin-top: 2em; line-height: 1.8; overflow-wrap: break-word; }
+.blog-text h2 { font-size: 1.5em; margin: 1.6em 0 0.6em; }
+.blog-text h3 { font-size: 1.2em; margin: 1.4em 0 0.5em; }
+.blog-text p, .blog-text ul, .blog-text ol, .blog-text blockquote, .blog-text pre, .blog-text table { margin-bottom: 1.4em; }
+.blog-text img { max-width: 100%; height: auto; border-radius: 8px; }
+.blog-text blockquote { border-left: 4px solid var(--t-accent); padding: 0.2em 0 0.2em 1.4em; }
+.blog-text blockquote p { margin: 0; }
+.blog-text code { background: var(--t-chip-bg); color: var(--t-chip-fg); margin: 0; padding: 0.15em 0.4em; }
+.blog-text pre { background: var(--t-bg-alt); border: 1px solid var(--t-card-line); border-radius: 8px; }
+.blog-text pre code { background: none; color: var(--t-head); padding: 1em 1.2em; }
+/* A wide table scrolls inside itself instead of making the phone page scroll sideways. */
+.blog-text table { display: block; overflow-x: auto; }
+.blog-text thead, .blog-text tbody tr, .blog-text tbody tr:nth-child(2n + 1) { background: none; border: 0; }
+.blog-text th, .blog-text td { padding: 0.6em 1em; border-bottom: 1px solid var(--t-card-line); text-align: left; color: var(--t-fg); }
+.blog-text th { color: var(--t-head); }

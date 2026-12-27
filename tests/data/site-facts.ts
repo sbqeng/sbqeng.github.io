@@ -37,6 +37,9 @@ export const RESUME = {
   pdfPath: 'static/files/Sviatoslav_Bordovskyi_Resume.pdf',
 };
 
+/** The draft in _drafts/sample-post.md. Test builds show drafts; the live site never does. */
+export const SAMPLE_POST = { title: 'Sample post', date: '27 December 2026', summary: 'A page that shows how every kind of text looks.' };
+
 export const CONTACT_LINKS = [
   'https://linkedin.com/in/sviatoslavbordovskyi',
   'mailto:sbordovski@gmail.com',

@@ -1,6 +1,7 @@
 /** Links in the page: anchors point somewhere, outside links are safe, and old names are gone. */
 import { test, expect } from '@playwright/test';
 import { SECTION_IDS } from '../support/sections';
+import { BLOG_ADDRESS } from '../data/addresses';
 import { homeHtml, anchorTags, attributeOf, outsideAnchors } from '../support/html';
 
 
@@ -14,11 +15,11 @@ test('every #anchor link points to an element that exists', async ({ request }) 
   expect(broken).toEqual([]);
 });
 
-test('the menu links match the five section addresses', async ({ request }) => {
+test('the menu links are the five sections and the blog', async ({ request }) => {
   const html = await homeHtml(request);
   const nav = /<nav id="nav">([\s\S]*?)<\/nav>/.exec(html)![1];
   const hrefs = [...nav.matchAll(/href="([^"]+)"/g)].map((m) => m[1]);
-  expect(hrefs).toEqual(SECTION_IDS.map((id) => `#${id}`));
+  expect(hrefs).toEqual([...SECTION_IDS.map((id) => `#${id}`), BLOG_ADDRESS]);
 });
 
 test.describe('outside links', () => {

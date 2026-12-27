@@ -134,3 +134,7 @@ html[data-theme="dark"] #wrapper a { border-bottom-color: rgba(159, 176, 194, 0.
 #header > header p { margin-top: clamp(0.4em, 1.4vh, 1em); }
 #header > nav ul li a { padding: clamp(0.45em, 1.4vh, 0.85em) 0; }
 #header > footer { padding: clamp(0.7em, 2.4vh, 2em); }
+/* Short windows: six menu items only fit with a little less space around them. */
+@media screen and (max-height: 680px) {
+	#header > nav ul li a { padding: 0.3em 0; }
+}

@@ -3,11 +3,11 @@
 <img src="assets/readme/banner.svg" alt="sbqeng.github.io: personal site of Sviatoslav Bordovskyi. Test automation, AI and LLM quality, high-load API testing." width="880">
 
 [<img src="assets/readme/badge-live.svg" alt="live: sbqeng.github.io">](https://sbqeng.github.io/)
-[<img src="assets/readme/badge-tests.svg" alt="tests: 299 checks">](https://github.com/sbqeng/sbqeng.github.io/actions/workflows/tests.yml)
+[<img src="assets/readme/badge-tests.svg" alt="tests: 321 checks">](https://github.com/sbqeng/sbqeng.github.io/actions/workflows/tests.yml)
 [<img src="assets/readme/badge-review.svg" alt="code review: every pull request">](https://github.com/sbqeng/sbqeng.github.io/actions/workflows/code-review.yml)
 [<img src="assets/readme/badge-hosting.svg" alt="hosted on GitHub Pages">](https://pages.github.com/)
 
-<img src="assets/readme/cards.svg" alt="Why: show real work, not just a CV. How: plain HTML, CSS and JS, no build step. Proof: 299 automated checks on every change." width="880">
+<img src="assets/readme/cards.svg" alt="Why: show real work, not just a CV. How: plain HTML, CSS and JS, no framework. Proof: 321 automated checks on every change." width="880">
 
 </div>
 
@@ -23,6 +23,7 @@
 [Tech stack](#-tech-stack) ·
 [Project structure](#-project-structure) ·
 [Run it locally](#-run-it-locally) ·
+[Write a blog post](#️-write-a-blog-post) ·
 [How section addresses work](#-how-section-addresses-work) ·
 [Tests](#-tests) ·
 [Test coverage](#-test-coverage-whats-checked-and-whats-not) ·
@@ -36,8 +37,8 @@
 
 <table>
 <tr>
-<td width="50%"><img src="assets/readme/test-pyramid.svg" alt="Test pyramid: 69 unit, 150 browser, 74 HTTP and 6 local-server tests, 299 in total" width="440"></td>
-<td width="50%"><img src="assets/readme/test-coverage.svg" alt="Coverage of the 224 browser and HTTP tests: 67 addresses and menu, 64 page sections, 49 files and links, 33 layout and theme, 11 content and accessibility" width="440"></td>
+<td width="50%"><img src="assets/readme/test-pyramid.svg" alt="Test pyramid: 69 unit, 166 browser, 80 HTTP and 6 local-server tests, 321 in total" width="440"></td>
+<td width="50%"><img src="assets/readme/test-coverage.svg" alt="Coverage of the 246 browser and HTTP tests: 68 addresses and menu, 64 page sections, 50 files and links, 33 layout and theme, 11 content and accessibility, 20 blog" width="440"></td>
 </tr>
 </table>
 
@@ -45,11 +46,12 @@
 
 | | Area | Tests | Strength | Biggest gap |
 | --- | --- | ---: | --- | --- |
-| 🟢 | Addresses and menu | 67 | Strong | Live-site run is by hand (`BASE_URL=...`), not in CI |
+| 🟢 | Addresses and menu | 68 | Strong | Live-site run is by hand (`BASE_URL=...`), not in CI |
 | 🟢 | Page sections and carousels | 64 | Strong | Touch swipe, the typing animation |
-| 🟢 | Files and links | 49 | Solid | Outside links answer only on demand (`CHECK_EXTERNAL=1`) |
+| 🟢 | Files and links | 50 | Solid | Outside links answer only on demand (`CHECK_EXTERNAL=1`) |
 | 🟡 | Layout and theme | 33 | Good | Windows under 600 px tall, print layout |
 | 🟠 | Content and accessibility | 11 | Basic | A full audit (contrast, screen reader runs) |
+| 🟢 | Blog | 20 | Solid | Very long posts, the RSS feed in a real reader |
 | ⚪ | Visual look | 0 | Not covered | Screenshot comparison |
 | ⚪ | Other browsers | 0 | Not covered | Firefox, Safari, real phones (Chromium only today) |
 
@@ -70,7 +72,7 @@ The three kinds of visitors it is written for:
 
 ## ✨ What it does
 
-One scrolling page with five sections and a side menu:
+One scrolling page with five sections and a side menu, plus a [blog](#️-write-a-blog-post):
 
 | Section | What you see |
 | --- | --- |
@@ -92,8 +94,7 @@ Also:
 
 - No backend, database, login, forms or cookies. It is a static site.
 - No analytics or tracking.
-- No blog (my blog lives elsewhere and is linked from my profiles).
-- No build step: the files in this repository are exactly what GitHub Pages serves.
+- No build step to run by hand: the home page is served exactly as it is in this repository, and GitHub itself turns blog posts into pages.
 - It does not show a phone number, by choice.
 
 ## 🧰 Tech stack
@@ -103,6 +104,7 @@ Also:
 | Site | HTML5, CSS3, plain JavaScript (jQuery only from the original template), based on the "Read Only" template by [HTML5 UP](https://html5up.net) |
 | Fonts and icons | Lato, Fraunces, Source Code Pro, Font Awesome, inline SVG |
 | Hosting | GitHub Pages (static, no server code) |
+| Blog | [Jekyll](https://jekyllrb.com/), built into GitHub Pages |
 | Unit tests | [Vitest](https://vitest.dev/) |
 | UI and API tests | [Playwright](https://playwright.dev/) with TypeScript |
 | CI | GitHub Actions: tests, and an automatic AI code review on every pull request |
@@ -115,10 +117,14 @@ Also:
 
 ```text
 .
-├── index.html                  the whole page
+├── index.html                  the whole home page
+├── _posts/                     blog posts, one Markdown file each (appears with the first post)
+├── _drafts/                    unpublished posts, and the sample post
+├── _layouts/, posts/           how a post and the list of posts look
+├── _config.yml, Gemfile        blog settings, and the Jekyll version for local builds
 ├── 404.html                    redirect page for /resume etc. and the "not found" page
 ├── static/
-│   ├── assets/css/             main.css (template), theme.css, mission.css, recommendations.css, resume.css
+│   ├── assets/css/             main.css (template), theme.css, mission.css, recommendations.css, resume.css, blog.css
 │   ├── assets/js/              routes.js, rotator.js, addons.js, main.js, theme.js,
 │   │                           mission.js, recommendations.js, resume.js
 │   ├── images/                 photos, banners, recommender photos
@@ -148,12 +154,13 @@ Two small shared scripts keep the code simple:
 
 ## 🚀 Run it locally
 
-You need [Git](https://git-scm.com/) and [Node.js 20+](https://nodejs.org/). Python is only needed for the optional Flask helper.
+You need [Git](https://git-scm.com/), [Node.js 20+](https://nodejs.org/) and [Ruby 3.3](https://www.ruby-lang.org/) with Bundler (for the blog). Python is only needed for the optional Flask helper.
 
 ```bash
 git clone https://github.com/sbqeng/sbqeng.github.io.git
 cd sbqeng.github.io
 npm install
+bundle install                      # once, the same Jekyll as GitHub Pages
 npx playwright install chromium     # once, downloads the test browser
 ```
 
@@ -163,9 +170,37 @@ npx playwright install chromium     # once, downloads the test browser
 npm run serve                       # then open http://localhost:8766
 ```
 
+It builds the site first and also shows drafts. Stop and start it again to see your changes.
+
 Plain `python3 -m http.server` also shows the page, but section addresses such as `/resume` will not work there, because that tiny server has no 404 page.
 
-**Flask helper (optional):** `pip install flask && python server.py`, then open http://127.0.0.1:5000. It serves the repository files and answers unknown addresses with `404.html`, like GitHub Pages, so `/resume` works too. Its own tests: `python -m unittest discover tests/flask_server`.
+**Flask helper (optional):** `pip install flask && python server.py`, then open http://127.0.0.1:5000. It serves the repository files and answers unknown addresses with `404.html`, like GitHub Pages, so `/resume` works too. It does not run Jekyll, so it has no blog pages. Its own tests: `python -m unittest discover tests/flask_server`.
+
+## ✍️ Write a blog post
+
+1. Open **[a new post on GitHub](https://github.com/sbqeng/sbqeng.github.io/new/master?filename=_posts/YYYY-MM-DD-my-first-post.md&value=---%0Atitle%3A%20My%20first%20post%0Adescription%3A%20One%20sentence%20for%20the%20list%20of%20posts%20and%20link%20previews.%0A---%0A%0AWrite%20here.%0A)**. The file name and the top lines are filled in for you.
+2. Put today's date and the address you want in the file name: `_posts/2026-12-27-my-first-post.md` becomes `/posts/my-first-post/`.
+3. Change the title and description, write the text in Markdown, then press **Commit changes**. The post is normally online a minute or two later.
+
+| To do this | Do that |
+| --- | --- |
+| See how each kind of text looks | Copy from [`_drafts/sample-post.md`](_drafts/sample-post.md) |
+| Add a picture | Upload it to `static/images/posts/`, then write `![What it shows](/static/images/posts/name.png)` |
+| Save an unfinished post | Put it in `_drafts/` without a date in the name. It is not published on the website, but this repository is public, so people can still read it here |
+| Fix or remove a post | Edit or delete its file |
+
+How it works: GitHub Pages runs [Jekyll](https://jekyllrb.com/) every time `master` changes.
+
+```mermaid
+flowchart LR
+    A["_posts/2026-12-27-my-first-post.md"] --> B["GitHub Pages runs Jekyll"]
+    L["_layouts/post.html and blog.html: the look"] --> B
+    B --> C["/posts/my-first-post/"]
+    B --> D["/posts/ list, newest first"]
+    B --> E["/feed.xml for RSS readers"]
+```
+
+There is no database, no login service and no extra cost: your GitHub account is the login, and every post is a file with its full history.
 
 ## 🔗 How section addresses work
 
@@ -197,8 +232,8 @@ CHECK_EXTERNAL=1 npm run test:api  # also check that outside links answer
 | Kind | Tool | Count (Dec 2026) | What it proves |
 | --- | --- | --- | --- |
 | Unit | Vitest | 69 | Address rules and carousel timing, including broken input |
-| UI | Playwright | 150 | What a visitor sees and does, in a real Chromium |
-| API | Playwright request client | 74 (1 gated by `CHECK_EXTERNAL=1`) | HTTP answers, files, link hygiene |
+| UI | Playwright | 166 | What a visitor sees and does, in a real Chromium |
+| API | Playwright request client | 80 (1 gated by `CHECK_EXTERNAL=1`) | HTTP answers, files, link hygiene |
 | Local server | Python unittest | 6 | The Flask helper serves files and the 404 page like GitHub Pages |
 
 Every pull request runs all of it on GitHub, plus the automatic code review. Carousel timing uses a fake clock, so tests are fast and never flaky from waiting.
@@ -218,6 +253,7 @@ There is no line-coverage percentage because the site is plain browser scripts. 
 | **Mission** | Paragraph word for word, five phrases with four different badges each, rotation and pause, keyboard use | Emoji rendering on every operating system |
 | **Recommendations** | 20 quotes, photos load, arrows centred, dots, keyboard, wrap-around, 8 s rotation and pauses, reduced motion | Touch swipe, the stack of small photos in the header |
 | **Online Resume** | Three cards, one open at a time, keyboard, title and badges, buttons and their targets | The typed terminal animation text |
+| **Blog** | Menu link on desktop and phone, list of posts, a post page, way back to every home section, theme kept, same sidebar as the home page, RSS feed, link preview tags | Very long posts, the feed in a real reader |
 | **Theme** | Light default even on a dark computer, remembered after reload, bad saved value, both switches, phone button | Colour contrast of every text and background pair |
 | **Layout** | Sidebar without a scrollbar (windows 600 px tall and up), no sideways scroll at nine widths, sidebar or top bar by size | Very small windows (under 600 px tall), print layout |
 | **Content rules** | Name spelling, no phone number, no stock banner, contact links | Spelling and grammar of the whole text |

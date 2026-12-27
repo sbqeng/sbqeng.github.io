@@ -5,10 +5,11 @@ import { HeroComponent } from './HeroComponent';
 import { MissionComponent } from './MissionComponent';
 import { RecommendationsComponent } from './RecommendationsComponent';
 import { ResumeComponent } from './ResumeComponent';
+import { BlogComponent } from './BlogComponent';
 import { NotFoundPage } from './NotFoundPage';
 
 /**
- * The whole one-page website, as a visitor sees it.
+ * The whole website, as a visitor sees it.
  * Tests talk to this object instead of repeating selectors; each part of the page has its own small component.
  */
 export class HomePage {
@@ -18,6 +19,7 @@ export class HomePage {
   readonly mission: MissionComponent;
   readonly recommendations: RecommendationsComponent;
   readonly resume: ResumeComponent;
+  readonly blog: BlogComponent;
   readonly notFound: NotFoundPage;
 
   constructor(readonly page: Page) {
@@ -27,6 +29,7 @@ export class HomePage {
     this.mission = new MissionComponent(page);
     this.recommendations = new RecommendationsComponent(page);
     this.resume = new ResumeComponent(page);
+    this.blog = new BlogComponent(page);
     this.notFound = new NotFoundPage(page);
   }
 

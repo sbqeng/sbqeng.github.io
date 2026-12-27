@@ -5,16 +5,18 @@ Guide for anyone (human or AI) changing this repository. Keep it short and true;
 ## What this is
 
 Sviatoslav Bordovskyi's personal website: https://sbqeng.github.io/
-A static one-page site (HTML5 UP "Read Only" template) on GitHub Pages. No build step.
+A static one-page site (HTML5 UP "Read Only" template) on GitHub Pages, plus a small blog at `/posts/`. GitHub Pages builds the blog with Jekyll by itself.
 Sections, in page order: `mission`, `things`, `accomplishments`, `resume`, `recommendations`.
 
 ## Where things are
 
 | Path | What it holds |
 | --- | --- |
-| `index.html` | The whole page |
+| `index.html` | The whole home page. It has no Jekyll front matter, so it is served as it is |
+| `_posts/`, `_drafts/` | Blog posts as Markdown. `_posts/2026-12-27-my-post.md` is published at `/posts/my-post/`. Drafts are never published; tests use `_drafts/sample-post.md` |
+| `_layouts/`, `posts/index.html`, `_config.yml` | `blog.html` (frame with a copy of the sidebar: change it together with `index.html`), `post.html` (one post), the list of posts, Jekyll settings |
 | `404.html` | Redirect page for section addresses (`/resume`) and the "not found" page |
-| `static/assets/css/` | `main.css` (template, do not edit), `theme.css` (light/dark, sidebar), `mission.css` (hero, Mission), `recommendations.css`, `resume.css` |
+| `static/assets/css/` | `main.css` (template, do not edit), `theme.css` (light/dark, sidebar), `mission.css` (hero, Mission), `recommendations.css`, `resume.css`, `blog.css` |
 | `static/assets/js/routes.js` | The list of sections and the address rules (shared by site, 404 page and tests) |
 | `static/assets/js/rotator.js` | The one auto-rotation helper used by every carousel |
 | `static/assets/js/` others | `main.js` (template + menu scrolling), `addons.js` (address handling), `theme.js`, `mission.js`, `recommendations.js`, `resume.js` |
@@ -36,6 +38,7 @@ Do not add a real file or folder named like a section (also not `resume.html`: G
 
 ```bash
 npm install
+bundle install                    # once, Jekyll for the blog (Ruby 3.3)
 npx playwright install chromium   # once
 npm run test:unit                 # fast, no browser
 npm run test:ui                   # browser tests only (starts the local server by itself)
@@ -64,7 +67,7 @@ CI (`.github/workflows/tests.yml`) runs all of this on every pull request. Do no
 
 Apply these in a practical way, not as a ceremony:
 
-- **KISS**: plain JavaScript, no framework, no build step. Prefer the simplest thing that works.
+- **KISS**: plain JavaScript, no framework, no build step beyond the Jekyll that GitHub Pages runs. Prefer the simplest thing that works.
 - **DRY**: one place for each rule. Section names live in `routes.js`; carousel timing and pausing live in `rotator.js`; tests import the same section list.
 - **YAGNI**: do not add options, files or abstractions "for later".
 - **Single responsibility**: one file, one job. A function does one thing and its name says what.
