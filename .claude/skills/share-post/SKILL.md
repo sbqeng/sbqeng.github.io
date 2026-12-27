@@ -16,7 +16,7 @@ One post becomes four texts, because four different groups of people read them. 
 | LinkedIn | https://www.linkedin.com/in/sviatoslavbordovskyi | Recruiters, managers | Buffer |
 | X | https://x.com/sbordovskyi | Engineers | Buffer |
 | Threads | https://www.threads.com/@sbordovskyi | Everybody | Buffer |
-| dev.to | https://dev.to/sbordovskyi | Engineers | The owner pastes it |
+| dev.to | https://dev.to/sbordovskyi | Engineers | GitHub, by itself after the merge |
 
 No Facebook and no Medium: the owner decided against them.
 
@@ -27,7 +27,7 @@ No Facebook and no Medium: the owner decided against them.
 3. **Show them to the owner** with the picture and the time for each one. Wait for the yes.
 4. **Schedule them** in Buffer. Look first at what is already scheduled, so that nothing goes out twice.
 5. **Read the scheduled posts back** and compare text, picture, link and time with what the owner approved.
-6. **Tell the owner** what is scheduled, and what is left to do by hand: the first comment on LinkedIn, and dev.to.
+6. **Tell the owner** what is scheduled, and what is left to do by hand: the first comment on LinkedIn.
 
 If Buffer is not connected, give the owner the texts to copy. Do not look for another way into the accounts, and never ask for a password or a key in the chat.
 
@@ -59,19 +59,11 @@ If Buffer is not connected, give the owner the texts to copy. Do not look for an
 
 ## dev.to
 
-Give the owner a file to paste, with this at the top:
-
-```markdown
----
-title: "The title of the post"
-published: false
-tags: testing, webdev, career, beginners
-canonical_url: https://sbqeng.github.io/posts/my-post/
-cover_image: https://sbqeng.github.io/static/images/posts/my-post.jpg
----
-```
+`.github/workflows/share-on-dev.yml` runs `scripts/share-on-dev.ts` when a new file in `_posts/` reaches `master`. It waits for the page, then publishes the full post at once, not as a draft. **So a yes to merging a post is also a yes to dev.to: say that when you ask for the merge.**
 
 - `canonical_url` tells Google that the website has the original. Without it, dev.to could appear in the search results instead of the blog.
-- Four tags at most, small letters.
-- Pictures and links that start with `/` get `https://sbqeng.github.io` in front, or they break.
-- `published: false` makes a draft. The owner looks at it and publishes it.
+- After the merge, look at the "Share on dev.to" run on GitHub and give the owner the address it prints.
+- It needs the repository secret `DEV_TO_API_KEY`. If the run fails because the key is missing or refused, tell the owner; the key never goes in the chat.
+- To publish an older post, run the workflow by hand with the file name. A post that is already there is not published twice.
+- A later correction on the blog does not reach dev.to. The owner changes it there too.
+- To paste by hand instead: `npx tsx scripts/share-on-dev.ts --show _posts/<file>` prints the text for dev.to's "Basic Markdown" editor.

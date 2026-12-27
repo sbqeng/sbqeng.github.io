@@ -1,0 +1,51 @@
+# Publishes a new blog post on dev.to after it is merged. The website stays the original (canonical link).
+#
+# Needs ONE repository secret (Settings > Secrets and variables > Actions):
+#   DEV_TO_API_KEY    made at https://dev.to/settings/extensions
+# To publish an older post: Actions > Share on dev.to > Run workflow, and type its file name.
+name: Share on dev.to
+
+on:
+  push:
+    branches: [master]
+    paths: ['_posts/**']
+  workflow_dispatch:
+    inputs:
+      file:
+        description: File in _posts, such as 2026-12-27-my-post.md
+        required: true
+
+permissions:
+  contents: read
+
+concurrency: share-on-dev   # one at a time, so that a post is never published twice
+
+jobs:
+  share:
+    if: github.ref == 'refs/heads/master'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0   # the history shows which posts are new
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Publish the new posts
+        env:
+          DEV_TO_API_KEY: ${{ secrets.DEV_TO_API_KEY }}
+          CHOSEN_FILE: ${{ inputs.file }}
+          BEFORE: ${{ github.event.before }}
+        run: |
+          if [ -n "$CHOSEN_FILE" ]; then
+            files=("_posts/$(basename "$CHOSEN_FILE")")
+          else
+            # Only added files: correcting or renaming an old post must not publish it again.
+            new_files=$(git diff --name-only --diff-filter=A "$BEFORE" HEAD -- '_posts/*.md')
+            mapfile -t files < <(printf '%s' "$new_files")
+          fi
+          if [ ${#files[@]} -eq 0 ]; then echo "No new post"; exit 0; fi
+          npx tsx scripts/share-on-dev.ts "${files[@]}"
