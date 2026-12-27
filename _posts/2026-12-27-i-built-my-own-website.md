@@ -2,6 +2,7 @@
 title: I built my own website. No jokes, but jokes included. Here is why you should do the same
 description: A hard year, a free template and a lot of jokes. How I ended up with my own place on the internet.
 icon: laptop-code
+image: /static/images/posts/website-2026.jpg
 ---
 
 2025 was a hard year. The job market was transforming, and I spent a lot of time watching it and asking myself where the work is going.

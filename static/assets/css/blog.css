@@ -3,7 +3,10 @@
 .blog-date { display: block; font-size: 0.85em; color: var(--t-muted); }
 
 .blog-list { list-style: none; margin: 2em 0 0; padding: 0; }
-.blog-list li { padding: 1.6em 0; border-top: 1px solid var(--t-card-line); }
+.blog-list li { position: relative; display: flex; align-items: center; gap: 24px; padding: 1.6em 0; border-top: 1px solid var(--t-card-line); }
+.blog-list-text { min-width: 0; overflow-wrap: break-word; }
+/* The title link covers the whole row, so the picture can be clicked too. */
+.blog-list h2 a::after { content: ""; position: absolute; inset: 0; }
 .blog-list h2 { font-size: 1.4em; margin: 0.2em 0 0.3em; }
 .blog-list h2 a { color: var(--t-head); border-bottom: 0; }
 .blog-list h2 a:hover { color: var(--t-accent-text); }
@@ -35,6 +38,11 @@
 #main .blog-card:hover, #main .blog-card:focus-visible { border-color: var(--t-accent); }
 #main .blog-card:first-child { grid-row: 1 / span 3; flex-direction: column; }
 .blog-cover { flex: none; width: 86px; min-height: 86px; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 26px; background: linear-gradient(135deg, #ec4899, #ffaa40); }
+/* The picture in the list of posts: the post's own image, or its icon on colour when it has none. */
+.blog-list-cover { flex: none; width: 250px; height: 150px; border-radius: 12px; object-fit: cover; object-position: left center; }
+.blog-list-cover.blog-cover { font-size: 52px; }
+.blog-list li:nth-child(3n + 2) .blog-cover { background: linear-gradient(135deg, #1f9d86, #4acaa8); }
+.blog-list li:nth-child(3n) .blog-cover { background: linear-gradient(135deg, #141036, #1f9d86); }
 .blog-card:first-child .blog-cover { width: auto; min-height: 200px; font-size: 64px; background: linear-gradient(135deg, #141036, #ec4899 65%, #ffaa40); }
 .blog-card:nth-child(3) .blog-cover { background: linear-gradient(135deg, #1f9d86, #4acaa8); }
 .blog-card:nth-child(4) .blog-cover { background: linear-gradient(135deg, #141036, #1f9d86); }
@@ -64,6 +72,8 @@
 .note-bad { color: #9b2150; }
 
 @media screen and (max-width: 736px) {
+	.blog-list li { flex-direction: column; align-items: stretch; gap: 14px; }
+	.blog-list-cover { width: 100%; height: 170px; }
 	.blog-cards, .note-list { grid-template-columns: 1fr 1fr; }
 	#main .blog-card { grid-column: 1 / -1; }
 	#main .blog-card:first-child { grid-row: auto; }

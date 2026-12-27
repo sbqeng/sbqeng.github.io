@@ -6,6 +6,7 @@ import { MissionComponent } from './MissionComponent';
 import { RecommendationsComponent } from './RecommendationsComponent';
 import { ResumeComponent } from './ResumeComponent';
 import { BlogComponent } from './BlogComponent';
+import { TopButtonComponent } from './TopButtonComponent';
 import { NotFoundPage } from './NotFoundPage';
 
 /**
@@ -20,6 +21,7 @@ export class HomePage {
   readonly recommendations: RecommendationsComponent;
   readonly resume: ResumeComponent;
   readonly blog: BlogComponent;
+  readonly topButton: TopButtonComponent;
   readonly notFound: NotFoundPage;
 
   constructor(readonly page: Page) {
@@ -30,6 +32,7 @@ export class HomePage {
     this.recommendations = new RecommendationsComponent(page);
     this.resume = new ResumeComponent(page);
     this.blog = new BlogComponent(page);
+    this.topButton = new TopButtonComponent(page);
     this.notFound = new NotFoundPage(page);
   }
 

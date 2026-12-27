@@ -17,6 +17,10 @@ plugins:
   - jekyll-feed      # /feed.xml for RSS readers
   - jekyll-seo-tag   # page title, description and link previews
 
+# Keep every post in the RSS feed (the plugin stops at 10 by itself).
+feed:
+  posts_limit: 1000
+
 defaults:
   - scope: { path: "", type: posts }
     values: { layout: post }

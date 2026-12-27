@@ -1,5 +1,6 @@
 /** The blog: the section on the home page, the list of posts, a post page, and the way between them. */
 import { test, expect, SECTION_IDS } from '../support/site';
+import { newestPosts, readPosts, type Post } from '../support/posts';
 import { BLOG_ADDRESS, SAMPLE_POST_ADDRESS } from '../data/addresses';
 import { BLOG_TITLE, HOME_PAGE_POST_LIMIT, NOTE_COUNT, NOTES, PHONE, SAMPLE_POST, SIDEBAR_WINDOW_HEIGHTS } from '../data/site-facts';
 
@@ -55,6 +56,43 @@ test.describe('the Blog section on the home page', () => {
   });
 });
 
+const homePageAddresses = newestPosts(HOME_PAGE_POST_LIMIT).map((post) => post.address);
+const isOnHomePage = (post: Post) => homePageAddresses.includes(post.address);
+
+/** Runs for every file in _posts, so a new post is covered as soon as it is added. */
+for (const post of readPosts()) {
+  test.describe(`the post "${post.title}"`, () => {
+    test('is in the list with its picture, date and description, and opens from there', async ({ home, page }) => {
+      await home.open(BLOG_ADDRESS);
+      const item = home.blog.listItem(post.title);
+      await expect(item).toContainText(post.shownDate);
+      await expect(item).toContainText(post.description);
+      await expect(home.blog.listCover(post.title)).toBeVisible();
+      if (post.image) await expect(home.blog.listCover(post.title)).toHaveAttribute('src', post.image);
+      await home.blog.openFromListCover(post.title);
+      await expect(page).toHaveURL(new RegExp(`${post.address}$`));
+    });
+
+    test('shows its title, date and loaded pictures on its own page', async ({ home }) => {
+      await home.open(post.address);
+      await expect(home.blog.title).toHaveText(post.title);
+      await expect(home.blog.date).toHaveText(post.shownDate);
+      await expect(home.blog.pictures).toHaveCount(post.pictures.length);
+      const broken = await home.blog.pictures.evaluateAll((all) => all.filter((img) => !(img as HTMLImageElement).naturalWidth).length);
+      expect(broken).toBe(0);
+    });
+
+    if (isOnHomePage(post)) {
+      test('is among the newest posts at /blog on the home page and opens from there', async ({ home, page }) => {
+        await home.open('/blog');
+        await expect(home.blog.cardFor(post.address)).toContainText(post.title);
+        await home.blog.cardFor(post.address).click();
+        await expect(page).toHaveURL(new RegExp(`${post.address}$`));
+      });
+    }
+  });
+}
+
 test.describe('posts', () => {
   test.skip(!!process.env.BASE_URL, 'the sample post is a draft, so the live site does not have it');
 
@@ -63,6 +101,11 @@ test.describe('posts', () => {
     const item = home.blog.listItem(SAMPLE_POST.title);
     await expect(item).toContainText(SAMPLE_POST.date);
     await expect(item).toContainText(SAMPLE_POST.summary);
+  });
+
+  test('a post without its own image shows its icon in the list', async ({ home }) => {
+    await home.open(BLOG_ADDRESS);
+    await expect(home.blog.listCover(SAMPLE_POST.title)).toHaveClass(new RegExp(`fa-${SAMPLE_POST.icon}`));
   });
 
   test('a post opens from the list at its own address, and "All posts" leads back', async ({ home, page }) => {

@@ -17,14 +17,14 @@ Sections, in page order: `mission`, `blog`, `accomplishments`, `resume`, `recomm
 | `_layouts/`, `posts/index.html`, `_config.yml` | `blog.html` (frame), `post.html` (one post), the list of posts, Jekyll settings |
 | `_includes/`, `_data/known_issues.yml` | `sidebar.html` (the one side menu for every page), `blog_section.html` (Blog section of the home page: newest posts and sticky notes); the texts on the sticky notes |
 | `404.html` | Redirect page for section addresses (`/resume`) and the "not found" page |
-| `static/assets/css/` | `main.css` (template, do not edit), `theme.css` (light/dark, sidebar), `mission.css` (hero, Mission), `recommendations.css`, `resume.css`, `blog.css` |
+| `static/assets/css/` | `main.css` (template, do not edit), `theme.css` (light/dark, sidebar), `mission.css` (hero, Mission), `recommendations.css`, `resume.css`, `blog.css`, `top-button.css` |
 | `static/assets/js/routes.js` | The list of sections and the address rules (shared by site, 404 page and tests) |
 | `static/assets/js/rotator.js` | The one auto-rotation helper used by every carousel |
-| `static/assets/js/` others | `main.js` (template + menu scrolling), `addons.js` (address handling), `theme.js`, `mission.js`, `recommendations.js`, `resume.js` |
+| `static/assets/js/` others | `main.js` (template + menu scrolling), `addons.js` (address handling), `theme.js`, `mission.js`, `recommendations.js`, `resume.js`, `top-button.js` ("Back to top") |
 | `tests/unit`, `tests/ui`, `tests/api`, `tests/flask_server` | Vitest unit tests, Playwright browser tests, Playwright HTTP tests, Python tests for `server.py` |
 | `tests/pages/` | Page objects: `HomePage` plus one small component per part of the page (menu, hero, mission, ...) and the shared `carousels.ts` |
 | `tests/data/` | What the tests expect (`site-facts.ts`) and the web addresses they try (`addresses.ts`) |
-| `tests/support/` | The shared `test` (adds `home` and the "no JavaScript errors" rule), HTML helpers for API tests, and the GitHub-Pages-like test server |
+| `tests/support/` | The shared `test` (adds `home` and the "no JavaScript errors" rule), HTML helpers for API tests, the reader of the post files, and the GitHub-Pages-like test server |
 | `assets/readme/`, `scripts/readme_art.py` | The pictures in README.md and the script that draws them. Never edit an SVG by hand: run `python3 scripts/readme_art.py` (it reads the real test counts and the README roadmap), then `python3 scripts/readme_art.py --check` to see if numbers typed in the README text are stale |
 | `server.py`, `templates/` | Flask helper for local development: serves the built site (`npm run build` first) and answers unknown addresses with `404.html`, like GitHub Pages (see README). Its tests are in `tests/flask_server` (`python -m unittest discover tests/flask_server`). `templates/sviatoslav.html` is a plain example page |
 
@@ -91,6 +91,7 @@ Apply these in a practical way, not as a ceremony:
 - Test titles read as plain sentences; helper functions have a one-line description.
 - Carousel timing is tested with Playwright's fake clock (`page.clock`), never with real waiting.
 - Unit tests (`tests/unit`) cover pure logic; UI tests cover what a visitor sees; API tests cover HTTP answers and files.
+- Every file in `_posts/` is tested by itself (`tests/support/posts.ts` reads the folder): a new post needs no new test.
 - No test depends on another test. No test depends on outside websites unless it is gated by `CHECK_EXTERNAL=1`.
 - Do not skip or loosen a test to get green: fix the cause.
 
