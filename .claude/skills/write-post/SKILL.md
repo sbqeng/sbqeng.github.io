@@ -11,7 +11,7 @@ A post is one Markdown file. A file in `_posts/` on `master` is public a minute 
 
 1. **Ask before writing.** Three or four short questions: what happened, why it mattered, what was hard, what the owner thinks now. Name the exact situation in every question ("when you opened /resume and got a 404, what did you think?", not "that moment"). Use the answers. If an answer is too thin for the story, ask once more instead of stretching it. Never invent a motive, a feeling, an event or a number: readers will ask the owner about them in an interview.
    Notes can hold things that must stay private (see below). Leave them out, and if a password or key was in them, tell the owner to change it.
-2. **Suggest a title and the headings.** Offer two to four titles when the owner has none. Titles are short and funny, with the punchline at the end. A title that explains its own joke is not funny. Read how the newest post ends: if it promises another topic next, ask which one comes first.
+2. **Suggest a title and the headings.** When the owner has no title, offer about six that use different kinds of humour. Short and absurd, with the punchline at the end, and still true: "Who tested this?!" I shouted, alone, at my own website. A title that explains its own joke is not funny. When the owner says "not funny enough", write new ones instead of rewording the old ones. The first lines of the post must pay off the chosen title. Read how the newest post ends: if it promises another topic next, ask which one comes first.
 3. **Write the file** on a branch, following the rules below.
 4. **Make the pictures:** one cover for the list and about three pictures in the text (two at least). See Pictures.
 5. **Check it** with the list at the end, then show a preview of the post, the list and the home page card.
@@ -44,11 +44,13 @@ An unfinished post goes to `_drafts/` without a date in the name. It is not on t
 
 ## How it should sound
 
+- Avoid "for a living" and similar phrases that sound like hardship. Say "testing is my job".
+- A mistake is told straight: what went wrong, what the owner skipped, what changed after it.
 - The owner speaks: "I", simple English, short sentences, one idea per paragraph.
 - Written for recruiters, managers and engineers. Explain a technical word in the same sentence, or leave it out.
 - True today: when a post says how this website works, check it in the code first.
 - Honest: say what went wrong and what is still not good. No bragging, no advertising words.
-- About 500 to 800 words, with a heading every few paragraphs. The first lines say why the reader should care.
+- About 500 to 900 words, with a heading every few paragraphs. The first lines say why the reader should care.
 - End with something useful to take away. Announce the next post only when it is planned.
 
 ## Jokes
