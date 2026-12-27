@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="293.33" height="136" viewBox="-13.33 0 293.33 136" role="img" aria-label="Resume: Read it online or download the PDF">
+<rect x="1" y="1" width="278" height="134" rx="14" fill="#f5f1ff" stroke="#7b4bd8" stroke-width="2"/>
+<g transform="translate(125 16) scale(1.25)" fill="none" stroke="#7b4bd8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6"/></g>
+<text x="140" y="78" text-anchor="middle" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="22" font-weight="700" fill="#1f2328">Resume</text>
+<text x="140" y="106" text-anchor="middle" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="14.5" fill="#424a53" textLength="236" lengthAdjust="spacingAndGlyphs">Read it online or download the PDF</text>
+</svg>

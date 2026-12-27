@@ -1,13 +1,13 @@
 <div align="center">
 
-<img src="assets/readme/banner.svg" alt="sbqeng.github.io: personal site of Sviatoslav Bordovskyi. Test automation, AI and LLM quality, high-load API testing." width="880">
+[<img src="assets/readme/banner.svg" alt="Sviatoslav Bordovskyi: personal website and blog" width="880">](https://sbqeng.github.io/)
 
 [<img src="assets/readme/badge-live.svg" alt="live: sbqeng.github.io">](https://sbqeng.github.io/)
 [<img src="assets/readme/badge-tests.svg" alt="tests: 321 checks">](https://github.com/sbqeng/sbqeng.github.io/actions/workflows/tests.yml)
 [<img src="assets/readme/badge-review.svg" alt="code review: every pull request">](https://github.com/sbqeng/sbqeng.github.io/actions/workflows/code-review.yml)
 [<img src="assets/readme/badge-hosting.svg" alt="hosted on GitHub Pages">](https://pages.github.com/)
 
-<img src="assets/readme/cards.svg" alt="Why: show real work, not just a CV. How: plain HTML, CSS and JS, no framework. Proof: 321 automated checks on every change." width="880">
+[<img src="assets/readme/card-portfolio.svg" alt="Portfolio: what I build, what colleagues say" width="33.33%">](https://sbqeng.github.io/mission)[<img src="assets/readme/card-blog.svg" alt="Blog: notes on testing, AI and life around it" width="33.33%">](https://sbqeng.github.io/blog)[<img src="assets/readme/card-resume.svg" alt="Resume: read it online or download the PDF" width="33.33%">](https://sbqeng.github.io/resume)
 
 </div>
 
