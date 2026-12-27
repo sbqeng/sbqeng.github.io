@@ -233,7 +233,7 @@ flowchart LR
 ├── scripts/readme_art.py       redraws those pictures from the real test counts
 ├── .github/workflows/          tests.yml, code-review.yml
 ├── CLAUDE.md                   rules for anyone changing this repo (human or AI)
-├── .claude/skills/             guides for Claude Code (readable for people too): write a post, write tests
+├── .claude/skills/             guides for Claude Code (readable for people too): write a post, share it, write tests
 ├── .claude/settings.json       turns on the Skill Creator plugin, which tests and improves those guides
 ├── server.py, templates/       Flask helper for local development (templates/ holds a plain example page)
 └── package.json                test tooling only
@@ -281,6 +281,7 @@ Plain `python3 -m http.server` also shows the page, but section addresses such a
 | Change a sticky note | Edit [`_data/known_issues.yml`](_data/known_issues.yml) |
 | Fix or remove a post | Edit or delete its file |
 | Check style, jokes and what must stay private | Read the [writing guide](.claude/skills/write-post/SKILL.md), or ask Claude Code to "write a post": it follows the same guide |
+| Share a post on LinkedIn, X, Threads and dev.to | Ask Claude Code to "share the post". It follows the [sharing guide](.claude/skills/share-post/SKILL.md) and shows you every text first |
 
 How it works: GitHub Pages runs [Jekyll](https://jekyllrb.com/) every time `master` changes.
 

@@ -56,6 +56,7 @@ An unfinished post goes to `_drafts/` without a date in the name. It is not on t
 ## Jokes
 
 - Four or five in a post, spread out. Not in the middle of a serious paragraph.
+- Make the joke, never announce it. "With a sense of humour" and "a few jokes" kill it.
 - Someone who does not write code must get it without an explanation.
 - Laugh at yourself, at software or at everyday office life. Never at a real person, an employer, a client, a nationality, a religion or looks.
 - Do not repeat a joke from another post or from the home page, except to talk about it.

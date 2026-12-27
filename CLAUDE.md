@@ -26,7 +26,7 @@ Sections, in page order: `mission`, `blog`, `accomplishments`, `resume`, `recomm
 | `tests/data/` | What the tests expect (`site-facts.ts`) and the web addresses they try (`addresses.ts`) |
 | `tests/support/` | The shared `test` (adds `home` and the "no JavaScript errors" rule), HTML helpers for API tests, the reader of the post files, and the GitHub-Pages-like test server |
 | `assets/readme/`, `scripts/readme_art.py` | The pictures in README.md and the script that draws them. Never edit an SVG by hand: run `python3 scripts/readme_art.py` (it reads the real test counts and the README roadmap), then `python3 scripts/readme_art.py --check` to see if numbers typed in the README text are stale |
-| `.claude/skills/` | Step-by-step guides that Claude Code loads when they fit: `write-post` (blog posts) and `write-tests` (adding, running and fixing tests). `.claude/settings.json` turns on Anthropic's Skill Creator plugin, for testing and improving them |
+| `.claude/skills/` | Step-by-step guides that Claude Code loads when they fit: `write-post` (blog posts), `share-post` (LinkedIn, X, Threads and dev.to texts, accounts and times) and `write-tests` (adding, running and fixing tests). `.claude/settings.json` turns on Anthropic's Skill Creator plugin, for testing and improving them |
 | `server.py`, `templates/` | Flask helper for local development: serves the built site (`npm run build` first) and answers unknown addresses with `404.html`, like GitHub Pages (see README). Its tests are in `tests/flask_server` (`python -m unittest discover tests/flask_server`). `templates/sviatoslav.html` is a plain example page |
 
 ## How addresses work (important)
@@ -101,4 +101,5 @@ Apply these in a practical way, not as a ceremony:
 - Show a mockup or preview before building a visual change; the owner decides.
 - One pull request per topic. Commits end with the Claude co-author lines; pull request text ends with the Claude Code line.
 - Before asking for a merge, run the `code-review` skill on the pull request and fix or answer its findings (it checks bugs and the rules in this file).
+- Nothing goes to the owner's social accounts before they approved the exact text.
 - Develop on the branch you were given; do not push to `master` directly.
