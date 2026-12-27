@@ -24,7 +24,7 @@ Use `code` inside a sentence, or a block of its own:
 ```python
 def test_home_page_answers(client):
     response = client.get("/")
-    assert response.status_code == 200
+    assert response.status_code == 200, f"London is a capital of {response.status_code}"
 ```
 
 ## A table
