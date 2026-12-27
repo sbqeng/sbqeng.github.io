@@ -9,11 +9,11 @@ A post is one Markdown file. A file in `_posts/` on `master` is public a minute 
 
 ## Steps
 
-1. **Ask before writing.** Three or four short questions: what happened, why it mattered, what was hard, what the owner thinks now. Use the answers. Never invent a motive, a feeling, an event or a number: readers will ask the owner about them in an interview.
+1. **Ask before writing.** Three or four short questions: what happened, why it mattered, what was hard, what the owner thinks now. Name the exact situation in every question ("when you opened /resume and got a 404, what did you think?", not "that moment"). Use the answers. If an answer is too thin for the story, ask once more instead of stretching it. Never invent a motive, a feeling, an event or a number: readers will ask the owner about them in an interview.
    Notes can hold things that must stay private (see below). Leave them out, and if a password or key was in them, tell the owner to change it.
 2. **Suggest a title and the headings.** Offer two to four titles when the owner has none. Read how the newest post ends: if it promises another topic next, ask which one comes first.
 3. **Write the file** on a branch, following the rules below.
-4. **Make the pictures:** one cover for the list, and a diagram where it explains something faster than text.
+4. **Make the pictures:** one cover for the list and about three pictures in the text (two at least). See Pictures.
 5. **Check it** with the list at the end, then show a preview of the post, the list and the home page card.
 6. **Open a pull request** for the post and its pictures alone. A new post raises the number of tests, but leave the numbers in `README.md` for the next change of the tests.
 7. **Write to the owner:** the jokes as a numbered list, every sentence or opinion that was not in the notes, what was left out and why, and the open questions. The post speaks in the owner's name, so nothing in it should be a surprise.
@@ -62,8 +62,10 @@ An unfinished post goes to `_drafts/` without a date in the name. It is not on t
 ## Pictures
 
 - They live in `static/images/posts/`, each under 200 KB. Write `![What the picture shows](/static/images/posts/name.svg)`; the text in brackets is required, because screen readers read it out.
+- Each picture shows evidence: a real screenshot, a before and after, a result with real numbers, a mind map. Run the thing again to get them. If a part is redrawn, tell the owner. A picture that only decorates can go.
+- One modern look for all pictures of a post: dark blue background with soft pink, green and orange light, large bold text, rounded cards and browser windows. Build it as an HTML page and take a screenshot of it, 1500 pixels wide, JPG.
 - A cover is 1200 by 630 pixels, JPG, with the main thing on the left: the list cuts the right side. The colours of the site are dark blue `#141036`, pink `#ec4899`, orange `#ffaa40` and green `#1f9d86`.
-- A diagram is an SVG with its own light background, so it works in both themes. Few words, large letters: it must be readable on a phone. Draw arrows as shapes, not as text characters.
+- A simple diagram can also be an SVG with its own background, so it works in both themes. Few words, large letters: every picture must be readable on a phone. Draw arrows as shapes, not as text characters.
 - Screenshots are real, cropped, about 1100 pixels wide. No stock photos.
 - Use only pictures the owner made or may use.
 
