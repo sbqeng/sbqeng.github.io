@@ -20,6 +20,15 @@ describe('parsePost', () => {
     expect(parsePost(GOOD_FILE, GOOD_TEXT.replace('My post', '"Bugs: a love story"')).title).toBe('Bugs: a love story');
   });
 
+  it.each(['Bugs: a love story', 'My favourite bug #1', '[Draft] My post', 'Three things:'])('asks for quotes around the title %j, because Jekyll would misread it', (title) => {
+    expect(() => parsePost(GOOD_FILE, GOOD_TEXT.replace('My post', title))).toThrow(/"title:" line needs quotes/);
+    expect(parsePost(GOOD_FILE, GOOD_TEXT.replace('My post', `"${title}"`)).title).toBe(title);
+  });
+
+  it.each(['No jokes, but jokes included', 'It works at 10:30', "It's C# time", 'Well-known bugs'])('accepts the title %j without quotes', (title) => {
+    expect(parsePost(GOOD_FILE, GOOD_TEXT.replace('My post', title)).title).toBe(title);
+  });
+
   it('finds the pictures of this website and leaves out links and outside pictures', () => {
     const text = GOOD_TEXT + '![One](/static/a.png)\n[A link](/posts/)\n![Outside](https://example.com/b.png)\n![Two](/static/c.svg)\n';
     expect(parsePost(GOOD_FILE, text).pictures).toEqual(['/static/a.png', '/static/c.svg']);

@@ -28,11 +28,22 @@ function isRealDate(date: string): boolean {
   return !Number.isNaN(day.getTime()) && day.toISOString().startsWith(date);
 }
 
-/** The "name: value" lines between the two --- lines at the top of a post. */
-function readTopLines(text: string): Record<string, string> {
+/** The "name: value" lines between the two --- lines at the top of a post, exactly as typed. */
+function readRawTopLines(text: string): Record<string, string> {
   const top = /^---\r?\n([\s\S]*?)\r?\n---/.exec(text)?.[1] ?? '';
   const lines = [...top.matchAll(/^(\w+):[ \t]*(.*?)[ \t]*$/gm)];
-  return Object.fromEntries(lines.map(([, name, value]) => [name, value.replace(/^(["'])(.*)\1$/, '$2')]));
+  return Object.fromEntries(lines.map(([, name, value]) => [name, value]));
+}
+
+/** The same lines without the quotes around a value. */
+function readTopLines(text: string): Record<string, string> {
+  return Object.fromEntries(Object.entries(readRawTopLines(text)).map(([name, value]) => [name, value.replace(/^(["'])(.*)\1$/, '$2')]));
+}
+
+/** True when Jekyll would misread the value: a colon breaks the top lines, " #" cuts the text off, and some first characters have a special meaning. */
+function needsQuotes(value: string): boolean {
+  const isQuoted = /^(["']).*\1$/.test(value);
+  return !isQuoted && /: |:$| #|^[[\]{}*&!|>%@`#,?-]/.test(value);
 }
 
 /** Turns one post file into facts. A mistake that would break the post on the website gives an error that says what to fix. */
@@ -44,6 +55,9 @@ export function parsePost(file: string, text: string): Post {
   const top = readTopLines(text);
   for (const line of ['title', 'description']) {
     if (!top[line]) throw new Error(`${file}: the "${line}:" line at the top is missing or empty`);
+  }
+  for (const [line, value] of Object.entries(readRawTopLines(text))) {
+    if (needsQuotes(value)) throw new Error(`${file}: the "${line}:" line needs quotes, such as ${line}: "Bugs: a love story"`);
   }
   return {
     file, date,
