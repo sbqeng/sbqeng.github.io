@@ -18,6 +18,9 @@ export class BlogComponent {
     };
   }
 
+  /** Every picture inside a post. */
+  get pictures(): Locator { return this.text.locator('img'); }
+
   /** The post cards in the home page section, newest first. */
   get cards(): Locator { return this.page.locator('#blog .blog-card'); }
   get cardTitles(): Locator { return this.page.locator('#blog .blog-card strong'); }
@@ -30,6 +33,17 @@ export class BlogComponent {
   /** One post in the list, found by its title. */
   listItem(title: string): Locator {
     return this.page.locator('.blog-list li').filter({ has: this.page.getByRole('link', { name: title, exact: true }) });
+  }
+
+  /** The picture beside a post in the list: the post's own image, or its icon on colour. */
+  listCover(title: string): Locator { return this.listItem(title).locator('.blog-list-cover'); }
+
+  /** One card in the home page section, found by the address it opens. */
+  cardFor(address: string): Locator { return this.page.locator(`#blog .blog-card[href="${address}"]`); }
+
+  /** Clicks the picture. `force` is needed because the title link lies over the whole row and takes the click, as intended. */
+  async openFromListCover(title: string): Promise<void> {
+    await this.listCover(title).click({ force: true });
   }
 
   async openFromList(title: string): Promise<void> {

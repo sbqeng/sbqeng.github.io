@@ -3,7 +3,7 @@
 [<img src="assets/readme/banner.svg" alt="Sviatoslav Bordovskyi: personal website and blog" width="880">](https://sbqeng.github.io/)
 
 [<img src="assets/readme/badge-live.svg" alt="live: sbqeng.github.io">](https://sbqeng.github.io/)
-[<img src="assets/readme/badge-tests.svg" alt="tests: 321 checks">](https://github.com/sbqeng/sbqeng.github.io/actions/workflows/tests.yml)
+[<img src="assets/readme/badge-tests.svg" alt="tests: 363 checks">](https://github.com/sbqeng/sbqeng.github.io/actions/workflows/tests.yml)
 [<img src="assets/readme/badge-review.svg" alt="code review: every pull request">](https://github.com/sbqeng/sbqeng.github.io/actions/workflows/code-review.yml)
 [<img src="assets/readme/badge-hosting.svg" alt="hosted on GitHub Pages">](https://pages.github.com/)
 
@@ -38,8 +38,8 @@
 
 <table>
 <tr>
-<td width="50%"><img src="assets/readme/test-pyramid.svg" alt="Test pyramid: 69 unit, 167 browser, 79 HTTP and 6 local-server tests, 321 in total" width="440"></td>
-<td width="50%"><img src="assets/readme/test-coverage.svg" alt="Coverage of the 246 browser and HTTP tests: 68 addresses and menu, 64 page sections, 50 files and links, 33 layout and theme, 11 content and accessibility, 20 blog" width="440"></td>
+<td width="50%"><img src="assets/readme/test-pyramid.svg" alt="Test pyramid: 93 unit, 180 browser, 84 HTTP and 6 local-server tests, 363 in total" width="440"></td>
+<td width="50%"><img src="assets/readme/test-coverage.svg" alt="Coverage of the 264 browser and HTTP tests: 68 addresses and menu, 64 page sections, 52 files and links, 42 layout and theme, 11 content and accessibility, 27 blog" width="440"></td>
 </tr>
 </table>
 
@@ -49,10 +49,10 @@
 | --- | --- | ---: | --- | --- |
 | 🟢 | Addresses and menu | 68 | Strong | Live-site run is by hand (`BASE_URL=...`), not in CI |
 | 🟢 | Page sections and carousels | 64 | Strong | Touch swipe, the typing animation |
-| 🟢 | Files and links | 50 | Solid | Outside links answer only on demand (`CHECK_EXTERNAL=1`) |
-| 🟡 | Layout and theme | 33 | Good | Windows under 600 px tall, print layout |
+| 🟢 | Files and links | 52 | Solid | Outside links answer only on demand (`CHECK_EXTERNAL=1`) |
+| 🟡 | Layout and theme | 42 | Good | Windows under 600 px tall, print layout |
 | 🟠 | Content and accessibility | 11 | Basic | A full audit (contrast, screen reader runs) |
-| 🟢 | Blog | 20 | Solid | Very long posts, the RSS feed in a real reader |
+| 🟢 | Blog | 27 | Solid | Very long posts, the RSS feed in a real reader |
 | ⚪ | Visual look | 0 | Not covered | Screenshot comparison |
 | ⚪ | Other browsers | 0 | Not covered | Firefox, Safari, real phones (Chromium only today) |
 
@@ -207,7 +207,7 @@ flowchart LR
 ```text
 .
 ├── index.html                  the home page
-├── _posts/                     blog posts, one Markdown file each (appears with the first post)
+├── _posts/                     blog posts, one Markdown file each
 ├── _drafts/                    unpublished posts, and the sample post
 ├── _layouts/, posts/           how a post and the list of posts look
 ├── _includes/                  parts shared by pages: the side menu, the Blog section of the home page
@@ -215,13 +215,14 @@ flowchart LR
 ├── _config.yml, Gemfile        blog settings, and the Jekyll version for local builds
 ├── 404.html                    redirect page for /resume etc. and the "not found" page
 ├── static/
-│   ├── assets/css/             main.css (template), theme.css, mission.css, recommendations.css, resume.css, blog.css
+│   ├── assets/css/             main.css (template), theme.css, mission.css, recommendations.css, resume.css, blog.css,
+│   │                           top-button.css
 │   ├── assets/js/              routes.js, rotator.js, addons.js, main.js, theme.js,
-│   │                           mission.js, recommendations.js, resume.js
+│   │                           mission.js, recommendations.js, resume.js, top-button.js
 │   ├── images/                 photos, banners, recommender photos
 │   └── files/                  resume PDF
 ├── tests/
-│   ├── unit/                   Vitest: routing rules, carousel timer
+│   ├── unit/                   Vitest: routing rules, carousel timer, post files, top button
 │   ├── ui/                     Playwright: what a visitor sees and does
 │   ├── api/                    Playwright: HTTP answers, files, links
 │   ├── flask_server/           Python unittest: the local Flask helper
@@ -272,6 +273,7 @@ Plain `python3 -m http.server` also shows the page, but section addresses such a
 | --- | --- |
 | See how each kind of text looks | Copy from [`_drafts/sample-post.md`](_drafts/sample-post.md) |
 | Add a picture | Upload it to `static/images/posts/`, then write `![What it shows](/static/images/posts/name.png)` |
+| Choose the picture in the list of posts | Add `image: /static/images/posts/name.jpg` at the top. LinkedIn and other link previews can use it too. Without it the list shows the icon on colour |
 | Save an unfinished post | Put it in `_drafts/` without a date in the name. It is not published on the website, but this repository is public, so people can still read it here |
 | Choose the picture on its home page card | Add `icon: bug` at the top: any free [Font Awesome 5](https://fontawesome.com/v5/search?o=r&m=free&s=solid) icon name. Without it the card shows a pen |
 | Change a sticky note | Edit [`_data/known_issues.yml`](_data/known_issues.yml) |
@@ -320,9 +322,9 @@ CHECK_EXTERNAL=1 npm run test:api  # also check that outside links answer
 
 | Kind | Tool | Count (Dec 2026) | What it proves |
 | --- | --- | --- | --- |
-| Unit | Vitest | 69 | Address rules and carousel timing, including broken input |
-| UI | Playwright | 167 | What a visitor sees and does, in a real Chromium |
-| API | Playwright request client | 79 (1 gated by `CHECK_EXTERNAL=1`) | HTTP answers, files, link hygiene |
+| Unit | Vitest | 93 | Address rules, carousel timing, every post file and the top button, including broken input |
+| UI | Playwright | 180 | What a visitor sees and does, in a real Chromium |
+| API | Playwright request client | 84 (1 gated by `CHECK_EXTERNAL=1`) | HTTP answers, files, link hygiene |
 | Local server | Python unittest | 6 | The Flask helper serves files and the 404 page like GitHub Pages |
 
 Every pull request runs all of it on GitHub, plus the automatic code review. Carousel timing uses a fake clock, so tests are fast and never flaky from waiting.
@@ -342,7 +344,8 @@ There is no line-coverage percentage because the site is plain browser scripts. 
 | **Mission** | Paragraph word for word, five phrases with four different badges each, rotation and pause, keyboard use | Emoji rendering on every operating system |
 | **Recommendations** | 20 quotes, photos load, arrows centred, dots, keyboard, wrap-around, 8 s rotation and pauses, reduced motion | Touch swipe, the stack of small photos in the header |
 | **Online Resume** | Three cards, one open at a time, keyboard, title and badges, buttons and their targets | The typed terminal animation text |
-| **Blog** | Newest posts on the home page in the same order as the list, sticky notes, list of posts, a post page, way back to every home section, theme kept, RSS feed, link preview tags | Very long posts, the feed in a real reader |
+| **Blog** | Newest posts on the home page in the same order as the list, sticky notes, list of posts, a post page, way back to every home section, theme kept, RSS feed, link preview tags. Every post by itself: file name, title, description, pictures, its place on the home page, in the list and in the feed | Very long posts, the feed in a real reader |
+| **Back to top** | Hidden at the top, works from three sections, keyboard, phone, clear of the sidebar at every sidebar width | The scroll animation itself |
 | **Theme** | Light default even on a dark computer, remembered after reload, bad saved value, both switches, phone button | Colour contrast of every text and background pair |
 | **Layout** | Sidebar without a scrollbar (windows 600 px tall and up), no sideways scroll at nine widths, sidebar or top bar by size | Very small windows (under 600 px tall), print layout |
 | **Content rules** | Name spelling, no phone number, no stock banner, contact links | Spelling and grammar of the whole text |

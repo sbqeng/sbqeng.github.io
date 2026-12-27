@@ -9,9 +9,13 @@ title: Blog
 <ul class="blog-list">
 {% for post in site.posts %}
 	<li>
-		<time class="blog-date" datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: '%-d %B %Y' }}</time>
-		<h2><a href="{{ post.url }}">{{ post.title | escape }}</a></h2>
-		<p>{{ post.description | default: post.excerpt | strip_html | strip | escape }}</p>
+{% if post.image %}		<img class="blog-list-cover" src="{{ post.image }}" alt="" />
+{% else %}		<span class="blog-list-cover blog-cover icon solid fa-{{ post.icon | default: 'pen' }}" aria-hidden="true"></span>
+{% endif %}		<div class="blog-list-text">
+			<time class="blog-date" datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: '%-d %B %Y' }}</time>
+			<h2><a href="{{ post.url }}">{{ post.title | escape }}</a></h2>
+			<p>{{ post.description | default: post.excerpt | strip_html | strip | escape }}</p>
+		</div>
 	</li>
 {% endfor %}
 </ul>

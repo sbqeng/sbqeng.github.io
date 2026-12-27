@@ -22,7 +22,7 @@ FONT = 'font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif"'
 AREAS = [("addresses and menu", ["ui/routing", "ui/navigation", "api/pages"], "#0969da"),
          ("page sections", ["ui/carousels", "ui/hero", "ui/mission", "ui/recommendations", "ui/resume"], "#2da44e"),
          ("files and links", ["api/assets", "api/links"], "#e8590c"),
-         ("layout and theme", ["ui/layout", "ui/theme"], "#8250df"),
+         ("layout and theme", ["ui/layout", "ui/theme", "ui/top-button"], "#8250df"),
          ("content and accessibility", ["ui/content", "ui/accessibility"], "#0f9d9a"),
          ("blog", ["ui/blog", "api/blog"], "#bf3989")]
 # The boxes under the banner: file name, title, text, width of the text, fill, accent colour, icon.

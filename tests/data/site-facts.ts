@@ -50,7 +50,12 @@ export const NOTES = [
 ];
 
 /** The draft in _drafts/sample-post.md. Its far-away date keeps it the newest post, so real posts never push it off the home page. Test builds show drafts; the live site never does. */
-export const SAMPLE_POST = { title: 'Sample post', date: '31 December 2099', summary: 'A page that shows how every kind of text looks.' };
+export const SAMPLE_POST = { title: 'Sample post', icon: 'users', date: '31 December 2099', summary: 'A page that shows how every kind of text looks.' };
+
+/** The "Back to top" button: sections far enough down to need it, and one window for every width of the sidebar. */
+export const TOP_BUTTON_NAME = 'Back to top';
+export const SECTIONS_WITH_TOP_BUTTON = ['accomplishments', 'resume', 'recommendations'];
+export const TOP_BUTTON_WINDOWS: Array<[number, number]> = [[1100, 700], [1440, 780], [1920, 1000]];
 
 export const CONTACT_LINKS = [
   'https://linkedin.com/in/sviatoslavbordovskyi',

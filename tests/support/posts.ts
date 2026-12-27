@@ -1,0 +1,80 @@
+/** Reads the blog posts from their Markdown files, so every new post is tested without writing a new test. */
+import fs from 'node:fs';
+import path from 'node:path';
+
+export const ROOT = path.resolve(__dirname, '../..');
+
+export interface Post {
+  file: string;
+  /** Where the post is published, such as /posts/my-post/. */
+  address: string;
+  /** The date as YYYY-MM-DD. */
+  date: string;
+  /** The date as a visitor sees it, such as "27 December 2026". */
+  shownDate: string;
+  title: string;
+  description: string;
+  icon?: string;
+  image?: string;
+  /** Pictures inside the text that live on this website. */
+  pictures: string[];
+}
+
+const FILE_NAME = /^(\d{4}-\d{2}-\d{2})-([a-z0-9]+(?:-[a-z0-9]+)*)\.md$/;
+
+/** True for a day that exists: 2026-02-30 and YYYY-MM-DD do not. */
+function isRealDate(date: string): boolean {
+  const day = new Date(`${date}T00:00:00Z`);
+  return !Number.isNaN(day.getTime()) && day.toISOString().startsWith(date);
+}
+
+/** The "name: value" lines between the two --- lines at the top of a post. */
+function readTopLines(text: string): Record<string, string> {
+  const top = /^---\r?\n([\s\S]*?)\r?\n---/.exec(text)?.[1] ?? '';
+  const lines = [...top.matchAll(/^(\w+):[ \t]*(.*?)[ \t]*$/gm)];
+  return Object.fromEntries(lines.map(([, name, value]) => [name, value.replace(/^(["'])(.*)\1$/, '$2')]));
+}
+
+/** Turns one post file into facts. A mistake that would break the post on the website gives an error that says what to fix. */
+export function parsePost(file: string, text: string): Post {
+  const [, date, name] = FILE_NAME.exec(file) ?? [];
+  if (!date || !isRealDate(date)) {
+    throw new Error(`${file}: the file name must be a real date and a name in small letters, such as 2026-12-27-my-post.md`);
+  }
+  const top = readTopLines(text);
+  for (const line of ['title', 'description']) {
+    if (!top[line]) throw new Error(`${file}: the "${line}:" line at the top is missing or empty`);
+  }
+  return {
+    file, date,
+    address: `/posts/${name}/`,
+    shownDate: new Date(date).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }),
+    title: top.title,
+    description: top.description,
+    icon: top.icon,
+    image: top.image,
+    pictures: [...text.matchAll(/!\[[^\]]*\]\((\/[^)\s]+)/g)].map((match) => match[1]),
+  };
+}
+
+/** Every published post, newest first. */
+export function readPosts(folder = path.join(ROOT, '_posts')): Post[] {
+  if (!fs.existsSync(folder)) return []; // Git does not keep an empty folder
+  return fs.readdirSync(folder)
+    .filter((file) => file.endsWith('.md'))
+    .map((file) => parsePost(file, fs.readFileSync(path.join(folder, file), 'utf8')))
+    .sort((a, b) => b.date.localeCompare(a.date));
+}
+
+/** The dates of the drafts, which test builds show between the real posts. Jekyll dates a draft without a date line as today. */
+function draftDates(folder = path.join(ROOT, '_drafts')): string[] {
+  if (process.env.BASE_URL || !fs.existsSync(folder)) return []; // the live site never shows drafts
+  return fs.readdirSync(folder)
+    .filter((file) => file.endsWith('.md'))
+    .map((file) => readTopLines(fs.readFileSync(path.join(folder, file), 'utf8')).date ?? '9999-12-31');
+}
+
+/** The real posts that are among the newest `limit` ones, so the home page must show them. */
+export function newestPosts(limit: number, posts = readPosts(), drafts = draftDates()): Post[] {
+  return posts.filter((post, position) => position + drafts.filter((date) => date >= post.date).length < limit);
+}

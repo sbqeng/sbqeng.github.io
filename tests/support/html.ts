@@ -7,6 +7,12 @@ export async function homeHtml(request: APIRequestContext): Promise<string> {
   return (await response.text()).replace(/<!--[\s\S]*?-->/g, '');
 }
 
+/** Text as a person reads it: codes such as &amp; become characters, and curly quotes become straight ones. */
+export function readable(html: string): string {
+  const codes: Record<string, string> = { '&lt;': '<', '&gt;': '>', '&quot;': '"', '&#39;': "'", '&amp;': '&' };
+  return html.replace(/&(?:lt|gt|quot|#39|amp);/g, (code) => codes[code]).replace(/[\u2018\u2019]/g, "'").replace(/[\u201c\u201d]/g, '"');
+}
+
 /** Every opening `<a ...>` tag in the HTML. */
 export function anchorTags(html: string): string[] {
   return [...html.matchAll(/<a\b[^>]*>/g)].map((match) => match[0]);
