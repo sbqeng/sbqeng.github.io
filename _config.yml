@@ -16,6 +16,7 @@ exclude: [README.md, CLAUDE.md, Gemfile, Gemfile.lock, node_modules, vendor, pac
 plugins:
   - jekyll-feed      # /feed.xml for RSS readers
   - jekyll-seo-tag   # page title, description and link previews
+  - jekyll-sitemap   # /sitemap.xml and /robots.txt, so that search engines find every page
 
 # Keep every post in the RSS feed (the plugin stops at 10 by itself).
 feed:
@@ -24,3 +25,8 @@ feed:
 defaults:
   - scope: { path: "", type: posts }
     values: { layout: post }
+  # Search results should lead to pages of the website, not to single files or the example page.
+  - scope: { path: static }
+    values: { sitemap: false }
+  - scope: { path: templates }
+    values: { sitemap: false }

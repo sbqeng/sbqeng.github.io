@@ -88,6 +88,14 @@ function draftDates(folder = path.join(ROOT, '_drafts')): string[] {
     .map((file) => readTopLines(fs.readFileSync(path.join(folder, file), 'utf8')).date ?? '9999-12-31');
 }
 
+/** Where a test build shows the drafts, such as /posts/sample-post/. The live site has none of them. */
+export function draftAddresses(folder = path.join(ROOT, '_drafts')): string[] {
+  if (!fs.existsSync(folder)) return [];
+  return fs.readdirSync(folder)
+    .filter((file) => file.endsWith('.md'))
+    .map((file) => `/posts/${path.basename(file, '.md')}/`);
+}
+
 /** The real posts that are among the newest `limit` ones, so the home page must show them. */
 export function newestPosts(limit: number, posts = readPosts(), drafts = draftDates()): Post[] {
   return posts.filter((post, position) => position + drafts.filter((date) => date >= post.date).length < limit);

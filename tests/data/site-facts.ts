@@ -52,6 +52,9 @@ export const NOTES = [
 /** The draft in _drafts/sample-post.md. Its far-away date keeps it the newest post, so real posts never push it off the home page. Test builds show drafts; the live site never does. */
 export const SAMPLE_POST = { title: 'Sample post', icon: 'users', date: '31 December 2099', summary: 'A page that shows how every kind of text looks.' };
 
+/** The public address, which stays the same in the sitemap of a local build. */
+export const SITE_URL = 'https://sbqeng.github.io';
+
 /** The "Back to top" button: sections far enough down to need it, and one window for every width of the sidebar. */
 export const TOP_BUTTON_NAME = 'Back to top';
 export const SECTIONS_WITH_TOP_BUTTON = ['accomplishments', 'resume', 'recommendations'];
