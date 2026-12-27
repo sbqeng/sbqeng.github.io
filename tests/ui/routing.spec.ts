@@ -35,6 +35,12 @@ test.describe('opening a section address directly', () => {
     });
   }
 
+  test('the old address /things opens the Blog section, which replaced it', async ({ home, page }) => {
+    await home.open('/things');
+    await expect(page).toHaveURL(/\/blog$/);
+    await expect(home.menu.link('blog')).toHaveClass(/active/);
+  });
+
   test('the Resume buttons are visible after opening /resume', async ({ home }) => {
     await home.open('/resume');
     await expect(home.resume.primaryButton).toBeInViewport();
@@ -70,7 +76,7 @@ test.describe('broken or hostile parameters', () => {
   }
 
   test('two section values: the first one wins', async ({ home, page }) => {
-    await home.open('/?s=resume&s=things');
+    await home.open('/?s=resume&s=blog');
     await expect(page).toHaveURL(/\/resume$/);
   });
 });

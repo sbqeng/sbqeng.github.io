@@ -1,6 +1,7 @@
 ---
 title: Sample post
 date: 2026-12-27
+icon: users
 description: A page that shows how every kind of text looks. It is a draft, so it is never published.
 ---
 

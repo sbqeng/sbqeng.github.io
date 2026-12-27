@@ -1,4 +1,4 @@
-/* Clean section URLs: /mission, /things, /accomplishments, /resume, /recommendations.
+/* Clean section URLs: /mission, /blog, /accomplishments, /resume, /recommendations.
    GitHub Pages has no server routing, so 404.html sends a direct visit to "/?s=<name>" and this script
    scrolls to that section and shows the clean URL again. */
 (function () {

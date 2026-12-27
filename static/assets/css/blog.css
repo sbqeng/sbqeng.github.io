@@ -1,4 +1,4 @@
-/* Blog: the list of posts and the post page. Colours come from theme.css, so both themes work. */
+/* Blog: the list of posts, the post page and the Blog section of the home page. Colours come from theme.css, so both themes work. */
 #main .blog-title { font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: 2.4em; line-height: 1.15; color: var(--t-head); margin: 0 0 0.3em; }
 .blog-date { display: block; font-size: 0.85em; color: var(--t-muted); }
 
@@ -26,3 +26,48 @@
 .blog-text thead, .blog-text tbody tr, .blog-text tbody tr:nth-child(2n + 1) { background: none; border: 0; }
 .blog-text th, .blog-text td { padding: 0.6em 1em; border-bottom: 1px solid var(--t-card-line); text-align: left; color: var(--t-fg); }
 .blog-text th { color: var(--t-head); }
+
+/* Blog section on the home page: one big card for the newest post, up to three small ones beside it */
+.blog-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0 1.2em; }
+#main .blog-all { display: inline-flex; align-items: center; gap: 0.35em; font-weight: 700; color: var(--t-accent-text); border-bottom: 0; white-space: nowrap; }
+.blog-cards { display: grid; grid-template-columns: 1.25fr 1fr; gap: 16px 18px; margin: 0 0 1.8em; }
+#main .blog-card { display: flex; min-width: 0; border: 1px solid var(--t-card-line); border-radius: 14px; overflow: hidden; background: var(--t-card); box-shadow: var(--t-card-shadow); color: var(--t-fg); transition: border-color 0.2s ease; }
+#main .blog-card:hover, #main .blog-card:focus-visible { border-color: var(--t-accent); }
+#main .blog-card:first-child { grid-row: 1 / span 3; flex-direction: column; }
+.blog-cover { flex: none; width: 86px; min-height: 86px; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 26px; background: linear-gradient(135deg, #ec4899, #ffaa40); }
+.blog-card:first-child .blog-cover { width: auto; min-height: 200px; font-size: 64px; background: linear-gradient(135deg, #141036, #ec4899 65%, #ffaa40); }
+.blog-card:nth-child(3) .blog-cover { background: linear-gradient(135deg, #1f9d86, #4acaa8); }
+.blog-card:nth-child(4) .blog-cover { background: linear-gradient(135deg, #141036, #1f9d86); }
+.blog-card-text { align-self: center; min-width: 0; padding: 14px 18px; line-height: 1.4; overflow-wrap: break-word; }
+.blog-card:first-child .blog-card-text { align-self: stretch; padding: 16px 20px 20px; }
+#main .blog-card strong { display: block; color: var(--t-head); font-size: 1em; }
+#main .blog-card:first-child strong { font-size: 1.35em; }
+.blog-teaser { display: block; margin-top: 0.4em; font-size: 0.9em; }
+.blog-cards.blog-cards-single { grid-template-columns: 1fr; }
+#main .blog-cards-single .blog-card { grid-row: auto; flex-direction: row; }
+.blog-cards-single .blog-card .blog-cover { width: 50%; }
+.blog-cards-single .blog-card:first-child .blog-card-text { align-self: center; }
+
+/* Sticky notes written like bug tickets. Paper stays the same colour in both themes, so its text colours are fixed too. */
+.note-title { margin: 0 0 0.8em; }
+.note-list { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.note { display: flex; flex-direction: column; min-height: 118px; padding: 13px 14px; line-height: 1.35; font-size: 14px; color: #3d4449; background: #ffe9a8; box-shadow: 0 5px 12px rgba(15, 23, 36, 0.12); transform: rotate(-1.4deg); }
+.note:nth-child(4n + 2) { background: #c9f0e2; transform: rotate(1deg); }
+.note:nth-child(4n + 3) { background: #ffd3e2; transform: rotate(-0.7deg); }
+.note:nth-child(4n) { background: #d9d6fb; transform: rotate(1.5deg); }
+.note-id { font-size: 12px; color: #555c62; margin-bottom: 4px; }
+.note-id:before { margin-right: 6px; }
+.note-habit { font-weight: 700; margin-bottom: 8px; }
+.note-status { align-self: flex-start; margin-top: auto; padding: 1px 9px; border-radius: 10px; font-size: 12px; font-weight: 700; background: rgba(255, 255, 255, 0.8); }
+.note-good { color: #14694f; }
+.note-busy { color: #7a4f00; }
+.note-bad { color: #9b2150; }
+
+@media screen and (max-width: 736px) {
+	.blog-cards, .note-list { grid-template-columns: 1fr 1fr; }
+	#main .blog-card { grid-column: 1 / -1; }
+	#main .blog-card:first-child { grid-row: auto; }
+	.blog-card:first-child .blog-cover { min-height: 130px; }
+	#main .blog-cards-single .blog-card { flex-direction: column; }
+	.blog-cards-single .blog-card .blog-cover { width: auto; }
+}

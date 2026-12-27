@@ -9,10 +9,6 @@ export class MenuComponent {
     return this.page.locator(`#nav a[href="#${sectionId}"]`);
   }
 
-  get blogLink(): Locator {
-    return this.page.locator('#nav a[href="/posts/"]');
-  }
-
   /** The menu link of one section on a blog page, where it leads back to the home page. */
   linkFromBlog(sectionId: string): Locator {
     return this.page.locator(`#nav a[href="/#${sectionId}"]`);

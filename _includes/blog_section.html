@@ -1,0 +1,37 @@
+{%- comment -%} The Blog section of the home page: the newest post as a big card, up to three more beside it, then the sticky notes. {%- endcomment -%}
+							<section id="blog">
+								<div class="container">
+									<div class="blog-head">
+										<h3>Things I Can Do, and Write About</h3>
+										<a class="blog-all" href="/posts/">All posts<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+									</div>
+									<p>I automate tests, debug like a detective, and battle flaky tests like a seasoned warrior.
+										Basically, I make sure technology behaves better than your ex's Wi-Fi connection.</p>
+{% if site.posts.size == 0 %}
+									<p class="blog-empty">The first post is on its way.</p>
+{% else %}
+									<div class="blog-cards{% if site.posts.size == 1 %} blog-cards-single{% endif %}">
+{% for post in site.posts limit: 4 %}
+										<a class="blog-card" href="{{ post.url }}">
+											<span class="blog-cover icon solid fa-{{ post.icon | default: 'pen' }}" aria-hidden="true"></span>
+											<span class="blog-card-text">
+												<time class="blog-date" datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: '%-d %B %Y' }}</time>
+												<strong>{{ post.title | escape }}</strong>
+{% if forloop.first %}												<span class="blog-teaser">{{ post.description | default: post.excerpt | strip_html | strip | truncate: 160 | escape }}</span>
+{% endif %}											</span>
+										</a>
+{% endfor %}
+									</div>
+{% endif %}
+									<h4 class="note-title">When I am not writing: known issues</h4>
+									<div class="note-list" role="list">
+{% for issue in site.data.known_issues %}
+										<div class="note" role="listitem">
+											<span class="note-id icon solid fa-{{ issue.icon }}">ME-{{ forloop.index | plus: 100 }}</span>
+											<span class="note-habit">{{ issue.habit | escape }}</span>
+											<span class="note-status note-{{ issue.mood }}">{{ issue.status | escape }}</span>
+										</div>
+{% endfor %}
+									</div>
+								</div>
+							</section>

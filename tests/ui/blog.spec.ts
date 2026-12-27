@@ -1,18 +1,18 @@
-/** The blog: getting there from the menu, the list of posts, a post page, and the way back to the home page. */
+/** The blog: the section on the home page, the list of posts, a post page, and the way between them. */
 import { test, expect, SECTION_IDS } from '../support/site';
 import { BLOG_ADDRESS, SAMPLE_POST_ADDRESS } from '../data/addresses';
-import { BLOG_TITLE, PHONE, SAMPLE_POST, SIDEBAR_WINDOW_HEIGHTS } from '../data/site-facts';
+import { BLOG_TITLE, HOME_PAGE_POST_LIMIT, NOTE_COUNT, NOTES, PHONE, SAMPLE_POST, SIDEBAR_WINDOW_HEIGHTS } from '../data/site-facts';
 
 test.describe('getting to the blog and back', () => {
-  test('the Blog menu item opens the list of posts and is highlighted there', async ({ home, page }) => {
+  test('"All posts" on the home page opens the list, where Blog is highlighted in the menu', async ({ home, page }) => {
     await home.open();
-    await home.menu.blogLink.click();
+    await home.blog.allPostsLink.click();
     await expect(page).toHaveURL(new RegExp(`${BLOG_ADDRESS}$`));
     await expect(home.blog.title).toHaveText(BLOG_TITLE);
     await expect(home.menu.highlightedLinks).toHaveText([BLOG_TITLE]);
   });
 
-  for (const id of SECTION_IDS) {
+  for (const id of SECTION_IDS.filter((section) => section !== 'blog')) {
     test(`"${id}" in the blog menu opens that section of the home page`, async ({ home, page }) => {
       await home.open(BLOG_ADDRESS);
       await home.menu.linkFromBlog(id).click();
@@ -36,15 +36,22 @@ test.describe('getting to the blog and back', () => {
       expect(scroll).toBeLessThanOrEqual(client);
     });
   }
+});
 
-  test.describe('on a phone', () => {
-    test.use({ viewport: PHONE });
-    test('the phone menu opens the blog', async ({ home, page }) => {
-      await home.open();
-      await home.menu.phoneToggle.click();
-      await home.menu.blogLink.click();
-      await expect(page).toHaveURL(new RegExp(`${BLOG_ADDRESS}$`));
-    });
+test.describe('the Blog section on the home page', () => {
+  test('shows the newest posts in the same order as the full list', async ({ home }) => {
+    await home.open(BLOG_ADDRESS);
+    const newest = (await home.blog.listTitles.allTextContents()).slice(0, HOME_PAGE_POST_LIMIT);
+    await home.open();
+    await expect(home.blog.cardTitles).toHaveText(newest);
+  });
+
+  test('every sticky note has a habit and a status', async ({ home }) => {
+    await home.open();
+    await expect(home.blog.notes).toHaveCount(NOTE_COUNT);
+    for (const { habit, status } of NOTES) {
+      await expect(home.blog.notes.filter({ hasText: habit })).toContainText(status);
+    }
   });
 });
 
@@ -66,6 +73,12 @@ test.describe('posts', () => {
     await expect(home.blog.date).toHaveText(SAMPLE_POST.date);
     await home.blog.backToList.click();
     await expect(page).toHaveURL(new RegExp(`${BLOG_ADDRESS}$`));
+  });
+
+  test('a card on the home page opens its post', async ({ home, page }) => {
+    await home.open();
+    await home.blog.cards.filter({ hasText: SAMPLE_POST.summary }).click();
+    await expect(page).toHaveURL(new RegExp(`${SAMPLE_POST_ADDRESS}$`));
   });
 
   test('Markdown becomes real headings, lists, code, tables and pictures', async ({ home }) => {

@@ -37,7 +37,7 @@ describe('sectionFromPath', () => {
 
 describe('sectionFromLocation', () => {
   it('reads ?s= from the 404 redirect', () => {
-    expect(routes.sectionFromLocation('?s=things', '')).toBe('things');
+    expect(routes.sectionFromLocation('?s=blog', '')).toBe('blog');
   });
 
   it('finds s= among other query parameters', () => {
@@ -45,7 +45,7 @@ describe('sectionFromLocation', () => {
   });
 
   it('prefers ?s= over the hash', () => {
-    expect(routes.sectionFromLocation('?s=things', '#resume')).toBe('things');
+    expect(routes.sectionFromLocation('?s=blog', '#resume')).toBe('blog');
   });
 
   it('supports old #hash links', () => {
@@ -95,5 +95,15 @@ describe('pathFor', () => {
   it('refuses names that are not sections', () => {
     expect(routes.pathFor('nope')).toBeNull();
     expect(routes.pathFor('')).toBeNull();
+  });
+});
+
+describe('the old section name "things"', () => {
+  it.each(['/things', '/things/', '/Things'])('%s means the Blog section', (address) => {
+    expect(routes.sectionFromPath(address)).toBe('blog');
+  });
+
+  it('also works as an old #things link', () => {
+    expect(routes.sectionFromLocation('', '#things')).toBe('blog');
   });
 });

@@ -1,6 +1,5 @@
 /** The side menu: where it scrolls to, the address it shows, and how it behaves on a phone. */
 import { test, expect, SECTION_IDS } from '../support/site';
-import { BLOG_ADDRESS } from '../data/addresses';
 import { PHONE } from '../data/site-facts';
 
 const SECTION_TOP_LIMIT = 120; // a section heading must land within this many pixels of the window top
@@ -19,8 +18,8 @@ test.describe('desktop menu', () => {
   }
 
   test('only one menu item is highlighted at a time', async ({ home, page }) => {
-    await home.menu.link('things').click();
-    await expect(page).toHaveURL(/\/things$/);
+    await home.menu.link('blog').click();
+    await expect(page).toHaveURL(/\/blog$/);
     await expect(home.menu.highlightedLinks).toHaveCount(1);
   });
 
@@ -59,8 +58,8 @@ test.describe('desktop menu', () => {
     await expect(home.resume.primaryButton).toBeInViewport();
   });
 
-  test('the menu lists the sections in page order, then the blog', async ({ home }) => {
-    expect(await home.menu.linkTargets()).toEqual([...SECTION_IDS.map((id) => `#${id}`), BLOG_ADDRESS]);
+  test('the menu lists exactly the sections, in page order', async ({ home }) => {
+    expect(await home.menu.linkTargets()).toEqual(SECTION_IDS.map((id) => `#${id}`));
     const pageOrder = await home.page.locator('#main > section[id]').evaluateAll((sections) => sections.map((s) => s.id));
     expect(pageOrder).toEqual([...SECTION_IDS]);
   });

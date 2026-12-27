@@ -1,6 +1,6 @@
 import type { Locator, Page } from '@playwright/test';
 
-/** The blog: the list of posts and a single post page. */
+/** The blog: the section on the home page, the list of posts and a single post page. */
 export class BlogComponent {
   constructor(private readonly page: Page) {}
 
@@ -17,6 +17,15 @@ export class BlogComponent {
       code: first('pre code'), table: first('table td'), picture: first('img'),
     };
   }
+
+  /** The post cards in the home page section, newest first. */
+  get cards(): Locator { return this.page.locator('#blog .blog-card'); }
+  get cardTitles(): Locator { return this.page.locator('#blog .blog-card strong'); }
+  get allPostsLink(): Locator { return this.page.locator('#blog .blog-all'); }
+  get notes(): Locator { return this.page.locator('#blog .note'); }
+
+  /** The titles in the list of posts, newest first. */
+  get listTitles(): Locator { return this.page.locator('.blog-list h2'); }
 
   /** One post in the list, found by its title. */
   listItem(title: string): Locator {

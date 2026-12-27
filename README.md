@@ -3,11 +3,11 @@
 <img src="assets/readme/banner.svg" alt="sbqeng.github.io: personal site of Sviatoslav Bordovskyi. Test automation, AI and LLM quality, high-load API testing." width="880">
 
 [<img src="assets/readme/badge-live.svg" alt="live: sbqeng.github.io">](https://sbqeng.github.io/)
-[<img src="assets/readme/badge-tests.svg" alt="tests: 321 checks">](https://github.com/sbqeng/sbqeng.github.io/actions/workflows/tests.yml)
+[<img src="assets/readme/badge-tests.svg" alt="tests: 326 checks">](https://github.com/sbqeng/sbqeng.github.io/actions/workflows/tests.yml)
 [<img src="assets/readme/badge-review.svg" alt="code review: every pull request">](https://github.com/sbqeng/sbqeng.github.io/actions/workflows/code-review.yml)
 [<img src="assets/readme/badge-hosting.svg" alt="hosted on GitHub Pages">](https://pages.github.com/)
 
-<img src="assets/readme/cards.svg" alt="Why: show real work, not just a CV. How: plain HTML, CSS and JS, no framework. Proof: 321 automated checks on every change." width="880">
+<img src="assets/readme/cards.svg" alt="Why: show real work, not just a CV. How: plain HTML, CSS and JS, no framework. Proof: 326 automated checks on every change." width="880">
 
 </div>
 
@@ -37,8 +37,8 @@
 
 <table>
 <tr>
-<td width="50%"><img src="assets/readme/test-pyramid.svg" alt="Test pyramid: 69 unit, 166 browser, 80 HTTP and 6 local-server tests, 321 in total" width="440"></td>
-<td width="50%"><img src="assets/readme/test-coverage.svg" alt="Coverage of the 246 browser and HTTP tests: 68 addresses and menu, 64 page sections, 50 files and links, 33 layout and theme, 11 content and accessibility, 20 blog" width="440"></td>
+<td width="50%"><img src="assets/readme/test-pyramid.svg" alt="Test pyramid: 73 unit, 168 browser, 79 HTTP and 6 local-server tests, 326 in total" width="440"></td>
+<td width="50%"><img src="assets/readme/test-coverage.svg" alt="Coverage of the 247 browser and HTTP tests: 69 addresses and menu, 64 page sections, 50 files and links, 33 layout and theme, 11 content and accessibility, 20 blog" width="440"></td>
 </tr>
 </table>
 
@@ -46,7 +46,7 @@
 
 | | Area | Tests | Strength | Biggest gap |
 | --- | --- | ---: | --- | --- |
-| 🟢 | Addresses and menu | 68 | Strong | Live-site run is by hand (`BASE_URL=...`), not in CI |
+| 🟢 | Addresses and menu | 69 | Strong | Live-site run is by hand (`BASE_URL=...`), not in CI |
 | 🟢 | Page sections and carousels | 64 | Strong | Touch swipe, the typing animation |
 | 🟢 | Files and links | 50 | Solid | Outside links answer only on demand (`CHECK_EXTERNAL=1`) |
 | 🟡 | Layout and theme | 33 | Good | Windows under 600 px tall, print layout |
@@ -72,13 +72,13 @@ The three kinds of visitors it is written for:
 
 ## ✨ What it does
 
-One scrolling page with five sections and a side menu, plus a [blog](#️-write-a-blog-post):
+One scrolling page with five sections and a side menu, plus the [blog](#️-write-a-blog-post) pages at `/posts/`:
 
 | Section | What you see |
 | --- | --- |
 | **Top banner** | Five rotating service cards ("What I can build for you"): test frameworks (UI, API, WebSocket, mobile), AI & LLM quality, high-load API testing, data and database testing, CI/CD. A "Talk to me" button opens my LinkedIn. |
 | **Mission** | "I make software *boringly reliable*" with five rotating phrases, each with its own four achievement badges, plus my mission paragraph. |
-| **Things I Can Do** | A short, light-hearted list of what I do. |
+| **Blog** | "Things I Can Do, and Write About": the newest post as a big card, up to three more beside it, and my habits as bug tickets on sticky notes. |
 | **A Few Accomplishments** | Light-hearted cards on mentoring, reliability and results. |
 | **Online Resume** | Three expandable cards with a typed terminal "test run", then "View full resume" and "Download PDF". |
 | **Recommendations** | All 20 LinkedIn recommendations, one at a time, with photos, arrows, dots, keyboard and swipe. |
@@ -94,7 +94,7 @@ Also:
 
 - No backend, database, login, forms or cookies. It is a static site.
 - No analytics or tracking.
-- No build step to run by hand: the home page is served exactly as it is in this repository, and GitHub itself turns blog posts into pages.
+- No build step to run by hand: GitHub itself puts the pages together with Jekyll on every change.
 - It does not show a phone number, by choice.
 
 ## 🧰 Tech stack
@@ -117,10 +117,12 @@ Also:
 
 ```text
 .
-├── index.html                  the whole home page
+├── index.html                  the home page
 ├── _posts/                     blog posts, one Markdown file each (appears with the first post)
 ├── _drafts/                    unpublished posts, and the sample post
 ├── _layouts/, posts/           how a post and the list of posts look
+├── _includes/                  parts shared by pages: the side menu, the Blog section of the home page
+├── _data/known_issues.yml      the texts on the sticky notes
 ├── _config.yml, Gemfile        blog settings, and the Jekyll version for local builds
 ├── 404.html                    redirect page for /resume etc. and the "not found" page
 ├── static/
@@ -174,11 +176,11 @@ It builds the site first and also shows drafts. Stop and start it again to see y
 
 Plain `python3 -m http.server` also shows the page, but section addresses such as `/resume` will not work there, because that tiny server has no 404 page.
 
-**Flask helper (optional):** `pip install flask && python server.py`, then open http://127.0.0.1:5000. It serves the repository files and answers unknown addresses with `404.html`, like GitHub Pages, so `/resume` works too. It does not run Jekyll, so it has no blog pages. Its own tests: `python -m unittest discover tests/flask_server`.
+**Flask helper (optional):** `pip install flask && python server.py`, then open http://127.0.0.1:5000. Run `npm run build` first. It serves the built site and answers unknown addresses with `404.html`, like GitHub Pages, so `/resume` works too. Its own tests: `python -m unittest discover tests/flask_server`.
 
 ## ✍️ Write a blog post
 
-1. Open **[a new post on GitHub](https://github.com/sbqeng/sbqeng.github.io/new/master?filename=_posts/YYYY-MM-DD-my-first-post.md&value=---%0Atitle%3A%20My%20first%20post%0Adescription%3A%20One%20sentence%20for%20the%20list%20of%20posts%20and%20link%20previews.%0A---%0A%0AWrite%20here.%0A)**. The file name and the top lines are filled in for you.
+1. Open **[a new post on GitHub](https://github.com/sbqeng/sbqeng.github.io/new/master?filename=_posts/YYYY-MM-DD-my-first-post.md&value=---%0Atitle%3A%20My%20first%20post%0Adescription%3A%20One%20sentence%20for%20the%20list%20of%20posts%20and%20link%20previews.%0Aicon%3A%20pen%0A---%0A%0AWrite%20here.%0A)**. The file name and the top lines are filled in for you.
 2. Put today's date and the address you want in the file name: `_posts/2026-12-27-my-first-post.md` becomes `/posts/my-first-post/`.
 3. Change the title and description, write the text in Markdown, then press **Commit changes**. The post is normally online a minute or two later.
 
@@ -187,6 +189,8 @@ Plain `python3 -m http.server` also shows the page, but section addresses such a
 | See how each kind of text looks | Copy from [`_drafts/sample-post.md`](_drafts/sample-post.md) |
 | Add a picture | Upload it to `static/images/posts/`, then write `![What it shows](/static/images/posts/name.png)` |
 | Save an unfinished post | Put it in `_drafts/` without a date in the name. It is not published on the website, but this repository is public, so people can still read it here |
+| Choose the picture on its home page card | Add `icon: bug` at the top: any free [Font Awesome 5](https://fontawesome.com/v5/search?o=r&m=free&s=solid) icon name. Without it the card shows a pen |
+| Change a sticky note | Edit [`_data/known_issues.yml`](_data/known_issues.yml) |
 | Fix or remove a post | Edit or delete its file |
 
 How it works: GitHub Pages runs [Jekyll](https://jekyllrb.com/) every time `master` changes.
@@ -196,6 +200,7 @@ flowchart LR
     A["_posts/2026-12-27-my-first-post.md"] --> B["GitHub Pages runs Jekyll"]
     L["_layouts/post.html and blog.html: the look"] --> B
     B --> C["/posts/my-first-post/"]
+    B --> H["Home page: the 4 newest posts"]
     B --> D["/posts/ list, newest first"]
     B --> E["/feed.xml for RSS readers"]
 ```
@@ -231,9 +236,9 @@ CHECK_EXTERNAL=1 npm run test:api  # also check that outside links answer
 
 | Kind | Tool | Count (Dec 2026) | What it proves |
 | --- | --- | --- | --- |
-| Unit | Vitest | 69 | Address rules and carousel timing, including broken input |
-| UI | Playwright | 166 | What a visitor sees and does, in a real Chromium |
-| API | Playwright request client | 80 (1 gated by `CHECK_EXTERNAL=1`) | HTTP answers, files, link hygiene |
+| Unit | Vitest | 73 | Address rules and carousel timing, including broken input |
+| UI | Playwright | 168 | What a visitor sees and does, in a real Chromium |
+| API | Playwright request client | 79 (1 gated by `CHECK_EXTERNAL=1`) | HTTP answers, files, link hygiene |
 | Local server | Python unittest | 6 | The Flask helper serves files and the 404 page like GitHub Pages |
 
 Every pull request runs all of it on GitHub, plus the automatic code review. Carousel timing uses a fake clock, so tests are fast and never flaky from waiting.
@@ -247,13 +252,13 @@ There is no line-coverage percentage because the site is plain browser scripts. 
 
 | Area | Checked by tests | Not checked yet |
 | --- | --- | --- |
-| **Section addresses** | All five addresses open on the right section, trailing slash, capital letters, tracking parameters, old `#hash` links, broken or hostile parameters, unknown addresses show 404, reload keeps the section | Behaviour on the real GitHub Pages host (only a look-alike local server is tested) |
+| **Section addresses** | All five addresses open on the right section, trailing slash, capital letters, tracking parameters, old `#hash` links, broken or hostile parameters, unknown addresses show 404, reload keeps the section, the old `/things` address | Behaviour on the real GitHub Pages host (only a look-alike local server is tested) |
 | **Side menu** | Scroll target, one active item, clean address, double click, Resume buttons visible, phone menu opens and closes, heading not hidden under the top bar | Swipe gestures to open the phone menu |
 | **Top banner** | Five cards, dots, click to switch, 10 s rotation, pause on hover and off-screen, reduced motion, "Talk to me" target, square corners, height on wide screens | Visual look (colours, gradients) |
 | **Mission** | Paragraph word for word, five phrases with four different badges each, rotation and pause, keyboard use | Emoji rendering on every operating system |
 | **Recommendations** | 20 quotes, photos load, arrows centred, dots, keyboard, wrap-around, 8 s rotation and pauses, reduced motion | Touch swipe, the stack of small photos in the header |
 | **Online Resume** | Three cards, one open at a time, keyboard, title and badges, buttons and their targets | The typed terminal animation text |
-| **Blog** | Menu link on desktop and phone, list of posts, a post page, way back to every home section, theme kept, same sidebar as the home page, RSS feed, link preview tags | Very long posts, the feed in a real reader |
+| **Blog** | Newest posts on the home page in the same order as the list, sticky notes, list of posts, a post page, way back to every home section, theme kept, RSS feed, link preview tags | Very long posts, the feed in a real reader |
 | **Theme** | Light default even on a dark computer, remembered after reload, bad saved value, both switches, phone button | Colour contrast of every text and background pair |
 | **Layout** | Sidebar without a scrollbar (windows 600 px tall and up), no sideways scroll at nine widths, sidebar or top bar by size | Very small windows (under 600 px tall), print layout |
 | **Content rules** | Name spelling, no phone number, no stock banner, contact links | Spelling and grammar of the whole text |
