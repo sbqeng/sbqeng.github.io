@@ -3,7 +3,7 @@
 [<img src="assets/readme/banner.svg" alt="Sviatoslav Bordovskyi: personal website and blog" width="880">](https://sbqeng.github.io/)
 
 [<img src="assets/readme/badge-live.svg" alt="live: sbqeng.github.io">](https://sbqeng.github.io/)
-[<img src="assets/readme/badge-tests.svg" alt="tests: 372 checks">](https://github.com/sbqeng/sbqeng.github.io/actions/workflows/tests.yml)
+[<img src="assets/readme/badge-tests.svg" alt="tests: 374 checks">](https://github.com/sbqeng/sbqeng.github.io/actions/workflows/tests.yml)
 [<img src="assets/readme/badge-review.svg" alt="code review: every pull request">](https://github.com/sbqeng/sbqeng.github.io/actions/workflows/code-review.yml)
 [<img src="assets/readme/badge-hosting.svg" alt="hosted on GitHub Pages">](https://pages.github.com/)
 
@@ -38,7 +38,7 @@
 
 <table>
 <tr>
-<td width="50%"><img src="assets/readme/test-pyramid.svg" alt="Test pyramid: 102 unit, 180 browser, 84 HTTP and 6 local-server tests, 372 in total" width="440"></td>
+<td width="50%"><img src="assets/readme/test-pyramid.svg" alt="Test pyramid: 102 unit, 180 browser, 86 HTTP and 6 local-server tests, 374 in total" width="440"></td>
 <td width="50%"><img src="assets/readme/test-coverage.svg" alt="Coverage of the 264 browser and HTTP tests: 68 addresses and menu, 64 page sections, 52 files and links, 42 layout and theme, 11 content and accessibility, 27 blog" width="440"></td>
 </tr>
 </table>
@@ -49,7 +49,7 @@
 | --- | --- | ---: | --- | --- |
 | 🟢 | Addresses and menu | 68 | Strong | Live-site run is by hand (`BASE_URL=...`), not in CI |
 | 🟢 | Page sections and carousels | 64 | Strong | Touch swipe, the typing animation |
-| 🟢 | Files and links | 52 | Solid | Outside links answer only on demand (`CHECK_EXTERNAL=1`) |
+| 🟢 | Files, links and sitemap | 54 | Solid | Outside links answer only on demand (`CHECK_EXTERNAL=1`) |
 | 🟡 | Layout and theme | 42 | Good | Windows under 600 px tall, print layout |
 | 🟠 | Content and accessibility | 11 | Basic | A full audit (contrast, screen reader runs) |
 | 🟢 | Blog | 27 | Solid | Very long posts, the RSS feed in a real reader |
@@ -292,6 +292,7 @@ flowchart LR
     B --> H["Home page: the 4 newest posts"]
     B --> D["/posts/ list, newest first"]
     B --> E["/feed.xml for RSS readers"]
+    B --> M["/sitemap.xml for search engines"]
 ```
 
 There is no database, no login service and no extra cost: your GitHub account is the login, and every post is a file with its full history.
@@ -327,7 +328,7 @@ CHECK_EXTERNAL=1 npm run test:api  # also check that outside links answer
 | --- | --- | --- | --- |
 | Unit | Vitest | 102 | Address rules, carousel timing, every post file and the top button, including broken input |
 | UI | Playwright | 180 | What a visitor sees and does, in a real Chromium |
-| API | Playwright request client | 84 (1 gated by `CHECK_EXTERNAL=1`) | HTTP answers, files, link hygiene |
+| API | Playwright request client | 86 (1 gated by `CHECK_EXTERNAL=1`) | HTTP answers, files, link hygiene |
 | Local server | Python unittest | 6 | The Flask helper serves files and the 404 page like GitHub Pages |
 
 Every pull request runs all of it on GitHub, plus the automatic code review. Carousel timing uses a fake clock, so tests are fast and never flaky from waiting.
@@ -353,7 +354,7 @@ There is no line-coverage percentage because the site is plain browser scripts. 
 | **Layout** | Sidebar without a scrollbar (windows 600 px tall and up), no sideways scroll at nine widths, sidebar or top bar by size | Very small windows (under 600 px tall), print layout |
 | **Content rules** | Name spelling, no phone number, no stock banner, contact links | Spelling and grammar of the whole text |
 | **Accessibility** | Alt text, names for buttons and links, keyboard menu, page language | A full audit (screen reader runs, contrast) |
-| **Files and links** | Every file the page uses exists with the right type, PDF is a PDF, anchors point somewhere, https only, `rel="noopener"`, old names are gone | Outside links answering (only with `CHECK_EXTERNAL=1`, not in CI) |
+| **Files, links and sitemap** | Sitemap lists every page and post, robots.txt points to it. Every file the page uses exists with the right type, PDF is a PDF, anchors point somewhere, https only, `rel="noopener"`, old names are gone | Outside links answering (only with `CHECK_EXTERNAL=1`, not in CI) |
 | **Browsers** | Chromium | Firefox, Safari (WebKit), real phones |
 | **Not covered at all** | | Page speed and weight, SEO tags, `server.py`, pixel-by-pixel visual comparison |
 
