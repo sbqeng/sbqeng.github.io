@@ -14,7 +14,6 @@
 	// One shared step for every input: decode percent codes, ignore letter case.
 	function knownSection(name) {
 		var id = decode(String(name)).toLowerCase();
-		if (id === 'things') id = 'blog'; // the section's old name: links shared earlier keep working
 		return SECTIONS.indexOf(id) === -1 ? null : id;
 	}
 

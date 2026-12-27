@@ -97,13 +97,3 @@ describe('pathFor', () => {
     expect(routes.pathFor('')).toBeNull();
   });
 });
-
-describe('the old section name "things"', () => {
-  it.each(['/things', '/things/', '/Things'])('%s means the Blog section', (address) => {
-    expect(routes.sectionFromPath(address)).toBe('blog');
-  });
-
-  it('also works as an old #things link', () => {
-    expect(routes.sectionFromLocation('', '#things')).toBe('blog');
-  });
-});
