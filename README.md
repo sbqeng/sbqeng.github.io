@@ -39,7 +39,7 @@
 <table>
 <tr>
 <td width="50%"><img src="assets/readme/test-pyramid.svg" alt="Test pyramid: 102 unit, 180 browser, 87 HTTP and 6 local-server tests, 375 in total" width="440"></td>
-<td width="50%"><img src="assets/readme/test-coverage.svg" alt="Coverage of the 264 browser and HTTP tests: 68 addresses and menu, 64 page sections, 52 files and links, 42 layout and theme, 11 content and accessibility, 27 blog" width="440"></td>
+<td width="50%"><img src="assets/readme/test-coverage.svg" alt="Coverage of the 267 browser and HTTP tests: 68 addresses and menu, 64 page sections, 55 files and links, 42 layout and theme, 11 content and accessibility, 27 blog" width="440"></td>
 </tr>
 </table>
 
