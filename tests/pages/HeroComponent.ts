@@ -18,8 +18,21 @@ export class HeroComponent {
     return this.page.locator(`.hero-card[data-pos="${depth}"]`);
   }
 
+  /** Clicks the title of a card behind the front one: the title is the part a visitor can see. */
+  async bringForward(depth: number): Promise<void> {
+    await this.cardBehind(depth).locator('b').click();
+  }
+
   async showService(index: number): Promise<void> {
     await this.dots.nth(index).click();
+  }
+
+  /** Whether the text of the front card ends inside the card, and the card ends inside the banner. */
+  async frontCardFits(): Promise<boolean> {
+    return this.frontCard.evaluate((card) => {
+      const bottom = (el: Element) => el.getBoundingClientRect().bottom;
+      return bottom(card.lastElementChild!) <= bottom(card) && bottom(card) <= bottom(card.closest('#hero')!);
+    });
   }
 
   async text(): Promise<string> {

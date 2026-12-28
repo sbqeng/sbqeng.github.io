@@ -25,6 +25,11 @@ export const HERO_SERVICES = [
 export const HERO_SERVICE_COUNT = 5;
 /** Topics the owner asked to see in the banner. */
 export const HERO_TOPICS = ['Appium', 'MongoDB', 'PostgreSQL', 'MySQL', 'Vector DBs', 'FIX API', 'Jenkins'];
+/** The tools and checks the owner asked for on the first two cards, by card number. */
+export const HERO_TOOLBOXES = [
+  ['Playwright', 'Selenium', 'Cypress', 'WebdriverIO', 'Appium', 'Requests', 'QuickFIX', 'WebSocket client', 'Pytest', 'Python', 'TypeScript'],
+  ['RAG', 'AI agents', 'Drift', 'Bias', 'Safety', 'DeepEval'],
+];
 
 export const RECOMMENDATION_COUNT = 20;
 /** People whose LinkedIn profile has no photo at all. Everyone else must show a real photo. */

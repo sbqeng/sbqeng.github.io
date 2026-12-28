@@ -1,6 +1,6 @@
 /** The top banner: five services, a "Talk to me" button, and clicking. (Timing is in carousels.spec.ts.) */
 import { test, expect } from '../support/site';
-import { HERO_SERVICES, HERO_SERVICE_COUNT, HERO_TOPICS, OWNER } from '../data/site-facts';
+import { HERO_SERVICES, HERO_SERVICE_COUNT, HERO_TOOLBOXES, HERO_TOPICS, OWNER, SCREEN_WIDTHS } from '../data/site-facts';
 
 const [first, second] = HERO_SERVICES;
 
@@ -23,6 +23,27 @@ test('mentions the topics the owner asked for', async ({ home }) => {
   for (const topic of HERO_TOPICS) expect(text, topic).toContain(topic);
 });
 
+for (const [index, tools] of HERO_TOOLBOXES.entries()) {
+  test(`the "${HERO_SERVICES[index].card}" card lists its whole toolbox`, async ({ home }) => {
+    await home.hero.showService(index);
+    for (const tool of tools) await expect(home.hero.frontCard, tool).toContainText(tool);
+  });
+}
+
+test.describe('no card cuts off its text, and the page below does not jump', () => {
+  for (const width of SCREEN_WIDTHS) {
+    test(`at ${width}px wide`, async ({ home, page }) => {
+      await page.setViewportSize({ width, height: 800 });
+      const heightAtStart = (await home.hero.root.boundingBox())!.height;
+      for (let index = 0; index < HERO_SERVICE_COUNT; index++) {
+        await home.hero.showService(index);
+        await expect.poll(() => home.hero.frontCardFits(), `card ${index + 1}`).toBe(true);
+        expect((await home.hero.root.boundingBox())!.height, `card ${index + 1}`).toBe(heightAtStart);
+      }
+    });
+  }
+});
+
 test('"Talk to me" is one button that opens LinkedIn in a new tab', async ({ home }) => {
   await expect(home.hero.talkToMe).toHaveCount(1);
   await expect(home.hero.talkToMe).toHaveAttribute('href', OWNER.linkedIn);
@@ -38,7 +59,7 @@ test.describe('clicking', () => {
   });
 
   test('a card behind the front one brings it forward', async ({ home }) => {
-    await home.hero.cardBehind(1).click();
+    await home.hero.bringForward(1);
     await expect(home.hero.frontCardTitle).toHaveText(second.card);
   });
 
