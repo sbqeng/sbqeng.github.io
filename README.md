@@ -3,7 +3,7 @@
 [<img src="assets/readme/banner.svg" alt="Sviatoslav Bordovskyi: personal website and blog" width="880">](https://sbqeng.github.io/)
 
 [<img src="assets/readme/badge-live.svg" alt="live: sbqeng.github.io">](https://sbqeng.github.io/)
-[<img src="assets/readme/badge-tests.svg" alt="tests: 384 checks">](https://github.com/sbqeng/sbqeng.github.io/actions/workflows/tests.yml)
+[<img src="assets/readme/badge-tests.svg" alt="tests: 385 checks">](https://github.com/sbqeng/sbqeng.github.io/actions/workflows/tests.yml)
 [<img src="assets/readme/badge-review.svg" alt="code review: every pull request">](https://github.com/sbqeng/sbqeng.github.io/actions/workflows/code-review.yml)
 [<img src="assets/readme/badge-hosting.svg" alt="hosted on GitHub Pages">](https://pages.github.com/)
 
@@ -38,7 +38,7 @@
 
 <table>
 <tr>
-<td width="50%"><img src="assets/readme/test-pyramid.svg" alt="Test pyramid: 111 unit, 180 browser, 87 HTTP and 6 local-server tests, 384 in total" width="440"></td>
+<td width="50%"><img src="assets/readme/test-pyramid.svg" alt="Test pyramid: 112 unit, 180 browser, 87 HTTP and 6 local-server tests, 385 in total" width="440"></td>
 <td width="50%"><img src="assets/readme/test-coverage.svg" alt="Coverage of the 267 browser and HTTP tests: 68 addresses and menu, 64 page sections, 55 files and links, 42 layout and theme, 11 content and accessibility, 27 blog" width="440"></td>
 </tr>
 </table>
@@ -282,7 +282,7 @@ Plain `python3 -m http.server` also shows the page, but section addresses such a
 | Change a sticky note | Edit [`_data/known_issues.yml`](_data/known_issues.yml) |
 | Fix or remove a post | Edit or delete its file |
 | Check style, jokes and what must stay private | Read the [writing guide](.claude/skills/write-post/SKILL.md), or ask Claude Code to "write a post": it follows the same guide |
-| Share a post on dev.to | Nothing: GitHub publishes every new post there by itself, with this website named as the original. It needs the repository secret `DEV_TO_API_KEY` ([make a key](https://dev.to/settings/extensions), then [add it](https://github.com/sbqeng/sbqeng.github.io/settings/secrets/actions)). For an older post, run [Share on dev.to](https://github.com/sbqeng/sbqeng.github.io/actions/workflows/share-on-dev.yml) by hand |
+| Share a post on dev.to | Nothing: GitHub publishes every new post there by itself, with this website named as the original. It needs the repository secret `DEV_TO_API_KEY` ([make a key](https://dev.to/settings/extensions), then [add it](https://github.com/sbqeng/sbqeng.github.io/settings/secrets/actions)). For an older post, or to send a correction, run [Share on dev.to](https://github.com/sbqeng/sbqeng.github.io/actions/workflows/share-on-dev.yml) by hand |
 | Share a post on LinkedIn, X and Threads | Ask Claude Code to "share the post". It follows the [sharing guide](.claude/skills/share-post/SKILL.md) and shows you every text first |
 
 How it works: GitHub Pages runs [Jekyll](https://jekyllrb.com/) every time `master` changes.
@@ -329,7 +329,7 @@ CHECK_EXTERNAL=1 npm run test:api  # also check that outside links answer
 
 | Kind | Tool | Count (Dec 2026) | What it proves |
 | --- | --- | --- | --- |
-| Unit | Vitest | 111 | Address rules, carousel timing, every post file, the top button and the dev.to text, including broken input |
+| Unit | Vitest | 112 | Address rules, carousel timing, every post file, the top button and the dev.to text, including broken input |
 | UI | Playwright | 180 | What a visitor sees and does, in a real Chromium |
 | API | Playwright request client | 87 (1 gated by `CHECK_EXTERNAL=1`) | HTTP answers, files, link hygiene |
 | Local server | Python unittest | 6 | The Flask helper serves files and the 404 page like GitHub Pages |

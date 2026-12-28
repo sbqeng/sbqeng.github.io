@@ -64,11 +64,11 @@ An unfinished post goes to `_drafts/` without a date in the name. It is not on t
 
 ## Pictures
 
-- They live in `static/images/posts/`, each under 200 KB. Write `![What the picture shows](/static/images/posts/name.svg)`; the text in brackets is required, because screen readers read it out.
+- They live in `static/images/posts/`, each under 200 KB. Write `![What the picture shows](/static/images/posts/name.jpg)`; the text in brackets is required, because screen readers read it out.
 - Each picture shows evidence: a real screenshot, a before and after, a result with real numbers, a mind map. Run the thing again to get them. If a part is redrawn, tell the owner. A picture that only decorates can go.
 - One modern look for all pictures of a post: dark blue background with soft pink, green and orange light, large bold text, rounded cards and browser windows. Build it as an HTML page and take a screenshot of it, 1500 pixels wide, JPG.
 - A cover is 1200 by 630 pixels, JPG, with the main thing on the left: the list cuts the right side. The colours of the site are dark blue `#141036`, pink `#ec4899`, orange `#ffaa40` and green `#1f9d86`.
-- A simple diagram can also be an SVG with its own background, so it works in both themes. Few words, large letters: every picture must be readable on a phone. Draw arrows as shapes, not as text characters.
+- No SVG files: dev.to, where every post is published too, does not show them. A simple diagram becomes a PNG or JPG with its own background, so it works in both themes. Few words, large letters: every picture must be readable on a phone. Draw arrows as shapes, not as text characters.
 - Screenshots are real, cropped, about 1100 pixels wide. No stock photos.
 - Use only pictures the owner made or may use.
 

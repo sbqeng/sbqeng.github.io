@@ -64,6 +64,6 @@ If Buffer is not connected, give the owner the texts to copy. Do not look for an
 - `canonical_url` tells Google that the website has the original. Without it, dev.to could appear in the search results instead of the blog.
 - After the merge, look at the "Share on dev.to" run on GitHub and give the owner the address it prints.
 - It needs the repository secret `DEV_TO_API_KEY`. If the run fails because the key is missing or refused, tell the owner; the key never goes in the chat.
-- To publish an older post, run the workflow by hand with the file name. A post that is already there is not published twice.
-- A later correction on the blog does not reach dev.to. The owner changes it there too.
+- To publish an older post, run the workflow by hand with the file name.
+- A later correction on the blog does not reach dev.to by itself. Run the workflow by hand with the file name: it updates the article that is already there, and replaces any change the owner made on dev.to.
 - To paste by hand instead: `npx tsx scripts/share-on-dev.ts --show _posts/<file>` prints the text for dev.to's "Basic Markdown" editor.
