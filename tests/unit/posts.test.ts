@@ -99,6 +99,10 @@ describe('every real post', () => {
     if (icon) expect(iconNames).toContain(`.fa-${icon}:before`);
   });
 
+  it.each(posts)('$file has no SVG pictures, because dev.to does not show them', ({ image, pictures }) => {
+    expect([...pictures, image ?? ''].filter((file) => file.endsWith('.svg'))).toEqual([]);
+  });
+
   it('has its own address', () => {
     const addresses = posts.map((post) => post.address);
     expect(new Set(addresses).size).toBe(addresses.length);
