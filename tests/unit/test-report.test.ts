@@ -70,13 +70,10 @@ it('the comment starts with the mark that finds it again', () => {
 });
 
 describe('toHtml', () => {
-  it('shows a different picture for a green and a red run', () => {
+  it('shows a different picture for each kind of result', () => {
     expect(toHtml(ALL_PASSED, GREEN)).toContain('/passed.png"');
     expect(toHtml(TWO_FAILED, RED)).toContain('/failed.png"');
-  });
-
-  it('does not say that a bug was found when the run broke outside the tests', () => {
-    expect(toHtml(NOTHING_RAN, RED)).not.toContain('<img');
+    expect(toHtml(NOTHING_RAN, RED)).toContain('/stopped.png"');
   });
 
   it('shows the name of a test as text, also when it looks like HTML', () => {
@@ -86,7 +83,7 @@ describe('toHtml', () => {
 });
 
 it('every picture of the emails exists', () => {
-  const files = [lookOf(ALL_PASSED, GREEN), lookOf(TWO_FAILED, RED)].map(({ picture }) => `assets/email/${picture?.file}`);
+  const files = [lookOf(ALL_PASSED, GREEN), lookOf(TWO_FAILED, RED), lookOf(NOTHING_RAN, RED)].map(({ picture }) => `assets/email/${picture.file}`);
   expect(files.filter((file) => !fs.existsSync(file))).toEqual([]);
 });
 

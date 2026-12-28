@@ -51,8 +51,7 @@ interface Look {
   headline: string;
   explanation: string;
   colour: string;
-  /** A run that broke outside the tests has no picture: no bug was found, and none was ruled out. */
-  picture?: { file: string; words: string };
+  picture: { file: string; words: string };
 }
 
 export function lookOf(counts: Counts, run: Run): Look {
@@ -77,8 +76,9 @@ export function lookOf(counts: Counts, run: Run): Look {
   return {
     emoji: '🔧',
     headline: `The run broke outside the tests: ${run.about}`,
-    explanation: 'Something stopped the run, but not a failed test. The website may be fine. The run on GitHub shows what happened.',
+    explanation: '🚧 Something stopped the run, but not a failed test. The website may be fine. The run on GitHub shows what happened.',
     colour: '#b06a00',
+    picture: { file: 'stopped.png', words: 'Tests stopped: a ladybug in a helmet does the repairs' },
   };
 }
 
@@ -119,7 +119,7 @@ export function toHtml(counts: Counts, run: Run): string {
   const failed = shortList(counts.failed).map((name) => `<li style="margin:6px 0">${escapeHtml(name)}</li>`);
   return [
     '<div style="max-width:600px;margin:0 auto;font:16px/1.5 Helvetica,Arial,sans-serif;color:#24292f">',
-    ...(picture ? [`<img src="${PICTURES}/${picture.file}" alt="${picture.words}" width="600" style="display:block;width:100%;border-radius:12px">`] : []),
+    `<img src="${PICTURES}/${picture.file}" alt="${picture.words}" width="600" style="display:block;width:100%;border-radius:12px">`,
     `<h1 style="margin:24px 0 8px;font-size:24px;color:${colour}">${emoji} ${escapeHtml(headline)}</h1>`,
     `<p style="margin:0 0 16px">${explanation}</p>`,
     `<p style="margin:0 0 16px"><b>✅ ${counts.passed}</b> passed &nbsp; <b>❌ ${counts.failed.length}</b> failed &nbsp; <b>💤 ${counts.skipped}</b> skipped</p>`,
