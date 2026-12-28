@@ -194,7 +194,8 @@ html[data-theme="dark"] #recommendations .rec-btn { border-color: rgba(255, 255,
 	#recommendations .rec-top h3 { font-size: 1.6em; }
 	#recommendations .rec-quote { font-size: 1.45em; }
 	#recommendations .rec-dots { display: none; }
-	#recommendations .rec-foot { justify-content: space-between; }
+	/* The dots are gone, so the counter takes the free space and the arrows stay side by side. */
+	#recommendations .rec-count { margin-right: auto; }
 }
 @media screen and (max-width: 480px) {
 	#recommendations .rec-quote { font-size: 1.28em; padding-left: 14px; }

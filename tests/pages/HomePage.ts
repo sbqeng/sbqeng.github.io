@@ -52,6 +52,14 @@ export class HomePage {
       .evaluate((el) => Math.round(el.getBoundingClientRect().top));
   }
 
+  /** Empty space between the last thing in a section and the end of that section, in pixels. */
+  async spaceBelowContent(sectionId: string): Promise<number> {
+    return this.section(sectionId).evaluate((section) => {
+      const lastThing = section.querySelector('.container > :last-child')!;
+      return Math.round(section.getBoundingClientRect().bottom - lastThing.getBoundingClientRect().bottom);
+    });
+  }
+
   /** How far the page is scrolled down, in pixels. */
   async scrolledDown(): Promise<number> {
     return this.page.evaluate(() => Math.round(window.scrollY));

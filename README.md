@@ -3,7 +3,7 @@
 [<img src="assets/readme/banner.svg" alt="Sviatoslav Bordovskyi: personal website and blog" width="880">](https://sbqeng.github.io/)
 
 [<img src="assets/readme/badge-live.svg" alt="live: sbqeng.github.io">](https://sbqeng.github.io/)
-[<img src="assets/readme/badge-tests.svg" alt="tests: 396 checks">](https://github.com/sbqeng/sbqeng.github.io/actions/workflows/tests.yml)
+[<img src="assets/readme/badge-tests.svg" alt="tests: 404 checks">](https://github.com/sbqeng/sbqeng.github.io/actions/workflows/tests.yml)
 [<img src="assets/readme/badge-review.svg" alt="code review: every pull request">](https://github.com/sbqeng/sbqeng.github.io/actions/workflows/code-review.yml)
 [<img src="assets/readme/badge-hosting.svg" alt="hosted on GitHub Pages">](https://pages.github.com/)
 
@@ -38,8 +38,8 @@
 
 <table>
 <tr>
-<td width="50%"><img src="assets/readme/test-pyramid.svg" alt="Test pyramid: 112 unit, 180 browser, 87 HTTP and 6 local-server tests, 385 in total" width="440"></td>
-<td width="50%"><img src="assets/readme/test-coverage.svg" alt="Coverage of the 267 browser and HTTP tests: 68 addresses and menu, 64 page sections, 55 files and links, 42 layout and theme, 11 content and accessibility, 27 blog" width="440"></td>
+<td width="50%"><img src="assets/readme/test-pyramid.svg" alt="Test pyramid: 112 unit, 199 browser, 87 HTTP and 6 local-server tests, 404 in total" width="440"></td>
+<td width="50%"><img src="assets/readme/test-coverage.svg" alt="Coverage of the 286 browser and HTTP tests: 68 addresses and menu, 78 page sections, 55 files and links, 47 layout and theme, 11 content and accessibility, 27 blog" width="440"></td>
 </tr>
 </table>
 
@@ -48,9 +48,9 @@
 | | Area | Tests | Strength | Biggest gap |
 | --- | --- | ---: | --- | --- |
 | 🟢 | Addresses and menu | 68 | Strong | Live-site run is by hand (`BASE_URL=...`), not in CI |
-| 🟢 | Page sections and carousels | 75 | Strong | Touch swipe, the typing animation |
+| 🟢 | Page sections and carousels | 78 | Strong | Touch swipe, the typing animation |
 | 🟢 | Files, links and sitemap | 55 | Solid | Outside links answer only on demand (`CHECK_EXTERNAL=1`) |
-| 🟡 | Layout and theme | 42 | Good | Windows under 600 px tall, print layout |
+| 🟡 | Layout and theme | 47 | Good | Windows under 600 px tall, print layout |
 | 🟠 | Content and accessibility | 11 | Basic | A full audit (contrast, screen reader runs) |
 | 🟢 | Blog | 27 | Solid | Very long posts, the RSS feed in a real reader |
 | ⚪ | Visual look | 0 | Not covered | Screenshot comparison |
@@ -330,7 +330,7 @@ CHECK_EXTERNAL=1 npm run test:api  # also check that outside links answer
 | Kind | Tool | Count (Dec 2026) | What it proves |
 | --- | --- | --- | --- |
 | Unit | Vitest | 112 | Address rules, carousel timing, every post file, the top button and the dev.to text, including broken input |
-| UI | Playwright | 191 | What a visitor sees and does, in a real Chromium |
+| UI | Playwright | 199 | What a visitor sees and does, in a real Chromium |
 | API | Playwright request client | 87 (1 gated by `CHECK_EXTERNAL=1`) | HTTP answers, files, link hygiene |
 | Local server | Python unittest | 6 | The Flask helper serves files and the 404 page like GitHub Pages |
 
@@ -349,12 +349,12 @@ There is no line-coverage percentage because the site is plain browser scripts. 
 | **Side menu** | Scroll target, one active item, clean address, double click, Resume buttons visible, phone menu opens and closes, heading not hidden under the top bar | Swipe gestures to open the phone menu |
 | **Top banner** | Five cards, the toolboxes on the first two, no cut-off text at any width, dots, click to switch, 10 s rotation, pause on hover and off-screen, reduced motion, "Talk to me" target, square corners, height on wide screens | Visual look (colours, gradients) |
 | **Mission** | Paragraph word for word, five phrases with four different badges each, rotation and pause, keyboard use | Emoji rendering on every operating system |
-| **Recommendations** | 20 quotes, photos load, arrows centred, dots, keyboard, wrap-around, 8 s rotation and pauses, reduced motion | Touch swipe, the stack of small photos in the header |
+| **Recommendations** | 20 quotes, photos load, arrows centred and side by side on phones, dots, keyboard, wrap-around, 8 s rotation and pauses, reduced motion | Touch swipe, the stack of small photos in the header |
 | **Online Resume** | Three cards, one open at a time, keyboard, title and badges, buttons and their targets | The typed terminal animation text |
 | **Blog** | Newest posts on the home page in the same order as the list, sticky notes, list of posts, a post page, way back to every home section, theme kept, RSS feed, link preview tags. Every post by itself: file name, title, description, pictures, its place on the home page, in the list and in the feed. The text sent to dev.to | Very long posts, the feed in a real reader, dev.to itself |
 | **Back to top** | Hidden at the top, works from three sections, keyboard, phone, clear of the sidebar at every sidebar width | The scroll animation itself |
 | **Theme** | Light default even on a dark computer, remembered after reload, bad saved value, both switches, phone button | Colour contrast of every text and background pair |
-| **Layout** | Sidebar without a scrollbar (windows 600 px tall and up), no sideways scroll at nine widths, sidebar or top bar by size | Very small windows (under 600 px tall), print layout |
+| **Layout** | Sidebar without a scrollbar (windows 600 px tall and up), no sideways scroll at nine widths, space under every section on a phone, sidebar or top bar by size | Very small windows (under 600 px tall), print layout |
 | **Content rules** | Name spelling, no phone number, no stock banner, contact links | Spelling and grammar of the whole text |
 | **Accessibility** | Alt text, names for buttons and links, keyboard menu, page language | A full audit (screen reader runs, contrast) |
 | **Files, links and sitemap** | Sitemap lists every page and post, robots.txt points to it, the home page has a title, a description and the owner code for Google. Every file the page uses exists with the right type, PDF is a PDF, anchors point somewhere, https only, `rel="noopener"`, old names are gone | Outside links answering (only with `CHECK_EXTERNAL=1`, not in CI) |

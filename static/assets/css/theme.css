@@ -134,3 +134,8 @@ html[data-theme="dark"] #wrapper a { border-bottom-color: rgba(159, 176, 194, 0.
 #header > header p { margin-top: clamp(0.4em, 1.4vh, 1em); }
 #header > nav ul li a { padding: clamp(0.45em, 1.4vh, 0.85em) 0; }
 #header > footer { padding: clamp(0.7em, 2.4vh, 2em); }
+
+/* Phone: the template leaves no space under a section, so its last button or card would touch the next section. */
+@media screen and (max-width: 736px) {
+	#main > section > .container { padding-bottom: 2em; }
+}
