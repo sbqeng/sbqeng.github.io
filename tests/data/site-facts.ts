@@ -27,7 +27,7 @@ export const HERO_SERVICE_COUNT = 5;
 export const HERO_TOPICS = ['Appium', 'MongoDB', 'PostgreSQL', 'MySQL', 'Vector DBs', 'FIX API', 'Jenkins'];
 /** The tools and checks the owner asked for on the first two cards, by card number. */
 export const HERO_TOOLBOXES = [
-  ['Playwright', 'Selenium', 'Cypress', 'WebdriverIO', 'Appium', 'Maestro', 'Requests', 'QuickFIX', 'WebSocket client', 'Pytest', 'Mocha', 'Chai', 'Allure', 'ReportPortal', 'Python', 'TypeScript'],
+  ['Playwright', 'Selenium', 'Cypress', 'WebdriverIO', 'Appium', 'Maestro', 'Requests', 'QuickFIX', 'WebSocket client', 'Pytest', 'Mocha', 'Chai', 'unittest', 'Jest', 'Allure', 'ReportPortal', 'Python', 'TypeScript'],
   ['RAG', 'AI agents', 'Drift', 'Bias', 'Safety', 'DeepEval'],
 ];
 
