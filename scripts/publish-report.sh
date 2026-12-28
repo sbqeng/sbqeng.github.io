@@ -5,7 +5,7 @@
 set -euo pipefail
 address=$1
 folder=$2
-pull_requests_to_keep=20
+pull_requests_to_keep=20 # besides the one of this run
 
 publish() {
   local copy
@@ -18,7 +18,7 @@ publish() {
   # Allure adds Google Analytics to its pages. People who open our reports are not to be counted by anyone.
   sed -i '/googletagmanager/,/<\/script>/d' "$folder/index.html"
   touch .nojekyll # Pages shows the files as they are
-  find . -maxdepth 1 -name 'pull-*' | sort -V | head -n "-$pull_requests_to_keep" | xargs -r rm -rf
+  find . -maxdepth 1 -name 'pull-*' ! -name "$folder" | sort -V | head -n "-$pull_requests_to_keep" | xargs -r rm -rf
   git add --all
   git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
     commit --quiet --amend --reset-author --message 'Test reports' &&
