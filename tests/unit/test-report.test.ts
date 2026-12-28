@@ -92,7 +92,7 @@ it('every picture of the emails exists', () => {
 
 it('the email has its headers, then the result as plain text and as HTML', () => {
   const [headers, ...parts] = toEmail(TWO_FAILED, RED, 'me@example.com').split(/--part(?:--)?\r\n/);
-  const [plain, html] = parts.map((part) => Buffer.from(part.split('\r\n\r\n')[1], 'base64').toString());
+  const [plain, html] = parts.slice(0, 2).map((part) => Buffer.from(part.split('\r\n\r\n')[1], 'base64').toString());
   expect(headers.split('\r\n')).toEqual(expect.arrayContaining(['To: me@example.com', 'Subject: =?UTF-8?B?4p2M?= 2 failed: pull request #7']));
   expect(plain).toBe(details(TWO_FAILED, RED));
   expect(html).toBe(toHtml(TWO_FAILED, RED));
