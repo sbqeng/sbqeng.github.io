@@ -16,6 +16,11 @@ export class SiteActions {
     await this.home.open(`/${sectionId}`);
   }
 
+  @step('Choose the menu item with the Enter key')
+  async chooseInMenuWithKeyboard(sectionId: string): Promise<void> {
+    await this.home.menu.link(sectionId).press('Enter');
+  }
+
   @step('Make the window this wide and this tall')
   async resizeWindow(width: number, height: number): Promise<void> {
     await this.home.page.setViewportSize({ width, height });
@@ -38,6 +43,6 @@ export class SiteActions {
 
   @step('Check that the address is')
   async checkAddress(path: string): Promise<void> {
-    expect(new URL(this.home.page.url()).pathname).toBe(path);
+    await expect.poll(() => new URL(this.home.page.url()).pathname).toBe(path);
   }
 }

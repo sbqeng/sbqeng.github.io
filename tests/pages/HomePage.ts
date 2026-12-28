@@ -9,6 +9,7 @@ import { ResumeComponent } from './ResumeComponent';
 import { BlogComponent } from './BlogComponent';
 import { TopButtonComponent } from './TopButtonComponent';
 import { NotFoundPage } from './NotFoundPage';
+import { AccessibilityComponent } from './AccessibilityComponent';
 
 /**
  * The whole website, as a visitor sees it.
@@ -24,6 +25,7 @@ export class HomePage {
   readonly blog: BlogComponent;
   readonly topButton: TopButtonComponent;
   readonly notFound: NotFoundPage;
+  readonly accessibility: AccessibilityComponent;
 
   constructor(readonly page: Page) {
     this.menu = new MenuComponent(page);
@@ -35,6 +37,7 @@ export class HomePage {
     this.blog = new BlogComponent(page);
     this.topButton = new TopButtonComponent(page);
     this.notFound = new NotFoundPage(page);
+    this.accessibility = new AccessibilityComponent(page);
   }
 
   /** Opens an address (the home page by default) and waits until the page scripts have started. */
