@@ -10,6 +10,9 @@ import { SAMPLE_POST_ADDRESS } from '../data/addresses';
 const MAX_DIFFERENT_PIXELS = 100;
 const HIDE_WHAT_MOVES = 'tests/ui/visual.css';
 
+// Without this, every computer adjusts the shapes of letters to its own settings and no two pictures match.
+test.use({ launchOptions: { args: ['--font-render-hinting=none'] } });
+
 for (const { name, width, height, theme } of PICTURE_SCREENS) {
   test.describe(`looks the same as before: ${name}`, () => {
     test.beforeEach(async ({ page }) => {

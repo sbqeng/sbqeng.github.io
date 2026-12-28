@@ -339,6 +339,7 @@ CHECK_EXTERNAL=1 npm run test:api  # also check that outside links answer
 **Visual tests** compare each section with its saved picture in `tests/ui/pictures`. They use Playwright's own screenshot comparison, so there is no account and no cost.
 When one fails, `test-results/` holds the saved picture, the new one and the difference in red (on GitHub, download `playwright-report` from the failed run).
 If the change is a mistake, fix it. If it is on purpose, run `npm run test:visual:update` and commit the new pictures: the pull request then shows old and new side by side.
+Take and compare pictures on Linux, like GitHub does: macOS and Windows draw letters and emoji differently, so these tests fail there without a real change.
 
 Every pull request runs all of it on GitHub, plus the automatic code review. Carousel timing uses a fake clock, so tests are fast and never flaky from waiting.
 
