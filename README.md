@@ -3,7 +3,7 @@
 [<img src="assets/readme/banner.svg" alt="Sviatoslav Bordovskyi: personal website and blog" width="880">](https://sbqeng.github.io/)
 
 [<img src="assets/readme/badge-live.svg" alt="live: sbqeng.github.io">](https://sbqeng.github.io/)
-[<img src="assets/readme/badge-tests.svg" alt="tests: 396 checks">](https://github.com/sbqeng/sbqeng.github.io/actions/workflows/tests.yml)
+[<img src="assets/readme/badge-tests.svg" alt="tests: 410 checks">](https://github.com/sbqeng/sbqeng.github.io/actions/workflows/tests.yml)
 [<img src="assets/readme/badge-review.svg" alt="code review: every pull request">](https://github.com/sbqeng/sbqeng.github.io/actions/workflows/code-review.yml)
 [<img src="assets/readme/badge-hosting.svg" alt="hosted on GitHub Pages">](https://pages.github.com/)
 
@@ -38,8 +38,8 @@
 
 <table>
 <tr>
-<td width="50%"><img src="assets/readme/test-pyramid.svg" alt="Test pyramid: 112 unit, 180 browser, 87 HTTP and 6 local-server tests, 385 in total" width="440"></td>
-<td width="50%"><img src="assets/readme/test-coverage.svg" alt="Coverage of the 267 browser and HTTP tests: 68 addresses and menu, 64 page sections, 55 files and links, 42 layout and theme, 11 content and accessibility, 27 blog" width="440"></td>
+<td width="50%"><img src="assets/readme/test-pyramid.svg" alt="Test pyramid: 112 unit, 205 browser, 87 HTTP and 6 local-server tests, 410 in total" width="440"></td>
+<td width="50%"><img src="assets/readme/test-coverage.svg" alt="Coverage of the 292 browser and HTTP tests: 68 addresses and menu, 78 page sections, 55 files and links, 47 layout and theme, 11 content and accessibility, 27 blog, 6 visual look" width="440"></td>
 </tr>
 </table>
 
@@ -48,12 +48,12 @@
 | | Area | Tests | Strength | Biggest gap |
 | --- | --- | ---: | --- | --- |
 | 🟢 | Addresses and menu | 68 | Strong | Live-site run is by hand (`BASE_URL=...`), not in CI |
-| 🟢 | Page sections and carousels | 75 | Strong | Touch swipe, the typing animation |
+| 🟢 | Page sections and carousels | 78 | Strong | Touch swipe, the typing animation |
 | 🟢 | Files, links and sitemap | 55 | Solid | Outside links answer only on demand (`CHECK_EXTERNAL=1`) |
-| 🟡 | Layout and theme | 42 | Good | Windows under 600 px tall, print layout |
+| 🟡 | Layout and theme | 47 | Good | Windows under 600 px tall, print layout |
 | 🟠 | Content and accessibility | 11 | Basic | A full audit (contrast, screen reader runs) |
 | 🟢 | Blog | 27 | Solid | Very long posts, the RSS feed in a real reader |
-| ⚪ | Visual look | 0 | Not covered | Screenshot comparison |
+| 🟢 | Visual look | 6 | Solid | Dark theme on a desktop, the cards of real posts, emoji |
 | ⚪ | Other browsers | 0 | Not covered | Firefox, Safari, real phones (Chromium only today) |
 
 The full map, area by area, is in [Test coverage](#-test-coverage-whats-checked-and-whats-not).
@@ -325,6 +325,8 @@ npm run test:unit                  # fast, no browser
 npm run test:e2e                   # UI + API tests (starts its own local server)
 npm run test:ui                    # only UI tests
 npm run test:api                   # only API tests
+npm run test:visual                # only the picture comparison
+npm run test:visual:update         # take new pictures on this computer (do not commit them)
 BASE_URL=https://sbqeng.github.io npm run test:e2e   # the same UI and API tests against the live site
 CHECK_EXTERNAL=1 npm run test:api  # also check that outside links answer
 ```
@@ -332,9 +334,16 @@ CHECK_EXTERNAL=1 npm run test:api  # also check that outside links answer
 | Kind | Tool | Count (Dec 2026) | What it proves |
 | --- | --- | --- | --- |
 | Unit | Vitest | 112 | Address rules, carousel timing, every post file, the top button and the dev.to text, including broken input |
-| UI | Playwright | 191 | What a visitor sees and does, in a real Chromium |
+| UI | Playwright | 205 | What a visitor sees and does, in a real Chromium |
 | API | Playwright request client | 87 (1 gated by `CHECK_EXTERNAL=1`) | HTTP answers, files, link hygiene |
 | Local server | Python unittest | 6 | The Flask helper serves files and the 404 page like GitHub Pages |
+
+**Visual tests** compare each section and a blog post with their saved pictures in `tests/visual/pictures`: 24 pictures, four screens for each part. They use Playwright's own screenshot comparison, so there is no account and no cost.
+
+1. When one fails on a pull request, download `playwright-report` from the failed run and open `visual/index.html`: it shows the saved picture, the new one and the difference.
+2. A mistake? Fix it. A change on purpose? Add the label `new pictures` to the pull request. GitHub takes the new pictures and commits them, and the pull request shows old and new side by side.
+
+Every computer draws letters a little differently, so only GitHub's pictures are saved. To compare on your own computer, run `npm run test:visual:update` before your change and `npm run test:visual` after it, and do not commit those pictures.
 
 Every pull request runs all of it on GitHub, plus the automatic code review. Carousel timing uses a fake clock, so tests are fast and never flaky from waiting.
 
@@ -349,19 +358,20 @@ There is no line-coverage percentage because the site is plain browser scripts. 
 | --- | --- | --- |
 | **Section addresses** | All five addresses open on the right section, trailing slash, capital letters, tracking parameters, old `#hash` links, broken or hostile parameters, unknown addresses show 404, reload keeps the section | Behaviour on the real GitHub Pages host (only a look-alike local server is tested) |
 | **Side menu** | Scroll target, one active item, clean address, double click, Resume buttons visible, phone menu opens and closes, heading not hidden under the top bar | Swipe gestures to open the phone menu |
-| **Top banner** | Five cards, the toolboxes on the first two, no cut-off text at any width, dots, click to switch, 10 s rotation, pause on hover and off-screen, reduced motion, "Talk to me" target, square corners, height on wide screens | Visual look (colours, gradients) |
+| **Top banner** | Five cards, the toolboxes on the first two, no cut-off text at any width, dots, click to switch, 10 s rotation, pause on hover and off-screen, reduced motion, "Talk to me" target, square corners, height on wide screens | The look of banner cards two to five |
 | **Mission** | Paragraph word for word, five phrases with four different badges each, rotation and pause, keyboard use | Emoji rendering on every operating system |
-| **Recommendations** | 20 quotes, photos load, arrows centred, dots, keyboard, wrap-around, 8 s rotation and pauses, reduced motion | Touch swipe, the stack of small photos in the header |
+| **Recommendations** | 20 quotes, photos load, arrows centred and side by side on phones, dots, keyboard, wrap-around, 8 s rotation and pauses, reduced motion | Touch swipe, the stack of small photos in the header |
 | **Online Resume** | Three cards, one open at a time, keyboard, title and badges, buttons and their targets | The typed terminal animation text |
 | **Blog** | Newest posts on the home page in the same order as the list, sticky notes, list of posts, a post page, way back to every home section, theme kept, RSS feed, link preview tags. Every post by itself: file name, title, description, pictures, its place on the home page, in the list and in the feed. The text sent to dev.to | Very long posts, the feed in a real reader, dev.to itself |
 | **Back to top** | Hidden at the top, works from three sections, keyboard, phone, clear of the sidebar at every sidebar width | The scroll animation itself |
 | **Theme** | Light default even on a dark computer, remembered after reload, bad saved value, both switches, phone button | Colour contrast of every text and background pair |
-| **Layout** | Sidebar without a scrollbar (windows 600 px tall and up), no sideways scroll at nine widths, sidebar or top bar by size | Very small windows (under 600 px tall), print layout |
+| **Layout** | Sidebar without a scrollbar (windows 600 px tall and up), no sideways scroll at nine widths, space under every section on a phone, sidebar or top bar by size | Very small windows (under 600 px tall), print layout |
+| **Visual look** | Every section and a blog post match their saved pictures on a phone (light and dark), a tablet and a desktop | Dark theme on a desktop, the cards of real posts, emoji |
 | **Content rules** | Name spelling, no phone number, no stock banner, contact links | Spelling and grammar of the whole text |
 | **Accessibility** | Alt text, names for buttons and links, keyboard menu, page language | A full audit (screen reader runs, contrast) |
 | **Files, links and sitemap** | Sitemap lists every page and post, robots.txt points to it, the home page has a title, a description and the owner code for Google. Every file the page uses exists with the right type, PDF is a PDF, anchors point somewhere, https only, `rel="noopener"`, old names are gone | Outside links answering (only with `CHECK_EXTERNAL=1`, not in CI) |
 | **Browsers** | Chromium | Firefox, Safari (WebKit), real phones |
-| **Not covered at all** | | Page speed and weight, SEO tags, `server.py`, pixel-by-pixel visual comparison |
+| **Not covered at all** | | Page speed and weight, SEO tags, `server.py` |
 
 </details>
 
@@ -379,7 +389,7 @@ There is no line-coverage percentage because the site is plain browser scripts. 
 
 ## 🗺 Roadmap
 
-<img src="assets/readme/roadmap.svg" alt="Roadmap: 4 of 11 items done" width="880">
+<img src="assets/readme/roadmap.svg" alt="Roadmap: 5 of 11 items done" width="880">
 
 Ideas, not promises. Order is roughly by value.
 
@@ -390,7 +400,7 @@ Ideas, not promises. Order is roughly by value.
 - [ ] Run the UI tests in Firefox and WebKit as well
 - [ ] Accessibility audit with an automated tool (contrast, landmarks) added to CI
 - [ ] Page-weight and speed budget check in CI
-- [ ] Visual snapshot tests for the banner and the Mission section
+- [x] Visual tests: every section compared with its saved picture
 - [ ] Share preview (Open Graph tags and image) for links to the site
 - [ ] Optional external-link check on a weekly schedule
 - [ ] Test coverage for touch swipe and the terminal typing animation

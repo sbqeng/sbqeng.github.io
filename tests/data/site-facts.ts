@@ -78,5 +78,7 @@ export const ROTATION_DELAY = { hero: 10_000, mission: 8_000, recommendations: 8
 export const SIDEBAR_WINDOW_HEIGHTS = [600, 720, 780, 900];
 export const BANNER_WINDOWS: Array<[number, number]> = [[1440, 900], [1512, 860], [1728, 1000]];
 export const SCREEN_WIDTHS = [360, 390, 768, 820, 1024, 1025, 1280, 1440, 1920];
+/** The narrowest phone, a common one, and the widest window that still gets the phone layout. */
+export const PHONE_WIDTHS = [320, 390, 736];
 export const PHONE = { width: 390, height: 800 };
 export const TABLET = { width: 820, height: 900 };

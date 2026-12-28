@@ -1,0 +1,16 @@
+# The visual tests: the screens they take pictures of, and how different a picture may be.
+
+# The names start the file names of the pictures.
+screens:
+  phone: { width: 390, height: 800, theme: light }
+  phone-dark: { width: 390, height: 800, theme: dark }
+  tablet: { width: 820, height: 900, theme: light }
+  desktop: { width: 1440, height: 780, theme: light }
+
+# A draft that is only in test builds, so its text stays the same.
+samplePost: /posts/sample-post/
+
+# A moved arrow button changes 60 pixels. The same page drawn twice differs by 5 at most.
+tolerance:
+  threshold: 0.1        # how far off a colour must be to count (0 = any change, 1 = nothing counts)
+  maxDiffPixels: 20

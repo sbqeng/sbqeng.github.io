@@ -1,0 +1,43 @@
+# Accepts a new look: add the label "new pictures" to a pull request.
+# The pictures must come from the same kind of computer that compares them (see tests.yml), so GitHub takes them.
+name: New pictures
+on:
+  pull_request:
+    types: [labeled]
+permissions:
+  contents: write        # commit the pictures to the pull request
+  pull-requests: write   # take the label off again
+  actions: write         # start the tests for the new commit
+jobs:
+  new-pictures:
+    if: github.event.label.name == 'new pictures' && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    env:
+      BRANCH: ${{ github.head_ref }}
+      PULL_REQUEST: ${{ github.event.pull_request.number }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.head_ref }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '3.3'
+          bundler-cache: true
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:visual:update
+      - name: Commit the pictures that changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add tests/visual/pictures
+          git diff --cached --quiet || git commit -m "Save new pictures for the visual tests"
+          git push origin "HEAD:$BRANCH"
+      - run: gh api -X DELETE "repos/$GITHUB_REPOSITORY/issues/$PULL_REQUEST/labels/new%20pictures"
+      # GitHub does not start the tests by itself for a commit made by a workflow.
+      - run: gh workflow run tests.yml --ref "$BRANCH"

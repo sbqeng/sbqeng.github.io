@@ -1,4 +1,5 @@
 import type { Locator, Page } from '@playwright/test';
+import type { Screen } from '../data/types';
 import { MenuComponent } from './MenuComponent';
 import { ThemeComponent } from './ThemeComponent';
 import { HeroComponent } from './HeroComponent';
@@ -50,6 +51,34 @@ export class HomePage {
   async contentTop(sectionId: string): Promise<number> {
     return this.page.locator(`#${sectionId} .container > :first-child`)
       .evaluate((el) => Math.round(el.getBoundingClientRect().top));
+  }
+
+  /** Empty space between the last thing in a section and the end of that section, in pixels. */
+  async spaceBelowContent(sectionId: string): Promise<number> {
+    return this.section(sectionId).evaluate((section) => {
+      const lastThing = section.querySelector('.container > :last-child')!;
+      return Math.round(section.getBoundingClientRect().bottom - lastThing.getBoundingClientRect().bottom);
+    });
+  }
+
+  /** Opens an address the way a visitor with this screen sees it, and waits until everything is drawn. */
+  async openOn(screen: Screen, address = '/'): Promise<void> {
+    await this.page.setViewportSize({ width: screen.width, height: screen.height });
+    // Carousels and the typed terminal text stand still for visitors who ask for less motion.
+    await this.page.emulateMedia({ reducedMotion: 'reduce' });
+    await this.page.addInitScript((theme) => localStorage.setItem('theme', theme), screen.theme);
+    await this.open(address);
+    await this.waitUntilDrawn();
+  }
+
+  /** Waits until the fonts and every picture are loaded, so a screenshot never shows a half-loaded page. */
+  async waitUntilDrawn(): Promise<void> {
+    await this.page.evaluate(async () => {
+      const pictures = [...document.querySelectorAll('img')];
+      pictures.forEach((picture) => { picture.loading = 'eager'; });
+      await Promise.all(pictures.map((picture) => picture.decode()));
+      await document.fonts.ready;
+    });
   }
 
   /** How far the page is scrolled down, in pixels. */

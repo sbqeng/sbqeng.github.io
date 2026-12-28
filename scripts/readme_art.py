@@ -24,7 +24,8 @@ AREAS = [("addresses and menu", ["ui/routing", "ui/navigation", "api/pages"], "#
          ("files and links", ["api/assets", "api/links", "api/search-engines"], "#e8590c"),
          ("layout and theme", ["ui/layout", "ui/theme", "ui/top-button"], "#8250df"),
          ("content and accessibility", ["ui/content", "ui/accessibility"], "#0f9d9a"),
-         ("blog", ["ui/blog", "api/blog"], "#bf3989")]
+         ("blog", ["ui/blog", "api/blog"], "#bf3989"),
+         ("visual look", ["visual/sections"], "#bf8700")]
 # The boxes under the banner: file name, title, text, width of the text, fill, accent colour, icon.
 CARDS = [("card-portfolio.svg", "Portfolio", "What I build, what colleagues say", 224, "#effaf6", "#1f9d86",
           '<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>'),
@@ -97,7 +98,7 @@ def read_facts() -> Facts:
     roadmap = text[text.index("## 🗺 Roadmap"):text.index("## 📈 Status")]
     done = roadmap.count("- [x]")
     return Facts(unit=unit,
-                 ui=sum(n for name, n in per_file.items() if name.startswith("ui/")),
+                 ui=sum(n for name, n in per_file.items() if name.startswith(("ui/", "visual/"))),
                  api=sum(n for name, n in per_file.items() if name.startswith("api/")),
                  python=python, per_file=per_file, roadmap_done=done, roadmap_total=done + roadmap.count("- [ ]"))
 
@@ -158,7 +159,7 @@ def donut(title: str, rows: list, centre_label: str) -> str:
         arcs.append(f'<circle cx="{cx}" cy="{cy}" r="{radius}" fill="none" stroke="{colour}" stroke-width="24" '
                     f'stroke-dasharray="{length:.2f} {circumference:.2f}" stroke-dashoffset="{-offset:.2f}" transform="rotate(-90 {cx} {cy})"/>')
         offset += length
-    row_height, title_height = min(30, 156 // len(rows)), 34  # six rows still fit the card
+    row_height, title_height = min(30, 156 // len(rows)), 34  # seven rows still fit the card
     top = 100 - (title_height + row_height * len(rows)) / 2
     text = [f'<text x="214" y="{top + 22:.0f}" {FONT} font-size="20" font-weight="700" fill="#1f2328">{title}</text>']
     for i, (label, n, colour) in enumerate(rows):

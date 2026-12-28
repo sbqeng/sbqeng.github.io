@@ -11,6 +11,7 @@ import { HomePage } from '../pages/HomePage';
 import { ResumeActions } from '../actions/ResumeActions';
 import { SiteActions } from '../actions/SiteActions';
 import { ThemeActions } from '../actions/ThemeActions';
+import { VisualActions } from '../actions/VisualActions';
 
 export { expect };
 export { SECTION_IDS } from './sections';
@@ -21,6 +22,7 @@ interface SiteFixtures {
   siteActions: SiteActions;
   resumeActions: ResumeActions;
   themeActions: ThemeActions;
+  visualActions: VisualActions;
 }
 
 export const test = base.extend<SiteFixtures>({
@@ -30,6 +32,7 @@ export const test = base.extend<SiteFixtures>({
   siteActions: async ({ home }, use) => { await use(new SiteActions(home)); },
   resumeActions: async ({ home }, use) => { await use(new ResumeActions(home)); },
   themeActions: async ({ home }, use) => { await use(new ThemeActions(home)); },
+  visualActions: async ({ home }, use) => { await use(new VisualActions(home)); },
 
   pageErrors: [
     async ({ page }, use) => {

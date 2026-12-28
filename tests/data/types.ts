@@ -13,3 +13,17 @@ export interface ResumeData {
 export interface ThemeData {
   brokenSavedValues: string[];
 }
+
+/** visual.yaml */
+export interface VisualData {
+  screens: Record<string, Screen>;
+  samplePost: string;
+  tolerance: { threshold: number; maxDiffPixels: number };
+}
+
+/** What a visitor looks at the website with. */
+export interface Screen {
+  width: number;
+  height: number;
+  theme: 'light' | 'dark';
+}

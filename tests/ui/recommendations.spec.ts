@@ -1,7 +1,9 @@
 /** The Recommendations section: quotes with photos, arrows, dots and the keyboard. (Timing is in carousels.spec.ts.) */
 import { test, expect } from '../support/site';
 import { RecommendationsComponent } from '../pages/RecommendationsComponent';
-import { RECOMMENDATION_COUNT as TOTAL, RECOMMENDERS_WITHOUT_PHOTO, ROTATION_DELAY } from '../data/site-facts';
+import { RECOMMENDATION_COUNT as TOTAL, RECOMMENDERS_WITHOUT_PHOTO, ROTATION_DELAY, PHONE, PHONE_WIDTHS } from '../data/site-facts';
+
+const MAX_GAP_BETWEEN_ARROWS = 24;
 
 const at = (position: number) => RecommendationsComponent.counterText(position, TOTAL);
 
@@ -58,6 +60,13 @@ test.describe('arrows', () => {
       const [x, y] = await home.recommendations.arrowOffset(home.recommendations[side]);
       expect(Math.abs(x)).toBeLessThanOrEqual(0.5);
       expect(Math.abs(y)).toBeLessThanOrEqual(0.5);
+    });
+  }
+
+  for (const width of PHONE_WIDTHS) {
+    test(`the arrows stay side by side at ${width}px wide`, async ({ home, page }) => {
+      await page.setViewportSize({ width, height: PHONE.height });
+      expect(await home.recommendations.gapBetweenArrows()).toBeLessThanOrEqual(MAX_GAP_BETWEEN_ARROWS);
     });
   }
 
