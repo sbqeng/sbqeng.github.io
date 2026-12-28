@@ -56,7 +56,7 @@ jobs:
           path: allure-results/
           retention-days: 7
 
-  # Tells people how the tests went. The README ("Test report") says which secrets turn on the public link and the email.
+  # Tells people how the tests went. The README ("Test report") says which secrets turn on the email.
   report:
     needs: test
     if: ${{ !cancelled() && !github.event.pull_request.head.repo.fork }}
@@ -65,8 +65,6 @@ jobs:
       contents: read
       pull-requests: write   # the comment with the result
     env:
-      # Only the steps that need a secret get it. The others see whether it is there.
-      CAN_PUBLISH: ${{ secrets.REPORTS_TOKEN != '' }}
       CAN_EMAIL: ${{ secrets.MAIL_USERNAME != '' && secrets.MAIL_PASSWORD != '' }}
       GH_TOKEN: ${{ github.token }}
       BRANCH: ${{ github.head_ref || github.ref_name }}
@@ -85,30 +83,22 @@ jobs:
           name: allure-results
           path: allure-results
       - run: mkdir -p allure-results && npm run report
-      - uses: actions/upload-artifact@v4
+      - run: mv allure-report/index.html test-report.html
+      - uses: actions/upload-artifact@v7
+        id: page
         with:
-          name: test-report
-          path: allure-report/
+          path: test-report.html
+          archive: false   # not zipped, so that the link opens the report in the browser
 
       - name: Find the pull request
         run: |
           number=$(gh api "repos/$GITHUB_REPOSITORY/pulls?state=open&head=$GITHUB_REPOSITORY_OWNER:$BRANCH" --jq '.[0].number // empty')
           echo "NUMBER=$number" >> "$GITHUB_ENV"
-          echo "FOLDER=${number:+pull-}${number:-$BRANCH}" >> "$GITHUB_ENV"
           echo "ABOUT=${number:+pull request #}${number:-$BRANCH}" >> "$GITHUB_ENV"
-          echo "REPORT_LINK=$RUN_LINK#artifacts" >> "$GITHUB_ENV"
-
-      - name: Publish the report
-        if: env.CAN_PUBLISH == 'true'
-        continue-on-error: true   # an expired token must not stop the comment and the email
-        env:
-          REPORTS_TOKEN: ${{ secrets.REPORTS_TOKEN }}
-        run: |
-          scripts/publish-report.sh "https://x-access-token:$REPORTS_TOKEN@github.com/$GITHUB_REPOSITORY_OWNER/test-reports.git" "$FOLDER"
-          echo "REPORT_LINK=https://$GITHUB_REPOSITORY_OWNER.github.io/test-reports/$FOLDER/" >> "$GITHUB_ENV"
 
       - name: Write the result
         env:
+          REPORT_LINK: ${{ steps.page.outputs.artifact-url }}
           MAIL_USERNAME: ${{ secrets.MAIL_USERNAME }}
         run: npx tsx scripts/test-report.ts >> "$GITHUB_STEP_SUMMARY"
 

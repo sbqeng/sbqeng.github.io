@@ -235,7 +235,6 @@ flowchart LR
 ├── scripts/readme_art.py       redraws those pictures from the real test counts
 ├── scripts/share-on-dev.ts     publishes a new post on dev.to
 ├── scripts/test-report.ts      writes the comment and the email about a test run
-├── scripts/publish-report.sh   puts the test report online
 ├── allurerc.mjs                settings of the test report
 ├── .github/workflows/          tests.yml, code-review.yml, share-on-dev.yml
 ├── CLAUDE.md                   rules for anyone changing this repo (human or AI)
@@ -352,19 +351,16 @@ Every computer draws letters a little differently, so only GitHub's pictures are
 
 After every run a separate `report` job on GitHub puts all kinds of tests into one [Allure](https://allurereport.org) report, with the steps of each test and the pictures of the visual tests.
 
-| Where | When |
+The report is one HTML file, saved with the run on GitHub. Its link opens it in the browser for anyone signed in to GitHub, for 90 days.
+
+| Where the link goes | When |
 | --- | --- |
-| Comment on the pull request, with the counts, the failed tests and the link | Every run. The same comment is updated |
-| Public page: `https://sbqeng.github.io/test-reports/pull-28/` for a pull request, `https://sbqeng.github.io/test-reports/master/` for `master` | Every run. The newest 20 pull requests are kept |
+| Comment on the pull request, with the counts and the failed tests | Every run. The same comment is updated |
 | Email with the same text | Every failure, and green runs on `master` |
 
-The page and the email need a setup that only the owner can do. Until then the job skips them, and the comment links to the run on GitHub.
+The email needs two secrets, and without them the job skips it. [Make a Gmail app password](https://myaccount.google.com/apppasswords) (it needs 2-Step Verification), then [save here](https://github.com/sbqeng/sbqeng.github.io/settings/secrets/actions) the Gmail address as `MAIL_USERNAME` and the app password, without spaces, as `MAIL_PASSWORD`. The email goes from this address to itself.
 
-1. **Page.** [Create a public repository](https://github.com/new?name=test-reports&visibility=public) named `test-reports` with a README. In its Settings, open Pages and choose the branch `main`.
-2. **Token.** [Make a fine-grained token](https://github.com/settings/personal-access-tokens/new) for only `test-reports`, with the permission Contents: Read and write. Save it [here](https://github.com/sbqeng/sbqeng.github.io/settings/secrets/actions) as `REPORTS_TOKEN`. It expires, and the comment then links to the run again until there is a new one.
-3. **Email.** [Make a Gmail app password](https://myaccount.google.com/apppasswords) (it needs 2-Step Verification). In the same place save the Gmail address as `MAIL_USERNAME` and the app password, without spaces, as `MAIL_PASSWORD`. The email goes from this address to itself.
-
-To see a report on your own computer: `CI=1 npm run test:unit`, then `npm run report` and `npx allure open`.
+To see a report on your own computer: `CI=1 npm run test:unit`, then `npm run report`, and open `allure-report/index.html`.
 
 Every pull request runs all of it on GitHub, plus the automatic code review. Carousel timing uses a fake clock, so tests are fast and never flaky from waiting.
 
