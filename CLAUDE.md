@@ -27,6 +27,7 @@ Sections, in page order: `mission`, `blog`, `accomplishments`, `resume`, `recomm
 | `tests/support/` | The shared `test` (adds `home` and the "no JavaScript errors" rule), HTML helpers for API tests, the reader of the post files, and the GitHub-Pages-like test server |
 | `assets/readme/`, `scripts/readme_art.py` | The pictures in README.md and the script that draws them. Never edit an SVG by hand: run `python3 scripts/readme_art.py` (it reads the real test counts and the README roadmap), then `python3 scripts/readme_art.py --check` to see if numbers typed in the README text are stale |
 | `.claude/skills/` | Step-by-step guides that Claude Code loads when they fit: `write-post` (blog posts), `share-post` (LinkedIn, X, Threads and dev.to texts, accounts and times) and `write-tests` (adding, running and fixing tests). `.claude/settings.json` turns on Anthropic's Skill Creator plugin, for testing and improving them |
+| `.github/workflows/share-on-dev.yml`, `scripts/share-on-dev.ts` | Publish a new post on dev.to by themselves after it is merged. Merging a post therefore publishes it in two places |
 | `server.py`, `templates/` | Flask helper for local development: serves the built site (`npm run build` first) and answers unknown addresses with `404.html`, like GitHub Pages (see README). Its tests are in `tests/flask_server` (`python -m unittest discover tests/flask_server`). `templates/sviatoslav.html` is a plain example page |
 
 ## How addresses work (important)

@@ -11,7 +11,7 @@ permalink: /posts/:title/
 future: true
 
 # Notes, tools and test reports for people working on the code, not pages of the website.
-exclude: [README.md, CLAUDE.md, Gemfile, Gemfile.lock, node_modules, vendor, package.json, package-lock.json, tests, test-results, playwright-report]
+exclude: [README.md, CLAUDE.md, Gemfile, Gemfile.lock, node_modules, vendor, scripts, package.json, package-lock.json, tests, test-results, playwright-report]
 
 plugins:
   - jekyll-feed      # /feed.xml for RSS readers
