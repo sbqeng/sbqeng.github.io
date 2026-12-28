@@ -1,45 +1,85 @@
 /** The "Back to top" button: when it is there, what it does and that it stays clear of the sidebar. */
-import { test, expect } from '../support/site';
-import { PHONE, SECTIONS_WITH_TOP_BUTTON, TOP_BUTTON_NAME, TOP_BUTTON_WINDOWS } from '../data/site-facts';
+import { test } from '../support/site';
+import { readTestData } from '../support/test-data';
+import { PHONE } from '../data/site-facts';
+import type { TopButtonData } from '../data/types';
 
-test('is hidden at the top of the page', async ({ home }) => {
-  await home.open();
-  await expect(home.topButton.button).toBeHidden();
+const { name, sections, windows } = readTestData<TopButtonData>('top-button');
+
+/** There is nowhere to go up to, so the button would only be in the way. */
+test('is hidden at the top of the page', async ({ siteActions, topButtonActions }) => {
+  await test.step('Open the website', async () => {
+    await siteActions.openHomePage();
+  });
+
+  await test.step('There is no button', async () => {
+    await topButtonActions.checkHidden();
+  });
 });
 
-for (const id of SECTIONS_WITH_TOP_BUTTON) {
-  test(`takes the visitor from "${id}" back to the top and the plain address`, async ({ home, page }) => {
-    await home.open(`/${id}`);
-    await expect(home.menu.link(id)).toHaveClass(/active/);
-    await home.topButton.button.click();
-    await expect.poll(() => home.scrolledDown()).toBe(0);
-    await expect(home.topButton.button).toBeHidden();
-    await expect(home.menu.link('mission')).toHaveClass(/active/);
-    expect(new URL(page.url()).pathname).toBe('/');
+/** The address must change too, or a reload would jump back down to the section. */
+for (const section of sections) {
+  test(`takes the visitor from "${section}" back to the top and the plain address`, async ({ siteActions, topButtonActions }) => {
+    await test.step('Open a section far down the page', async () => {
+      await siteActions.openSection(section);
+      await siteActions.checkHighlightedSection(section);
+    });
+
+    await test.step('Press the button', async () => {
+      await topButtonActions.press();
+    });
+
+    await test.step('The visitor is at the top, where the button is gone', async () => {
+      await siteActions.checkAtTop();
+      await topButtonActions.checkHidden();
+    });
+
+    await test.step('The menu and the address show the start of the page', async () => {
+      await siteActions.checkHighlightedSection('mission');
+      await siteActions.checkAddress('/');
+    });
   });
 }
 
-test('works with the keyboard and has a name for screen readers', async ({ home }) => {
-  await home.open('/resume');
-  await expect(home.topButton.button).toHaveAccessibleName(TOP_BUTTON_NAME);
-  await home.topButton.button.press('Enter');
-  await expect.poll(() => home.scrolledDown()).toBe(0);
+/** Some visitors do not see the arrow or do not use a mouse. */
+test('works with the keyboard and has a name for screen readers', async ({ siteActions, topButtonActions }) => {
+  await test.step('Open a section far down the page', async () => {
+    await siteActions.openSection('resume');
+  });
+
+  await test.step('The button has a name', async () => {
+    await topButtonActions.checkName(name);
+  });
+
+  await test.step('Pressing Enter on it leads to the top', async () => {
+    await topButtonActions.pressWithKeyboard();
+    await siteActions.checkAtTop();
+  });
 });
 
-test('works on a phone', async ({ home, page }) => {
-  await page.setViewportSize(PHONE);
-  await home.open('/recommendations');
-  await home.topButton.button.click();
-  await expect.poll(() => home.scrolledDown()).toBe(0);
+/** A phone has the longest way back to the top. */
+test('works on a phone', async ({ siteActions, topButtonActions }) => {
+  await test.step('Open the last section on a phone', async () => {
+    await siteActions.resizeWindow(PHONE.width, PHONE.height);
+    await siteActions.openSection('recommendations');
+  });
+
+  await test.step('The button leads to the top', async () => {
+    await topButtonActions.press();
+    await siteActions.checkAtTop();
+  });
 });
 
-for (const [width, height] of TOP_BUTTON_WINDOWS) {
-  test(`stays beside the sidebar, not on it, in a ${width}px wide window`, async ({ home, page }) => {
-    await page.setViewportSize({ width, height });
-    await home.open('/resume');
-    await expect(home.topButton.button).toBeVisible();
-    const button = (await home.topButton.button.boundingBox())!;
-    const sidebar = (await home.menu.sidebar.boundingBox())!;
-    expect(button.x + button.width).toBeLessThan(sidebar.x);
+/** The sidebar gets wider with the window, and the button must never cover it. */
+for (const { width, height } of windows) {
+  test(`stays beside the sidebar, not on it, in a ${width}px wide window`, async ({ siteActions, topButtonActions }) => {
+    await test.step('Open a section in a window of this size', async () => {
+      await siteActions.resizeWindow(width, height);
+      await siteActions.openSection('resume');
+    });
+
+    await test.step('The button is beside the sidebar', async () => {
+      await topButtonActions.checkBesideSidebar();
+    });
   });
 }

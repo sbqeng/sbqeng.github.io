@@ -1,0 +1,16 @@
+# The round "Back to top" button of the home page.
+
+# What a screen reader calls it.
+name: Back to top
+
+# Sections far enough down to need the button.
+sections:
+  - accomplishments
+  - resume
+  - recommendations
+
+# One window for every width of the sidebar.
+windows:
+  - { width: 1100, height: 700 }
+  - { width: 1440, height: 780 }
+  - { width: 1920, height: 1000 }

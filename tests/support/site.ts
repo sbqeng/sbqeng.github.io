@@ -12,6 +12,7 @@ import { MissionActions } from '../actions/MissionActions';
 import { ResumeActions } from '../actions/ResumeActions';
 import { SiteActions } from '../actions/SiteActions';
 import { ThemeActions } from '../actions/ThemeActions';
+import { TopButtonActions } from '../actions/TopButtonActions';
 import { VisualActions } from '../actions/VisualActions';
 
 export { expect };
@@ -24,6 +25,7 @@ interface SiteFixtures {
   missionActions: MissionActions;
   resumeActions: ResumeActions;
   themeActions: ThemeActions;
+  topButtonActions: TopButtonActions;
   visualActions: VisualActions;
 }
 
@@ -35,6 +37,7 @@ export const test = base.extend<SiteFixtures>({
   missionActions: async ({ home }, use) => { await use(new MissionActions(home)); },
   resumeActions: async ({ home }, use) => { await use(new ResumeActions(home)); },
   themeActions: async ({ home }, use) => { await use(new ThemeActions(home)); },
+  topButtonActions: async ({ home }, use) => { await use(new TopButtonActions(home)); },
   visualActions: async ({ home }, use) => { await use(new VisualActions(home)); },
 
   pageErrors: [

@@ -51,11 +51,6 @@ export const HOME_PAGE_FOR_GOOGLE = {
   ownerCode: 'QdkQHQuk3U5LYS8hKgcpKN3AucAUJxQ_fcKr776s-0I',
 };
 
-/** The "Back to top" button: sections far enough down to need it, and one window for every width of the sidebar. */
-export const TOP_BUTTON_NAME = 'Back to top';
-export const SECTIONS_WITH_TOP_BUTTON = ['accomplishments', 'resume', 'recommendations'];
-export const TOP_BUTTON_WINDOWS: Array<[number, number]> = [[1100, 700], [1440, 780], [1920, 1000]];
-
 export const CONTACT_LINKS = [
   'https://linkedin.com/in/sviatoslavbordovskyi',
   'mailto:sbordovski@gmail.com',
