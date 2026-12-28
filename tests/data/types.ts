@@ -9,6 +9,17 @@ export interface ResumeData {
   forbiddenClaims: string[];
 }
 
+/** mission.yaml */
+export interface MissionData {
+  paragraph: string;
+  phrases: string[];
+  achievementsPerPhrase: number;
+  example: { phrase: string; achievement: string };
+  oldLine: string[];
+  smallPrint: string[];
+  bugReportLink: string;
+}
+
 /** theme.yaml */
 export interface ThemeData {
   brokenSavedValues: string[];
