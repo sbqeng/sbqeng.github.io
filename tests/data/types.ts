@@ -8,3 +8,8 @@ export interface ResumeData {
   pdfPath: string;
   forbiddenClaims: string[];
 }
+
+/** theme.yaml */
+export interface ThemeData {
+  brokenSavedValues: string[];
+}

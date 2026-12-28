@@ -9,4 +9,9 @@ export class SiteActions {
   async openHomePage(): Promise<void> {
     await this.home.open();
   }
+
+  @step('Reload the page')
+  async reloadPage(): Promise<void> {
+    await this.home.page.reload();
+  }
 }

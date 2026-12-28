@@ -1,70 +1,133 @@
 /** Light and dark theme: light by default, the choice is remembered, both switches work. */
-import { test, expect } from '../support/site';
+import { test } from '../support/site';
+import { readTestData } from '../support/test-data';
 import { PHONE } from '../data/site-facts';
+import type { ThemeData } from '../data/types';
 
-/** Values that could end up in the browser's storage and must never break the page. */
-const BROKEN_SAVED_VALUES = ['<script>', '', 'DARK', 'null', 'light dark'];
+const { brokenSavedValues } = readTestData<ThemeData>('theme');
 
-test('light is the default', async ({ home }) => {
-  await home.open();
-  expect(await home.theme.isDark()).toBe(false);
-  await expect(home.theme.button('light')).toHaveAttribute('aria-pressed', 'true');
+/** The owner wants every visitor to meet the light version first. */
+test('light is the default', async ({ siteActions, themeActions }) => {
+  await test.step('A visitor comes for the first time', async () => {
+    await siteActions.openHomePage();
+  });
+
+  await test.step('The page is light and the switch says so', async () => {
+    await themeActions.checkTheme('light');
+    await themeActions.checkPressedButton('light');
+  });
 });
 
 test.describe('a visitor whose computer is set to dark mode', () => {
   test.use({ colorScheme: 'dark' });
-  test('still gets light first (the site does not follow the computer setting)', async ({ home }) => {
-    await home.open();
-    expect(await home.theme.isDark()).toBe(false);
+
+  /** The computer setting must not win over the owner's choice. */
+  test('still gets light first (the site does not follow the computer setting)', async ({ siteActions, themeActions }) => {
+    await test.step('A visitor comes for the first time', async () => {
+      await siteActions.openHomePage();
+    });
+
+    await test.step('The page is light', async () => {
+      await themeActions.checkTheme('light');
+    });
   });
 });
 
-test('dark is remembered after reload, and switching back is remembered too', async ({ home, page }) => {
-  await home.open();
-  await home.theme.choose('dark');
-  expect(await home.theme.isDark()).toBe(true);
-  await page.reload();
-  expect(await home.theme.isDark()).toBe(true);
-  await home.theme.choose('light');
-  await page.reload();
-  expect(await home.theme.isDark()).toBe(false);
+/** Choosing again on every visit would be annoying. */
+test('dark is remembered after reload, and switching back is remembered too', async ({ siteActions, themeActions }) => {
+  await test.step('A visitor chooses dark', async () => {
+    await siteActions.openHomePage();
+    await themeActions.choose('dark');
+    await themeActions.checkTheme('dark');
+  });
+
+  await test.step('Dark is still there after a reload', async () => {
+    await siteActions.reloadPage();
+    await themeActions.checkTheme('dark');
+  });
+
+  await test.step('The visitor goes back to light', async () => {
+    await themeActions.choose('light');
+  });
+
+  await test.step('Light is still there after a reload', async () => {
+    await siteActions.reloadPage();
+    await themeActions.checkTheme('light');
+  });
 });
 
-test('the right switch button shows as pressed', async ({ home }) => {
-  await home.open();
-  await home.theme.choose('dark');
-  await expect(home.theme.button('dark')).toHaveAttribute('aria-pressed', 'true');
-  await expect(home.theme.button('light')).toHaveAttribute('aria-pressed', 'false');
+/** The switch must show the truth, also to screen readers. */
+test('the right switch button shows as pressed', async ({ siteActions, themeActions }) => {
+  await test.step('A visitor chooses dark', async () => {
+    await siteActions.openHomePage();
+    await themeActions.choose('dark');
+  });
+
+  await test.step('Only the dark button is pressed', async () => {
+    await themeActions.checkPressedButton('dark');
+  });
 });
 
-for (const saved of BROKEN_SAVED_VALUES) {
-  test(`a broken saved value (${JSON.stringify(saved)}) falls back to light`, async ({ home, page }) => {
-    await page.addInitScript((value) => localStorage.setItem('theme', value), saved);
-    await home.open();
-    expect(await home.theme.isDark()).toBe(false);
+/** Other programs and old versions can leave anything in the storage. */
+for (const saved of brokenSavedValues) {
+  test(`a broken saved value ("${saved}") falls back to light`, async ({ siteActions, themeActions }) => {
+    await test.step('The browser has a broken saved theme', async () => {
+      await themeActions.saveInStorage(saved);
+    });
+
+    await test.step('The visitor opens the website', async () => {
+      await siteActions.openHomePage();
+    });
+
+    await test.step('The page is light', async () => {
+      await themeActions.checkTheme('light');
+    });
   });
 }
 
-test('the page colours really change', async ({ home }) => {
-  await home.open();
-  const light = await home.theme.backgroundColour();
-  await home.theme.choose('dark');
-  await expect.poll(() => home.theme.backgroundColour()).not.toBe(light);
+/** A switch that changes only its own look would be useless. */
+test('the page colours really change', async ({ siteActions, themeActions }) => {
+  await test.step('A visitor comes for the first time', async () => {
+    await siteActions.openHomePage();
+  });
+
+  await test.step('The background gets another colour with dark', async () => {
+    await themeActions.chooseAndCheckNewBackground('dark');
+  });
 });
 
-test('choosing the theme that is already active changes nothing', async ({ home }) => {
-  await home.open();
-  await home.theme.choose('light');
-  expect(await home.theme.isDark()).toBe(false);
+/** A second click is not a wish for the opposite. */
+test('choosing the theme that is already active changes nothing', async ({ siteActions, themeActions }) => {
+  await test.step('A visitor comes for the first time', async () => {
+    await siteActions.openHomePage();
+  });
+
+  await test.step('The visitor chooses light, which is already on', async () => {
+    await themeActions.choose('light');
+  });
+
+  await test.step('The page is still light', async () => {
+    await themeActions.checkTheme('light');
+  });
 });
 
 test.describe('on a phone', () => {
   test.use({ viewport: PHONE });
-  test('the top bar has its own theme button that switches both ways', async ({ home }) => {
-    await home.open();
-    await home.theme.topBarIcon.click();
-    expect(await home.theme.isDark()).toBe(true);
-    await home.theme.topBarIcon.click();
-    expect(await home.theme.isDark()).toBe(false);
+
+  /** The side menu with the usual switch is hidden on a phone. */
+  test('the top bar has its own theme button that switches both ways', async ({ siteActions, themeActions }) => {
+    await test.step('A visitor comes for the first time', async () => {
+      await siteActions.openHomePage();
+    });
+
+    await test.step('The first press makes the page dark', async () => {
+      await themeActions.pressTopBarButton();
+      await themeActions.checkTheme('dark');
+    });
+
+    await test.step('The second press makes it light again', async () => {
+      await themeActions.pressTopBarButton();
+      await themeActions.checkTheme('light');
+    });
   });
 });
