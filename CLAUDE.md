@@ -22,6 +22,7 @@ Sections, in page order: `mission`, `blog`, `accomplishments`, `resume`, `recomm
 | `static/assets/js/rotator.js` | The one auto-rotation helper used by every carousel |
 | `static/assets/js/` others | `main.js` (template + menu scrolling), `addons.js` (address handling), `theme.js`, `mission.js`, `recommendations.js`, `resume.js`, `top-button.js` ("Back to top") |
 | `tests/unit`, `tests/ui`, `tests/api`, `tests/flask_server` | Vitest unit tests, Playwright browser tests, Playwright HTTP tests, Python tests for `server.py` |
+| `tests/visual/`, `.github/workflows/new-pictures.yml` | Visual tests with their saved pictures, and the workflow that takes new ones |
 | `tests/pages/` | Page objects: `HomePage` plus one small component per part of the page (menu, hero, mission, ...) and the shared `carousels.ts` |
 | `tests/data/` | What the tests expect (`site-facts.ts`) and the web addresses they try (`addresses.ts`) |
 | `tests/support/` | The shared `test` (adds `home` and the "no JavaScript errors" rule), HTML helpers for API tests, the reader of the post files, and the GitHub-Pages-like test server |
@@ -48,7 +49,7 @@ npm run test:ui                   # browser tests only (starts the local server 
 npm run test:api                  # HTTP tests only
 npm run test:e2e                  # UI + API together
 npm run test:visual               # compare every section with its saved picture
-npm run test:visual:update        # save new pictures after a change of the look
+npm run test:visual:update        # take new pictures on this computer, to compare before and after (do not commit them)
 CHECK_EXTERNAL=1 npm run test:api # also checks that outside links answer
 ```
 
@@ -98,7 +99,7 @@ Apply these in a practical way, not as a ceremony:
 - Every file in `_posts/` is tested by itself (`tests/support/posts.ts` reads the folder): a new post needs no new test.
 - No test depends on another test. No test depends on outside websites unless it is gated by `CHECK_EXTERNAL=1`.
 - Do not skip or loosen a test to get green: fix the cause.
-- Visual tests (`tests/ui/visual.spec.ts`) compare with the pictures in `tests/ui/pictures`. Take and compare them on Linux only: macOS and Windows draw letters differently. Save new ones only when the look changed on purpose: look at every changed picture first and name the change in the pull request.
+- Visual tests (`tests/visual`) compare with the pictures in `tests/visual/pictures`. Only GitHub takes the saved ones (label `new pictures` on the pull request), never commit pictures from your own computer. Use the label only when the look changed on purpose: look at every changed picture and name the change in the pull request.
 
 ## Working agreements
 

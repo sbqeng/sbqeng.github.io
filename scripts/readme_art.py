@@ -25,7 +25,7 @@ AREAS = [("addresses and menu", ["ui/routing", "ui/navigation", "api/pages"], "#
          ("layout and theme", ["ui/layout", "ui/theme", "ui/top-button"], "#8250df"),
          ("content and accessibility", ["ui/content", "ui/accessibility"], "#0f9d9a"),
          ("blog", ["ui/blog", "api/blog"], "#bf3989"),
-         ("visual look", ["ui/visual"], "#bf8700")]
+         ("visual look", ["visual/sections"], "#bf8700")]
 # The boxes under the banner: file name, title, text, width of the text, fill, accent colour, icon.
 CARDS = [("card-portfolio.svg", "Portfolio", "What I build, what colleagues say", 224, "#effaf6", "#1f9d86",
           '<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>'),
@@ -98,7 +98,7 @@ def read_facts() -> Facts:
     roadmap = text[text.index("## 🗺 Roadmap"):text.index("## 📈 Status")]
     done = roadmap.count("- [x]")
     return Facts(unit=unit,
-                 ui=sum(n for name, n in per_file.items() if name.startswith("ui/")),
+                 ui=sum(n for name, n in per_file.items() if name.startswith(("ui/", "visual/"))),
                  api=sum(n for name, n in per_file.items() if name.startswith("api/")),
                  python=python, per_file=per_file, roadmap_done=done, roadmap_total=done + roadmap.count("- [ ]"))
 

@@ -324,7 +324,7 @@ npm run test:e2e                   # UI + API tests (starts its own local server
 npm run test:ui                    # only UI tests
 npm run test:api                   # only API tests
 npm run test:visual                # only the picture comparison
-npm run test:visual:update         # save new pictures after a change of the look
+npm run test:visual:update         # take new pictures on this computer (do not commit them)
 BASE_URL=https://sbqeng.github.io npm run test:e2e   # the same UI and API tests against the live site
 CHECK_EXTERNAL=1 npm run test:api  # also check that outside links answer
 ```
@@ -336,10 +336,12 @@ CHECK_EXTERNAL=1 npm run test:api  # also check that outside links answer
 | API | Playwright request client | 87 (1 gated by `CHECK_EXTERNAL=1`) | HTTP answers, files, link hygiene |
 | Local server | Python unittest | 6 | The Flask helper serves files and the 404 page like GitHub Pages |
 
-**Visual tests** compare each section with its saved picture in `tests/ui/pictures`. They use Playwright's own screenshot comparison, so there is no account and no cost.
-When one fails, `test-results/` holds the saved picture, the new one and the difference in red (on GitHub, download `playwright-report` from the failed run).
-If the change is a mistake, fix it. If it is on purpose, run `npm run test:visual:update` and commit the new pictures: the pull request then shows old and new side by side.
-Take and compare pictures on Linux, like GitHub does: macOS and Windows draw letters and emoji differently, so these tests fail there without a real change.
+**Visual tests** compare each section with its saved picture in `tests/visual/pictures`. They use Playwright's own screenshot comparison, so there is no account and no cost.
+
+1. When one fails on a pull request, download `playwright-report` from the failed run and open `visual/index.html`: it shows the saved picture, the new one and the difference.
+2. A mistake? Fix it. A change on purpose? Add the label `new pictures` to the pull request. GitHub takes the new pictures and commits them, and the pull request shows old and new side by side.
+
+Every computer draws letters a little differently, so only GitHub's pictures are saved. To compare on your own computer, run `npm run test:visual:update` before your change and `npm run test:visual` after it, and do not commit those pictures.
 
 Every pull request runs all of it on GitHub, plus the automatic code review. Carousel timing uses a fake clock, so tests are fast and never flaky from waiting.
 
@@ -362,7 +364,7 @@ There is no line-coverage percentage because the site is plain browser scripts. 
 | **Back to top** | Hidden at the top, works from three sections, keyboard, phone, clear of the sidebar at every sidebar width | The scroll animation itself |
 | **Theme** | Light default even on a dark computer, remembered after reload, bad saved value, both switches, phone button | Colour contrast of every text and background pair |
 | **Layout** | Sidebar without a scrollbar (windows 600 px tall and up), no sideways scroll at nine widths, space under every section on a phone, sidebar or top bar by size | Very small windows (under 600 px tall), print layout |
-| **Visual look** | Every section and a blog post match their saved pictures on a phone (light and dark), a tablet and a desktop | Dark theme on a desktop, the cards of real posts |
+| **Visual look** | Every section and a blog post match their saved pictures on a phone (light and dark), a tablet and a desktop | Dark theme on a desktop, the cards of real posts, emoji |
 | **Content rules** | Name spelling, no phone number, no stock banner, contact links | Spelling and grammar of the whole text |
 | **Accessibility** | Alt text, names for buttons and links, keyboard menu, page language | A full audit (screen reader runs, contrast) |
 | **Files, links and sitemap** | Sitemap lists every page and post, robots.txt points to it, the home page has a title, a description and the owner code for Google. Every file the page uses exists with the right type, PDF is a PDF, anchors point somewhere, https only, `rel="noopener"`, old names are gone | Outside links answering (only with `CHECK_EXTERNAL=1`, not in CI) |

@@ -3,3 +3,5 @@
 #titleBar, .top-button { visibility: hidden !important; }
 /* A new blog post must not break the pictures. */
 .blog-cards { display: none !important; }
+/* Emoji come from the computer's own font, so they look different after every update of it. */
+.ach .e, .res-ic { color: transparent !important; }

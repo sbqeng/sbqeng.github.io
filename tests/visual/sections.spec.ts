@@ -1,16 +1,17 @@
 /**
- * Visual tests: each part of the site must look like its saved picture in tests/ui/pictures.
- * Changed the look on purpose? Run `npm run test:visual:update`, look at the new pictures and commit them.
+ * Visual tests: each part of the site must look like its saved picture in tests/visual/pictures.
+ * GitHub takes and compares the pictures, because every computer draws letters a little differently.
+ * Changed the look on purpose? Add the label "new pictures" to the pull request.
  */
 import { test, expect, SECTION_IDS } from '../support/site';
 import { PICTURE_SCREENS } from '../data/site-facts';
 import { SAMPLE_POST_ADDRESS } from '../data/addresses';
 
-/** Two computers never smooth the edges of letters in exactly the same way, so a few pixels may differ. */
-const MAX_DIFFERENT_PIXELS = 100;
-const HIDE_WHAT_MOVES = 'tests/ui/visual.css';
+/** An arrow button that moves changes 60 pixels or more. The same page drawn twice can differ by about 40, in the edges of big letters. */
+const TOLERANCE = { threshold: 0.1, maxDiffPixels: 50 };
+const HIDE_WHAT_DIFFERS = 'tests/visual/hide.css';
 
-// Without this, every computer adjusts the shapes of letters to its own settings and no two pictures match.
+// Letters keep their own shapes, instead of being adjusted to the settings of the computer.
 test.use({ launchOptions: { args: ['--font-render-hinting=none'] } });
 
 for (const { name, width, height, theme } of PICTURE_SCREENS) {
@@ -27,7 +28,7 @@ for (const { name, width, height, theme } of PICTURE_SCREENS) {
         await home.open();
         await home.waitUntilDrawn();
         await expect(home.section(sectionId)).toHaveScreenshot(`${name}-${sectionId}.png`, {
-          maxDiffPixels: MAX_DIFFERENT_PIXELS, stylePath: HIDE_WHAT_MOVES,
+          ...TOLERANCE, stylePath: HIDE_WHAT_DIFFERS,
         });
       });
     }
@@ -35,7 +36,7 @@ for (const { name, width, height, theme } of PICTURE_SCREENS) {
     test('a blog post, with the menu and the footer', async ({ home, page }) => {
       await home.open(SAMPLE_POST_ADDRESS);
       await home.waitUntilDrawn();
-      await expect(page).toHaveScreenshot(`${name}-post.png`, { fullPage: true, maxDiffPixels: MAX_DIFFERENT_PIXELS });
+      await expect(page).toHaveScreenshot(`${name}-post.png`, { fullPage: true, ...TOLERANCE });
     });
   });
 }
