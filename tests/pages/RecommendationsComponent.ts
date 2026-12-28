@@ -41,6 +41,12 @@ export class RecommendationsComponent {
       (imgs as HTMLImageElement[]).filter((i) => !i.complete || i.naturalWidth === 0).map((i) => i.getAttribute('src')));
   }
 
+  /** Empty space between the two arrows, in pixels. */
+  async gapBetweenArrows(): Promise<number> {
+    const [previous, next] = await Promise.all([this.previousArrow.boundingBox(), this.nextArrow.boundingBox()]);
+    return next!.x - (previous!.x + previous!.width);
+  }
+
   /** How far an arrow icon is from the centre of its circle, in pixels (x, y). */
   async arrowOffset(arrow: Locator): Promise<[number, number]> {
     return arrow.evaluate((button) => {

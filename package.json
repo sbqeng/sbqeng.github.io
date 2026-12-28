@@ -7,8 +7,10 @@
     "serve": "npm run build && tsx tests/support/ghpages-server.ts",
     "test": "npm run test:unit && npm run test:e2e",
     "test:unit": "vitest run",
-    "test:e2e": "playwright test --trace off",
+    "test:e2e": "playwright test --project=ui --project=api --trace off",
     "test:ui": "playwright test --project=ui --trace off",
+    "test:visual": "playwright test --project=visual --trace off",
+    "test:visual:update": "playwright test --project=visual --trace off --update-snapshots",
     "test:api": "playwright test --project=api --trace off"
   },
   "devDependencies": {

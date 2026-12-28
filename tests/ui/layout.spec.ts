@@ -1,10 +1,12 @@
 /** Page layout: sidebar (fits windows 600px tall and up), banner shape, and no sideways scrolling at common sizes. */
 import { test, expect } from '../support/site';
-import { SIDEBAR_WINDOW_HEIGHTS, BANNER_WINDOWS, SCREEN_WIDTHS, TABLET } from '../data/site-facts';
+import { SECTION_IDS } from '../support/sections';
+import { SIDEBAR_WINDOW_HEIGHTS, BANNER_WINDOWS, SCREEN_WIDTHS, PHONE, TABLET } from '../data/site-facts';
 
 const MIN_BANNER_HEIGHT = 430;
 const MAX_BANNER_WIDTH_TO_HEIGHT = 2.6; // wider than this looks flat
 const MIN_GAP_BETWEEN_SWITCH_AND_PHOTO = 8;
+const MIN_SPACE_BELOW_SECTION = 24;
 
 test.describe('sidebar', () => {
   for (const height of SIDEBAR_WINDOW_HEIGHTS) {
@@ -61,6 +63,16 @@ test.describe('no sideways scrolling', () => {
       await home.open();
       const overflows = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth);
       expect(overflows).toBe(false);
+    });
+  }
+});
+
+test.describe('space under each section on a phone', () => {
+  for (const sectionId of SECTION_IDS) {
+    test(`${sectionId} does not touch what comes after it`, async ({ home, page }) => {
+      await page.setViewportSize(PHONE);
+      await home.open();
+      expect(await home.spaceBelowContent(sectionId)).toBeGreaterThanOrEqual(MIN_SPACE_BELOW_SECTION);
     });
   }
 });

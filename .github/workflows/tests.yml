@@ -1,6 +1,7 @@
 name: Tests
 on:
   pull_request:
+  workflow_dispatch:   # new-pictures.yml starts the tests this way
   push:
     branches: [master]
 jobs:
@@ -27,6 +28,11 @@ jobs:
       - run: npm run test:unit
       - name: UI tests (browser)
         run: npm run test:ui
+      - name: Visual tests (pictures)
+        if: success() || failure()   # also show what the look is like when another test fails
+        run: npm run test:visual
+        env:
+          PLAYWRIGHT_HTML_OUTPUT_DIR: playwright-report/visual
       - name: API tests (HTTP)
         run: npm run test:api
       - uses: actions/upload-artifact@v4
