@@ -18,7 +18,8 @@ concurrency:
 jobs:
   review:
     # Secrets are not shared with pull requests from forks, so only review branches of this repository.
-    if: github.event.pull_request.head.repo.full_name == github.repository && !github.event.pull_request.draft
+    # A commit from new-pictures.yml holds only pictures, so there is no code to review.
+    if: github.event.pull_request.head.repo.full_name == github.repository && !github.event.pull_request.draft && github.actor != 'github-actions[bot]'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:
