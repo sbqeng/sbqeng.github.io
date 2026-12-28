@@ -3,7 +3,7 @@
 [<img src="assets/readme/banner.svg" alt="Sviatoslav Bordovskyi: personal website and blog" width="880">](https://sbqeng.github.io/)
 
 [<img src="assets/readme/badge-live.svg" alt="live: sbqeng.github.io">](https://sbqeng.github.io/)
-[<img src="assets/readme/badge-tests.svg" alt="tests: 385 checks">](https://github.com/sbqeng/sbqeng.github.io/actions/workflows/tests.yml)
+[<img src="assets/readme/badge-tests.svg" alt="tests: 396 checks">](https://github.com/sbqeng/sbqeng.github.io/actions/workflows/tests.yml)
 [<img src="assets/readme/badge-review.svg" alt="code review: every pull request">](https://github.com/sbqeng/sbqeng.github.io/actions/workflows/code-review.yml)
 [<img src="assets/readme/badge-hosting.svg" alt="hosted on GitHub Pages">](https://pages.github.com/)
 
@@ -48,7 +48,7 @@
 | | Area | Tests | Strength | Biggest gap |
 | --- | --- | ---: | --- | --- |
 | 🟢 | Addresses and menu | 68 | Strong | Live-site run is by hand (`BASE_URL=...`), not in CI |
-| 🟢 | Page sections and carousels | 64 | Strong | Touch swipe, the typing animation |
+| 🟢 | Page sections and carousels | 75 | Strong | Touch swipe, the typing animation |
 | 🟢 | Files, links and sitemap | 55 | Solid | Outside links answer only on demand (`CHECK_EXTERNAL=1`) |
 | 🟡 | Layout and theme | 42 | Good | Windows under 600 px tall, print layout |
 | 🟠 | Content and accessibility | 11 | Basic | A full audit (contrast, screen reader runs) |
@@ -330,7 +330,7 @@ CHECK_EXTERNAL=1 npm run test:api  # also check that outside links answer
 | Kind | Tool | Count (Dec 2026) | What it proves |
 | --- | --- | --- | --- |
 | Unit | Vitest | 112 | Address rules, carousel timing, every post file, the top button and the dev.to text, including broken input |
-| UI | Playwright | 180 | What a visitor sees and does, in a real Chromium |
+| UI | Playwright | 191 | What a visitor sees and does, in a real Chromium |
 | API | Playwright request client | 87 (1 gated by `CHECK_EXTERNAL=1`) | HTTP answers, files, link hygiene |
 | Local server | Python unittest | 6 | The Flask helper serves files and the 404 page like GitHub Pages |
 
@@ -347,7 +347,7 @@ There is no line-coverage percentage because the site is plain browser scripts. 
 | --- | --- | --- |
 | **Section addresses** | All five addresses open on the right section, trailing slash, capital letters, tracking parameters, old `#hash` links, broken or hostile parameters, unknown addresses show 404, reload keeps the section | Behaviour on the real GitHub Pages host (only a look-alike local server is tested) |
 | **Side menu** | Scroll target, one active item, clean address, double click, Resume buttons visible, phone menu opens and closes, heading not hidden under the top bar | Swipe gestures to open the phone menu |
-| **Top banner** | Five cards, dots, click to switch, 10 s rotation, pause on hover and off-screen, reduced motion, "Talk to me" target, square corners, height on wide screens | Visual look (colours, gradients) |
+| **Top banner** | Five cards, the toolboxes on the first two, no cut-off text at any width, dots, click to switch, 10 s rotation, pause on hover and off-screen, reduced motion, "Talk to me" target, square corners, height on wide screens | Visual look (colours, gradients) |
 | **Mission** | Paragraph word for word, five phrases with four different badges each, rotation and pause, keyboard use | Emoji rendering on every operating system |
 | **Recommendations** | 20 quotes, photos load, arrows centred, dots, keyboard, wrap-around, 8 s rotation and pauses, reduced motion | Touch swipe, the stack of small photos in the header |
 | **Online Resume** | Three cards, one open at a time, keyboard, title and badges, buttons and their targets | The typed terminal animation text |

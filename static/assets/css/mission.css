@@ -16,20 +16,25 @@
 .hero-dots button.on:after{content:"";position:absolute;inset:0;background:#ffb84d;transform-origin:left;animation:hero-fill var(--hero-delay,10s) linear forwards}
 .hero.paused .hero-dots button.on:after{animation-play-state:paused}
 @keyframes hero-fill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
-.hero-stack{position:relative;height:300px}
-.hero-card{position:absolute;left:0;right:0;top:0;border-radius:16px;padding:16px 22px;border:1px solid rgba(255,255,255,.18);background:linear-gradient(135deg,rgba(255,255,255,.14),rgba(255,255,255,.06));-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 20px 40px rgba(0,0,0,.3);transition:transform .55s cubic-bezier(.3,.7,.2,1),opacity .55s,top .55s,height .55s;opacity:0;pointer-events:none;overflow:hidden}
+/* All cards share one grid cell, so the stack is always as tall as its longest card: no text is cut off and the page does not jump. */
+.hero-stack{display:grid;align-items:start;padding-top:90px}
+.hero-card{grid-area:1/1;position:relative;min-width:0;min-height:176px;box-sizing:border-box;transform-origin:top;clip-path:inset(0 0 calc(100% - 80px) 0 round 16px);border-radius:16px;padding:16px 22px;border:1px solid rgba(255,255,255,.18);background:linear-gradient(135deg,rgba(255,255,255,.14),rgba(255,255,255,.06));-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 20px 40px rgba(0,0,0,.3);transition:transform .55s cubic-bezier(.3,.7,.2,1),opacity .55s,clip-path .55s;opacity:0;pointer-events:none}
 .hero-card b{display:block;color:#fff;font-size:16px;margin-bottom:4px}
 .hero-card .d{font-size:13px;color:#e4dcf5;display:block;line-height:1.5}
 .hero-card .chips{margin-top:10px}
 .hero-card .chips span{display:inline-block;font-size:12px;font-weight:700;padding:5px 12px;border-radius:2em;border:1px solid rgba(74,202,168,.45);color:#bff3e5;background:rgba(74,202,168,.1);margin:0 6px 6px 0}
-.hero-card .d,.hero-card .chips{opacity:0;transition:opacity .4s}
-.hero-card[data-pos="0"]{top:104px;height:176px;z-index:3;opacity:1;border-color:rgba(255,200,120,.7);background:linear-gradient(135deg,rgba(255,255,255,.22),rgba(255,255,255,.09))}
-.hero-card[data-pos="0"] .d,.hero-card[data-pos="0"] .chips{opacity:1}
-.hero-card[data-pos="1"]{top:58px;height:80px;z-index:2;opacity:.8;transform:scale(.95)}
+.hero-kit{margin:10px 0 0}
+.hero-kit div{display:grid;grid-template-columns:76px 1fr;gap:10px;align-items:baseline;padding:5px 0;border-top:1px solid rgba(255,255,255,.14);line-height:1.45}
+.hero-kit dt{margin:0;font-size:12px;font-weight:700;color:#ffd08a}
+.hero-kit dd{margin:0;padding:0;font-size:13px;color:#fff}
+.hero-card .d,.hero-card .chips,.hero-card .hero-kit{opacity:0;transition:opacity .4s}
+.hero-card[data-pos="0"]{clip-path:inset(-60px);z-index:3;opacity:1;border-color:rgba(255,200,120,.7);background:linear-gradient(135deg,rgba(255,255,255,.22),rgba(255,255,255,.09))}
+.hero-card[data-pos="0"] .d,.hero-card[data-pos="0"] .chips,.hero-card[data-pos="0"] .hero-kit{opacity:1}
+.hero-card[data-pos="1"]{z-index:2;opacity:.8;transform:translateY(-44px) scale(.95)}
 .hero-card[data-pos="1"],.hero-card[data-pos="2"]{pointer-events:auto;cursor:pointer}
-.hero-card[data-pos="2"]{top:14px;height:80px;z-index:1;opacity:.5;transform:scale(.9)}
+.hero-card[data-pos="2"]{z-index:1;opacity:.5;transform:translateY(-86px) scale(.9)}
 @media screen and (max-width:1280px){.hero-in{padding:30px 32px;gap:22px}.hero-heads h1{font-size:2.1em}}
-@media screen and (max-width:736px){.hero-in{grid-template-columns:1fr;padding:26px 22px;min-height:0}.hero-heads h1{font-size:1.8em}.hero-stack{height:310px}.hero-card[data-pos="0"]{height:210px}}
+@media screen and (max-width:736px){.hero-in{grid-template-columns:1fr;padding:26px 22px;min-height:0}.hero-heads h1{font-size:1.8em}}
 @media (prefers-reduced-motion:reduce){.hero-card,.hero-heads h1{transition:none}.hero-dots button.on:after{animation:none;transform:none}}
 
 .mission-line{margin:0 0 .5em;font-family:Fraunces,Georgia,serif;font-weight:600;font-size:2.4em;line-height:1.15;color:var(--t-hl,#2f353a);letter-spacing:0}
