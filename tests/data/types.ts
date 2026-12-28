@@ -25,6 +25,13 @@ export interface ThemeData {
   brokenSavedValues: string[];
 }
 
+/** top-button.yaml */
+export interface TopButtonData {
+  name: string;
+  sections: string[];
+  windows: Array<{ width: number; height: number }>;
+}
+
 /** visual.yaml */
 export interface VisualData {
   screens: Record<string, Screen>;

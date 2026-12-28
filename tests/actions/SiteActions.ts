@@ -1,3 +1,4 @@
+import { expect } from '@playwright/test';
 import type { HomePage } from '../pages/HomePage';
 import { step } from '../support/step';
 
@@ -10,8 +11,33 @@ export class SiteActions {
     await this.home.open();
   }
 
+  @step('Open the address of the section')
+  async openSection(sectionId: string): Promise<void> {
+    await this.home.open(`/${sectionId}`);
+  }
+
+  @step('Make the window this wide and this tall')
+  async resizeWindow(width: number, height: number): Promise<void> {
+    await this.home.page.setViewportSize({ width, height });
+  }
+
   @step('Reload the page')
   async reloadPage(): Promise<void> {
     await this.home.page.reload();
+  }
+
+  @step('Check that the menu highlights')
+  async checkHighlightedSection(sectionId: string): Promise<void> {
+    await expect(this.home.menu.link(sectionId)).toHaveClass(/active/);
+  }
+
+  @step('Check that the page is scrolled to the very top')
+  async checkAtTop(): Promise<void> {
+    await expect.poll(() => this.home.scrolledDown()).toBe(0);
+  }
+
+  @step('Check that the address is')
+  async checkAddress(path: string): Promise<void> {
+    expect(new URL(this.home.page.url()).pathname).toBe(path);
   }
 }

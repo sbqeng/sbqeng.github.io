@@ -30,6 +30,11 @@ export class MenuComponent {
     return this.page.locator('#header');
   }
 
+  /** How far the left side of the sidebar is from the left side of the window, in pixels. */
+  async sidebarLeftEdge(): Promise<number> {
+    return this.sidebar.evaluate((sidebar) => sidebar.getBoundingClientRect().left);
+  }
+
   /** Where every menu link points, in order. */
   async linkTargets(): Promise<Array<string | null>> {
     return this.page.locator('#nav a').evaluateAll((links) => links.map((a) => a.getAttribute('href')));
