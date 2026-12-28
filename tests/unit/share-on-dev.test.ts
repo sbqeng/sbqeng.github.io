@@ -66,10 +66,13 @@ describe('shareOnDev', () => {
     expect(JSON.parse(String(dev.created()[0].options.body)).article.body_markdown).toBe(toDevText(POST, TEXT));
   });
 
-  it('does not publish the same post twice', async () => {
-    const dev = fakeOutside({ articles: [{ canonical_url: originalAddress(POST), url: 'https://dev.to/somebody/old' }] });
-    expect(await shareOnDev(POST, TEXT, KEY, dev.outside)).toBe('https://dev.to/somebody/old');
+  it('updates a post that is already there instead of publishing it twice', async () => {
+    const dev = fakeOutside({ articles: [{ id: 6, canonical_url: `${WEBSITE}/posts/other/` }, { id: 7, canonical_url: originalAddress(POST) }] });
+    await shareOnDev(POST, TEXT, KEY, dev.outside);
     expect(dev.created()).toHaveLength(0);
+    const last = dev.sent.at(-1)!;
+    expect([last.options.method, last.address]).toEqual(['PUT', 'https://dev.to/api/articles/7']);
+    expect(JSON.parse(String(last.options.body)).article.body_markdown).toBe(toDevText(POST, TEXT));
   });
 
   it('waits until the page is online', async () => {

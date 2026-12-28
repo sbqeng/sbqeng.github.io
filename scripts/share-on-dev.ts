@@ -70,16 +70,16 @@ async function askDev(outside: Outside, key: string, address: string, options: R
   return answer.json();
 }
 
-/** Publishes the post once and returns its dev.to address. A second run finds the first article and changes nothing. */
+/** Publishes the post and returns its dev.to address. A post that is already there is updated, never published twice. */
 export async function shareOnDev(post: Post, text: string, key: string, outside: Outside = realOutside): Promise<string> {
   if (!key) throw new Error('The repository secret DEV_TO_API_KEY is missing. The README says how to add it.');
   const original = originalAddress(post);
   await waitUntilLive(original, outside);
-  const mine: Array<{ canonical_url: string; url: string }> = await askDev(outside, key, `${ARTICLES}/me/all?per_page=1000`);
+  const mine: Array<{ id: number; canonical_url: string }> = await askDev(outside, key, `${ARTICLES}/me/all?per_page=1000`);
   const existing = mine.find((article) => article.canonical_url === original);
-  if (existing) return existing.url;
   const article = { title: post.title, body_markdown: toDevText(post, text) };
-  return (await askDev(outside, key, ARTICLES, { method: 'POST', body: JSON.stringify({ article }) })).url;
+  const [address, method] = existing ? [`${ARTICLES}/${existing.id}`, 'PUT'] : [ARTICLES, 'POST'];
+  return (await askDev(outside, key, address, { method, body: JSON.stringify({ article }) })).url;
 }
 
 async function main(): Promise<void> {

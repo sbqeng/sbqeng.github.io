@@ -17,7 +17,7 @@ A resume lists what you did. It does not show how you think, what you are workin
 
 I wanted one address where people could find all of it: what I can do, what I am building, what I think about, and yes, the resume too. Easy to open, easy to walk through.
 
-![A resume shows only what I did. A place of my own shows what I can do, what I build, what I think and what others say, and the resume too](/static/images/posts/resume-or-place.svg)
+![A resume shows only what I did. A place of my own shows what I can do, what I build, what I think and what others say, and the resume too](/static/images/posts/resume-or-place.png)
 
 I did not have that platform. Then I noticed I was already standing on it.
 
@@ -27,7 +27,7 @@ My code lives on GitHub anyway. GitHub can also host a website, for free, right 
 
 I am a solo developer on this project. The meetings are short, and there is no other team to blame. I did not need anything fancy. I took a ready-made template, [Read Only by HTML5 UP](https://html5up.net/read-only), and started changing it.
 
-![The recipe: a free template, my words and jokes, free hosting on GitHub, and the website is live](/static/images/posts/website-recipe.svg)
+![The recipe: a free template, my words and jokes, free hosting on GitHub, and the website is live](/static/images/posts/website-recipe.png)
 
 This is how it looked in 2025:
 

@@ -2,7 +2,7 @@
 #
 # Needs ONE repository secret (Settings > Secrets and variables > Actions):
 #   DEV_TO_API_KEY    made at https://dev.to/settings/extensions
-# To publish an older post: Actions > Share on dev.to > Run workflow, and type its file name.
+# To publish an older post, or send a correction of one that is there: Actions > Share on dev.to > Run workflow, and type its file name.
 name: Share on dev.to
 
 on:
