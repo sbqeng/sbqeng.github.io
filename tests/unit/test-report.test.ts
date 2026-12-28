@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { describe, it, expect } from 'vitest';
-import { COMMENT_MARK, details, headline, readCounts, toComment, toEmail, type Run } from '../../scripts/test-report';
+import { COMMENT_MARK, details, lookOf, readCounts, toComment, toEmail, toHtml, type Run } from '../../scripts/test-report';
 
 const GREEN: Run = { green: true, about: 'master', reportLink: 'https://example.com/report/', runLink: 'https://example.com/run' };
 const RED: Run = { ...GREEN, green: false, about: 'pull request #7' };
@@ -30,17 +30,17 @@ describe('readCounts', () => {
   });
 });
 
-describe('headline', () => {
+describe('lookOf', () => {
   it('says that a green run passed', () => {
-    expect(headline(ALL_PASSED, GREEN)).toBe('Tests passed: master');
+    expect(lookOf(ALL_PASSED, GREEN).headline).toBe('Tests passed: master');
   });
 
   it('says how many tests failed', () => {
-    expect(headline(TWO_FAILED, RED)).toBe('2 failed: pull request #7');
+    expect(lookOf(TWO_FAILED, RED).headline).toBe('2 failed: pull request #7');
   });
 
   it('never calls a run green when it broke outside the tests', () => {
-    expect(headline(NOTHING_RAN, RED)).toBe('The run broke outside the tests: pull request #7');
+    expect(lookOf(NOTHING_RAN, RED).headline).toBe('The run broke outside the tests: pull request #7');
   });
 });
 
@@ -69,8 +69,31 @@ it('the comment starts with the mark that finds it again', () => {
   expect(toComment(ALL_PASSED, GREEN).startsWith(COMMENT_MARK)).toBe(true);
 });
 
-it('the email has its headers, an empty line and then the result', () => {
-  const [headers, body] = toEmail(TWO_FAILED, RED, 'me@example.com').split('\r\n\r\n');
-  expect(headers.split('\r\n')).toEqual(expect.arrayContaining(['To: me@example.com', 'Subject: 2 failed: pull request #7']));
-  expect(body).toContain('- the menu opens');
+describe('toHtml', () => {
+  it('shows a different picture for a green and a red run', () => {
+    expect(toHtml(ALL_PASSED, GREEN)).toContain('/passed.png"');
+    expect(toHtml(TWO_FAILED, RED)).toContain('/failed.png"');
+  });
+
+  it('does not say that a bug was found when the run broke outside the tests', () => {
+    expect(toHtml(NOTHING_RAN, RED)).not.toContain('<img');
+  });
+
+  it('shows the name of a test as text, also when it looks like HTML', () => {
+    const html = toHtml({ ...TWO_FAILED, failed: ['shows <b>bold</b> & more'] }, RED);
+    expect(html).toContain('shows &lt;b&gt;bold&lt;/b&gt; &amp; more');
+  });
+});
+
+it('every picture of the emails exists', () => {
+  const files = [lookOf(ALL_PASSED, GREEN), lookOf(TWO_FAILED, RED)].map(({ picture }) => `assets/email/${picture?.file}`);
+  expect(files.filter((file) => !fs.existsSync(file))).toEqual([]);
+});
+
+it('the email has its headers, then the result as plain text and as HTML', () => {
+  const [headers, ...parts] = toEmail(TWO_FAILED, RED, 'me@example.com').split(/--part(?:--)?\r\n/);
+  const [plain, html] = parts.map((part) => Buffer.from(part.split('\r\n\r\n')[1], 'base64').toString());
+  expect(headers.split('\r\n')).toEqual(expect.arrayContaining(['To: me@example.com', 'Subject: =?UTF-8?B?4p2M?= 2 failed: pull request #7']));
+  expect(plain).toBe(details(TWO_FAILED, RED));
+  expect(html).toBe(toHtml(TWO_FAILED, RED));
 });
