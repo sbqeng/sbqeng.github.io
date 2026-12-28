@@ -2,7 +2,7 @@
 title: I built my own website. No jokes, but jokes included. Here is why you should do the same
 description: A hard year, a free template and a lot of jokes. How I ended up with my own place on the internet.
 icon: laptop-code
-image: /static/images/posts/website-2026.jpg
+image: /static/images/posts/website-today.jpg
 ---
 
 2025 was a hard year. The job market was transforming, and I spent a lot of time watching it and asking myself where the work is going.
@@ -47,7 +47,7 @@ There is a practical side to it. If a joke makes you smile, we will probably enj
 
 That is what made me redo it. At the end of 2026 I went through the site section by section, this time with an AI as my teammate. It drew options, and I picked, mixed and rejected them. More on that in a later post.
 
-![The website today: a dark banner about test automation with service cards](/static/images/posts/website-2026.jpg)
+![The website today: a dark banner about test automation with service cards](/static/images/posts/website-today.jpg)
 
 The desk photo is gone. The banner now says what I can build for you. There is a light theme, and a dark one for people who read at 2 AM and tell everyone they sleep well. There are also twenty recommendations from people I worked with. The template is still under there, and it still does its job.
 
