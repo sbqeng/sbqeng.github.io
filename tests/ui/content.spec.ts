@@ -1,32 +1,57 @@
 /** Content rules the owner asked for: name spelling, no phone number, no leftovers, no stock banner. */
-import { test, expect } from '../support/site';
-import { OWNER, CONTACT_LINKS } from '../data/site-facts';
+import { test } from '../support/site';
+import { readTestData } from '../support/test-data';
+import { OWNER } from '../data/site-facts';
+import type { ContentData } from '../data/types';
 
-test.beforeEach(async ({ home }) => { await home.open(); });
+const { misspelledName, phoneNumber, shortestPageTitle, accomplishmentPictures, contactLinks } = readTestData<ContentData>('content');
 
-test('the name is spelled "Bordovskyi" in all visible text', async ({ home, page }) => {
-  expect(await home.visibleText()).not.toMatch(/Bordovski(?!y)/);
-  await expect(page.locator('#logo')).toHaveText(OWNER.displayName);
+test.beforeEach(async ({ siteActions }) => {
+  await siteActions.openHomePage();
 });
 
-test('no phone number is shown anywhere', async ({ home }) => {
-  expect(await home.visibleText()).not.toMatch(/\+\d{1,3}[\s-]?\(?\d{2,}/);
+/** The owner changed the spelling, and the old one must not come back. */
+test('the name is spelled "Bordovskyi" in all visible text', async ({ contentActions }) => {
+  await test.step('The old spelling is nowhere', async () => {
+    await contentActions.checkTextNeverMatches(misspelledName);
+  });
+
+  await test.step('The sidebar shows the right name', async () => {
+    await contentActions.checkName(OWNER.displayName);
+  });
 });
 
-test('the old stock-photo banner is gone', async ({ page }) => {
-  await expect(page.locator('img[src$="banner.png"]')).toHaveCount(0);
-  await expect(page.locator('#mission .image.main')).toHaveCount(0);
+/** The page is public, and the owner does not want calls from strangers. */
+test('no phone number is shown anywhere', async ({ contentActions }) => {
+  await test.step('Nothing on the page looks like a phone number', async () => {
+    await contentActions.checkTextNeverMatches(phoneNumber);
+  });
 });
 
-test('the page has a title', async ({ page }) => {
-  expect((await page.title()).length).toBeGreaterThan(3);
+/** The service cards took its place. */
+test('the old stock-photo banner is gone', async ({ contentActions }) => {
+  await test.step('The old picture is nowhere', async () => {
+    await contentActions.checkNoOldBanner();
+  });
 });
 
-test('Accomplishments shows its three pictures', async ({ page }) => {
-  await expect(page.locator('#accomplishments img')).toHaveCount(3);
+/** Browser tabs and search results show it. */
+test('the page has a title', async ({ contentActions }) => {
+  await test.step('The title is not empty or cut off', async () => {
+    await contentActions.checkPageTitleLength(shortestPageTitle);
+  });
 });
 
-test('the contact icons link to LinkedIn, e-mail and GitHub, in that order', async ({ page }) => {
-  const targets = await page.locator('#header .icons a').evaluateAll((links) => links.map((a) => a.getAttribute('href')));
-  expect(targets).toEqual(CONTACT_LINKS);
+/** Each accomplishment has one picture. */
+test('Accomplishments shows its three pictures', async ({ contentActions }) => {
+  await test.step('Every picture is there', async () => {
+    await contentActions.checkAccomplishmentPictures(accomplishmentPictures);
+  });
+});
+
+/** This is how recruiters reach the owner. */
+test('the contact icons link to LinkedIn, e-mail and GitHub, in that order', async ({ contentActions }) => {
+  await test.step('Every icon leads to the right place', async () => {
+    await contentActions.checkContactLinks(contactLinks);
+  });
 });

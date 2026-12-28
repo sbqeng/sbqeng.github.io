@@ -1,5 +1,14 @@
 /** The shape of each YAML file in this folder: one interface per file, with the same name. */
 
+/** content.yaml */
+export interface ContentData {
+  misspelledName: string;
+  phoneNumber: string;
+  shortestPageTitle: number;
+  accomplishmentPictures: number;
+  contactLinks: string[];
+}
+
 /** resume.yaml */
 export interface ResumeData {
   title: string;
