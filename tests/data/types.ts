@@ -1,0 +1,24 @@
+/** The shape of each YAML file in this folder: one interface per file, with the same name. */
+
+/** resume.yaml */
+export interface ResumeData {
+  title: string;
+  roles: string[];
+  cards: string[];
+  pdfPath: string;
+  forbiddenClaims: string[];
+}
+
+/** visual.yaml */
+export interface VisualData {
+  screens: Record<string, Screen>;
+  samplePost: string;
+  tolerance: { threshold: number; maxDiffPixels: number };
+}
+
+/** What a visitor looks at the website with. */
+export interface Screen {
+  width: number;
+  height: number;
+  theme: 'light' | 'dark';
+}

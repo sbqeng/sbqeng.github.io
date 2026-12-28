@@ -1,42 +1,51 @@
 /**
- * Visual tests: each part of the site must look like its saved picture in tests/visual/pictures.
+ * Visual tests: each part of the website must look like its saved picture in tests/visual/pictures.
  * GitHub takes and compares the pictures, because every computer draws letters a little differently.
  * Changed the look on purpose? Add the label "new pictures" to the pull request.
  */
-import { test, expect, SECTION_IDS } from '../support/site';
-import { PICTURE_SCREENS } from '../data/site-facts';
-import { SAMPLE_POST_ADDRESS } from '../data/addresses';
+import { test, SECTION_IDS } from '../support/site';
+import { readTestData } from '../support/test-data';
+import type { VisualData } from '../data/types';
 
-/** An arrow button that moves changes 60 pixels or more. The same page drawn twice can differ by about 40, in the edges of big letters. */
-const TOLERANCE = { threshold: 0.1, maxDiffPixels: 20 };
-const HIDE_WHAT_DIFFERS = 'tests/visual/hide.css';
+const { screens } = readTestData<VisualData>('visual');
+const [phone, phoneInDark, tablet, desktop] = Object.keys(screens);
 
-// Letters keep their own shapes, instead of being adjusted to the settings of the computer.
-test.use({ launchOptions: { args: ['--font-render-hinting=none'] } });
-
-for (const { name, width, height, theme } of PICTURE_SCREENS) {
-  test.describe(`looks the same as before: ${name}`, () => {
-    test.beforeEach(async ({ page }) => {
-      await page.setViewportSize({ width, height });
-      // Carousels and the typed terminal text stand still for visitors who ask for less motion.
-      await page.emulateMedia({ reducedMotion: 'reduce' });
-      await page.addInitScript((value) => localStorage.setItem('theme', value), theme);
+/** A change in one place can move or recolour something in another place, and nobody looks at every screen by hand. */
+for (const sectionId of SECTION_IDS) {
+  test(`the ${sectionId} section looks the same as before`, async ({ visualActions }) => {
+    await test.step('On a phone', async () => {
+      await visualActions.compareSection(sectionId, phone);
     });
 
-    for (const sectionId of SECTION_IDS) {
-      test(`${sectionId} section`, async ({ home }) => {
-        await home.open();
-        await home.waitUntilDrawn();
-        await expect(home.section(sectionId)).toHaveScreenshot(`${name}-${sectionId}.png`, {
-          ...TOLERANCE, stylePath: HIDE_WHAT_DIFFERS,
-        });
-      });
-    }
+    await test.step('On a phone in the dark theme', async () => {
+      await visualActions.compareSection(sectionId, phoneInDark);
+    });
 
-    test('a blog post, with the menu and the footer', async ({ home, page }) => {
-      await home.open(SAMPLE_POST_ADDRESS);
-      await home.waitUntilDrawn();
-      await expect(page).toHaveScreenshot(`${name}-post.png`, { fullPage: true, ...TOLERANCE });
+    await test.step('On a tablet', async () => {
+      await visualActions.compareSection(sectionId, tablet);
+    });
+
+    await test.step('On a desktop', async () => {
+      await visualActions.compareSection(sectionId, desktop);
     });
   });
 }
+
+/** Every post uses this page, with the side menu and the footer around it. */
+test('a blog post looks the same as before', async ({ visualActions }) => {
+  await test.step('On a phone', async () => {
+    await visualActions.compareBlogPost(phone);
+  });
+
+  await test.step('On a phone in the dark theme', async () => {
+    await visualActions.compareBlogPost(phoneInDark);
+  });
+
+  await test.step('On a tablet', async () => {
+    await visualActions.compareBlogPost(tablet);
+  });
+
+  await test.step('On a desktop', async () => {
+    await visualActions.compareBlogPost(desktop);
+  });
+});

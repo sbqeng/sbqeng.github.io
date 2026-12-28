@@ -24,10 +24,12 @@ Sections, in page order: `mission`, `blog`, `accomplishments`, `resume`, `recomm
 | `tests/unit`, `tests/ui`, `tests/api`, `tests/flask_server` | Vitest unit tests, Playwright browser tests, Playwright HTTP tests, Python tests for `server.py` |
 | `tests/visual/`, `.github/workflows/new-pictures.yml` | Visual tests with their saved pictures, and the workflow that takes new ones |
 | `tests/pages/` | Page objects: `HomePage` plus one small component per part of the page (menu, hero, mission, ...) and the shared `carousels.ts` |
-| `tests/data/` | What the tests expect (`site-facts.ts`) and the web addresses they try (`addresses.ts`) |
-| `tests/support/` | The shared `test` (adds `home` and the "no JavaScript errors" rule), HTML helpers for API tests, the reader of the post files, and the GitHub-Pages-like test server |
+| `tests/actions/` | The steps that tests are written with: one class per part of the page (`ResumeActions`), each method named with `@step` |
+| `tests/data/` | What the tests expect and the values they try, in YAML: one file per part of the page, its shape in `types.ts`. `site-facts.ts` and `addresses.ts` hold the values of tests that are not moved to YAML yet |
+| `tests/errors/` | Our own error classes, one file per class |
+| `tests/support/` | The shared `test` (adds the actions, `home` and the "no JavaScript errors" rule), `@step`, the YAML reader, HTML helpers for API tests, the reader of the post files, and the GitHub-Pages-like test server |
 | `assets/readme/`, `scripts/readme_art.py` | The pictures in README.md and the script that draws them. Never edit an SVG by hand: run `python3 scripts/readme_art.py` (it reads the real test counts and the README roadmap), then `python3 scripts/readme_art.py --check` to see if numbers typed in the README text are stale |
-| `.claude/skills/` | Step-by-step guides that Claude Code loads when they fit: `write-post` (blog posts), `share-post` (LinkedIn, X, Threads and dev.to texts, accounts and times) and `write-tests` (adding, running and fixing tests). `.claude/settings.json` turns on Anthropic's Skill Creator plugin, for testing and improving them |
+| `.claude/skills/` | Step-by-step guides that Claude Code loads when they fit: `write-post` (blog posts), `share-post` (LinkedIn, X, Threads and dev.to texts, accounts and times), `write-tests` (adding, running and fixing tests) and `refactor-tests` (moving an old test file to the standards). `.claude/settings.json` turns on Anthropic's Skill Creator plugin, for testing and improving them |
 | `.github/workflows/share-on-dev.yml`, `scripts/share-on-dev.ts` | Publish a new post on dev.to by themselves after it is merged. Merging a post therefore publishes it in two places |
 | `server.py`, `templates/` | Flask helper for local development: serves the built site (`npm run build` first) and answers unknown addresses with `404.html`, like GitHub Pages (see README). Its tests are in `tests/flask_server` (`python -m unittest discover tests/flask_server`). `templates/sviatoslav.html` is a plain example page |
 
@@ -87,18 +89,59 @@ Apply these in a practical way, not as a ceremony:
 
 ## Rules for tests
 
+A test reads like a page of a book: anyone can follow it without knowing how the page is built. The example to copy is `tests/ui/resume.spec.ts`.
+Older test files do not follow all of this yet. Write new tests this way, and move old ones with the `refactor-tests` skill, one file per pull request.
+
+**Where things go**
+
+| Layer | Holds | Never holds |
+| --- | --- | --- |
+| Test (`tests/ui`, `tests/api`) | A title, a one-line reason and named steps that call actions | Selectors, `expect`, `page`, calculations, typed-in values |
+| Actions (`tests/actions`) | Steps: what a visitor does (`openCard`) and must see (`checkOnlyOpenCard`) | Selectors, typed-in values |
+| Page objects (`tests/pages`) | Selectors, and reading values from the page | `expect`, expected values |
+| Helpers (`tests/support`) | Logic that needs no page: reading files, HTML text | Anything about one single test |
+| Data (`tests/data/*.yaml`) | Expected texts, counts, delays, window sizes, addresses | Logic |
+| Errors (`tests/errors`) | One class per kind of mistake | Anything else |
+
+**Steps and descriptions**
+
+- The body of a test is a list of `await test.step('Open a closed card', async () => { ... })` blocks, with an empty line between them. Nothing stands outside a block. Fold the blocks in the editor and the test reads as a list of sentences; the report folds the same way.
+- A step is one sentence of the story: something the visitor does, or something they must see. It holds one to three actions that belong together, not one block per click.
+- A test has at most seven steps. A longer one is usually two tests.
+- Every action is a method marked with `@step('Open the resume card')`. Inside the block, the report then shows what exactly was done, with the values.
+- A `beforeEach` that calls one action needs no block: the action already has a name.
+- Every test has a title that says the behaviour, and a one-line `/** ... */` above it that says why it matters. Do not repeat the title.
+- Every class and helper has a one-line `/** ... */`. The text in `@step` is the description of an action, so add a comment only when something is surprising.
+
+**No logic inside a test**
+
+- No `if`, `switch`, `? :`, `try`, loops or calculations in the body of a test. Different behaviour means a different test.
+- Do not write `try`/`catch` to hide or log a failure: let the test fail. Catch only when the helper can add what to fix, and then throw one of our own errors.
+- Make an error class only when its message tells the reader what to change. Its name says what is wrong (`PostFileError`). When `tests/errors/` gets crowded, group the files in folders by module.
+- Keep it flat: a step calls actions, actions call page objects and helpers. Actions never call tests, page objects never call actions.
+
+**Parameters**
+
+- One YAML file per part of the page, with plain names and short comments. Add its shape to `tests/data/types.ts`.
+- To repeat a test, put one `for` loop around it over a list from YAML, with the value in the title. Never nest loops around tests.
+- A value in the list is one word, or a few named fields (`name`, `address`). If it needs options or flags, write a second test.
+- Python tests read the same kind of YAML file and repeat with `subTest`.
+
+**What to test**
+
 - Every bug fix gets a test that fails without the fix. Name the test after the behaviour, not the code.
 - Test good cases, bad cases (broken input, unknown addresses) and edge cases (first and last item, wrap-around, empty values).
-- Import `test` and `expect` from `tests/support/site.ts`. Its `test` gives every test a `home` page object and fails any test where the page logs a JavaScript error.
-- Page object model: selectors live only in `tests/pages/` (one component per part of the page). A spec never writes a selector for a part that already has a component; it calls `home.hero`, `home.menu`, and so on.
-- No hard-coded wording or numbers in specs: expected texts, counts, delays and window sizes live in `tests/data/site-facts.ts`, addresses in `tests/data/addresses.ts`. Repeat a check over a list with a `for` loop so each value gets its own named test.
+- Unit tests (`tests/unit`) cover pure logic; UI tests cover what a visitor sees; API tests cover HTTP answers and files. A unit test calls one function and checks the answer, so it uses `expect` directly and needs no actions.
 - Rules that are the same for every carousel go in `tests/ui/carousels.spec.ts`; add the new carousel to `tests/pages/carousels.ts`.
-- Test titles read as plain sentences; helper functions have a one-line description.
-- Carousel timing is tested with Playwright's fake clock (`page.clock`), never with real waiting.
-- Unit tests (`tests/unit`) cover pure logic; UI tests cover what a visitor sees; API tests cover HTTP answers and files.
 - Every file in `_posts/` is tested by itself (`tests/support/posts.ts` reads the folder): a new post needs no new test.
+
+**Always**
+
+- Browser tests import `test` from `tests/support/site.ts`. It fails any test where the page logs a JavaScript error.
+- Carousel timing is tested with Playwright's fake clock (`page.clock`), never with real waiting.
 - No test depends on another test. No test depends on outside websites unless it is gated by `CHECK_EXTERNAL=1`.
 - Do not skip or loosen a test to get green: fix the cause.
+- KISS, DRY, YAGNI and single responsibility from "Code style" count for tests too: no base classes, options or helpers "for later".
 - Visual tests (`tests/visual`) compare with the pictures in `tests/visual/pictures`. Only GitHub takes the saved ones (label `new pictures` on the pull request), never commit pictures from your own computer. Use the label only when the look changed on purpose: look at every changed picture and name the change in the pull request.
 
 ## Working agreements

@@ -1,6 +1,6 @@
-/* Used only while the visual tests take pictures of the home page. */
-/* These float over the page, so they would cover a different part of every section. */
-#titleBar, .top-button { visibility: hidden !important; }
+/* Used only while the visual tests take pictures. */
+/* On the home page these float over the sections, so they would cover a different part of every section. */
+body:has(#hero) #titleBar, .top-button { visibility: hidden !important; }
 /* A new blog post must not break the pictures. */
 .blog-cards { display: none !important; }
 /* Emoji come from the computer's own font, so they look different after every update of it. */

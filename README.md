@@ -3,7 +3,7 @@
 [<img src="assets/readme/banner.svg" alt="Sviatoslav Bordovskyi: personal website and blog" width="880">](https://sbqeng.github.io/)
 
 [<img src="assets/readme/badge-live.svg" alt="live: sbqeng.github.io">](https://sbqeng.github.io/)
-[<img src="assets/readme/badge-tests.svg" alt="tests: 428 checks">](https://github.com/sbqeng/sbqeng.github.io/actions/workflows/tests.yml)
+[<img src="assets/readme/badge-tests.svg" alt="tests: 410 checks">](https://github.com/sbqeng/sbqeng.github.io/actions/workflows/tests.yml)
 [<img src="assets/readme/badge-review.svg" alt="code review: every pull request">](https://github.com/sbqeng/sbqeng.github.io/actions/workflows/code-review.yml)
 [<img src="assets/readme/badge-hosting.svg" alt="hosted on GitHub Pages">](https://pages.github.com/)
 
@@ -38,8 +38,8 @@
 
 <table>
 <tr>
-<td width="50%"><img src="assets/readme/test-pyramid.svg" alt="Test pyramid: 112 unit, 223 browser, 87 HTTP and 6 local-server tests, 428 in total" width="440"></td>
-<td width="50%"><img src="assets/readme/test-coverage.svg" alt="Coverage of the 310 browser and HTTP tests: 68 addresses and menu, 78 page sections, 55 files and links, 47 layout and theme, 11 content and accessibility, 27 blog, 24 visual look" width="440"></td>
+<td width="50%"><img src="assets/readme/test-pyramid.svg" alt="Test pyramid: 112 unit, 205 browser, 87 HTTP and 6 local-server tests, 410 in total" width="440"></td>
+<td width="50%"><img src="assets/readme/test-coverage.svg" alt="Coverage of the 292 browser and HTTP tests: 68 addresses and menu, 78 page sections, 55 files and links, 47 layout and theme, 11 content and accessibility, 27 blog, 6 visual look" width="440"></td>
 </tr>
 </table>
 
@@ -53,7 +53,7 @@
 | 🟡 | Layout and theme | 47 | Good | Windows under 600 px tall, print layout |
 | 🟠 | Content and accessibility | 11 | Basic | A full audit (contrast, screen reader runs) |
 | 🟢 | Blog | 27 | Solid | Very long posts, the RSS feed in a real reader |
-| 🟢 | Visual look | 24 | Solid | Dark theme on a desktop, the cards of real posts |
+| 🟢 | Visual look | 6 | Solid | Dark theme on a desktop, the cards of real posts, emoji |
 | ⚪ | Other browsers | 0 | Not covered | Firefox, Safari, real phones (Chromium only today) |
 
 The full map, area by area, is in [Test coverage](#-test-coverage-whats-checked-and-whats-not).
@@ -227,14 +227,16 @@ flowchart LR
 │   ├── api/                    Playwright: HTTP answers, files, links
 │   ├── flask_server/           Python unittest: the local Flask helper
 │   ├── pages/                  page objects: one small class per part of the page
-│   ├── data/                   what the tests expect, and the addresses they try
+│   ├── actions/                the steps tests are written with, in plain English
+│   ├── data/                   what the tests expect and the values they try (YAML)
+│   ├── errors/                 our own error messages
 │   └── support/                shared test, HTML helpers, GitHub-Pages-like test server
 ├── assets/readme/              pictures used by this README (made by scripts/readme_art.py)
 ├── scripts/readme_art.py       redraws those pictures from the real test counts
 ├── scripts/share-on-dev.ts     publishes a new post on dev.to
 ├── .github/workflows/          tests.yml, code-review.yml, share-on-dev.yml
 ├── CLAUDE.md                   rules for anyone changing this repo (human or AI)
-├── .claude/skills/             guides for Claude Code (readable for people too): write a post, share it, write tests
+├── .claude/skills/             guides for Claude Code (readable for people too): write a post, share it, write tests, tidy up old tests
 ├── .claude/settings.json       turns on the Skill Creator plugin, which tests and improves those guides
 ├── server.py, templates/       Flask helper for local development (templates/ holds a plain example page)
 └── package.json                test tooling only
@@ -332,11 +334,11 @@ CHECK_EXTERNAL=1 npm run test:api  # also check that outside links answer
 | Kind | Tool | Count (Dec 2026) | What it proves |
 | --- | --- | --- | --- |
 | Unit | Vitest | 112 | Address rules, carousel timing, every post file, the top button and the dev.to text, including broken input |
-| UI | Playwright | 223 | What a visitor sees and does, in a real Chromium |
+| UI | Playwright | 205 | What a visitor sees and does, in a real Chromium |
 | API | Playwright request client | 87 (1 gated by `CHECK_EXTERNAL=1`) | HTTP answers, files, link hygiene |
 | Local server | Python unittest | 6 | The Flask helper serves files and the 404 page like GitHub Pages |
 
-**Visual tests** compare each section with its saved picture in `tests/visual/pictures`. They use Playwright's own screenshot comparison, so there is no account and no cost.
+**Visual tests** compare each section and a blog post with their saved pictures in `tests/visual/pictures`: 24 pictures, four screens for each part. They use Playwright's own screenshot comparison, so there is no account and no cost.
 
 1. When one fails on a pull request, download `playwright-report` from the failed run and open `visual/index.html`: it shows the saved picture, the new one and the difference.
 2. A mistake? Fix it. A change on purpose? Add the label `new pictures` to the pull request. GitHub takes the new pictures and commits them, and the pull request shows old and new side by side.
@@ -380,7 +382,7 @@ There is no line-coverage percentage because the site is plain browser scripts. 
 3. Run `npm run test:unit && npm run test:e2e`.
 4. Open a pull request. Tests and the automatic code review run by themselves. Fix or answer the review comments, then merge when everything is green.
 
-**Add a test for a part of the page:** put its selectors in a small class in `tests/pages/`, its expected wording in `tests/data/site-facts.ts`, and write the check in the matching spec in `tests/ui/`.
+**Add a test for a part of the page:** put its selectors in a small class in `tests/pages/`, its steps in `tests/actions/`, its expected wording in a YAML file in `tests/data/`, and write the test as a list of steps in `tests/ui/`. Copy the style of `tests/ui/resume.spec.ts`.
 **Update the pictures in this README:** run `python3 scripts/readme_art.py` (it reads the real test counts and the roadmap checkboxes), commit the new files in `assets/readme/`, and run `python3 scripts/readme_art.py --check` to see whether numbers typed in this text are stale.
 **Add a carousel:** call `SiteRotator.create({ count, delay, area, watch, show })` and only describe how to draw one item.
 **Add a section:** add it to `SECTIONS` in `routes.js`, to `index.html` and the side menu, then add tests for it.

@@ -35,13 +35,6 @@ export const RECOMMENDATION_COUNT = 20;
 /** People whose LinkedIn profile has no photo at all. Everyone else must show a real photo. */
 export const RECOMMENDERS_WITHOUT_PHOTO = ['Felipe Lima'];
 
-export const RESUME = {
-  title: 'I build test automation teams can trust',
-  roles: ['Senior & Lead SDET', 'Test Automation Architect', 'ML & AI Testing'],
-  cardCount: 3,
-  pdfPath: 'static/files/Sviatoslav_Bordovskyi_Resume.pdf',
-};
-
 /** The name of the blog in the menu and at the top of the list of posts. */
 export const BLOG_TITLE = 'Blog';
 
@@ -89,11 +82,3 @@ export const SCREEN_WIDTHS = [360, 390, 768, 820, 1024, 1025, 1280, 1440, 1920];
 export const PHONE_WIDTHS = [320, 390, 736];
 export const PHONE = { width: 390, height: 800 };
 export const TABLET = { width: 820, height: 900 };
-
-/** The screens that the visual tests take pictures of. Dark only on a phone: the theme changes colours, not the layout. */
-export const PICTURE_SCREENS: Array<{ name: string; width: number; height: number; theme: 'light' | 'dark' }> = [
-  { name: 'phone', ...PHONE, theme: 'light' },
-  { name: 'phone-dark', ...PHONE, theme: 'dark' },
-  { name: 'tablet', ...TABLET, theme: 'light' },
-  { name: 'desktop', width: 1440, height: 780, theme: 'light' },
-];

@@ -18,6 +18,10 @@ export default defineConfig({
     { name: 'ui', testDir: 'tests/ui', use: { ...devices['Desktop Chrome'], viewport: { width: 1440, height: 780 } } },
     { name: 'api', testDir: 'tests/api' },
     // The saved pictures come from GitHub's computer, so their file names carry no system name.
-    { name: 'visual', testDir: 'tests/visual', use: devices['Desktop Chrome'], snapshotPathTemplate: '{testDir}/pictures/{arg}{ext}' },
+    // Letters keep their own shapes there, instead of being adjusted to the settings of the computer.
+    {
+      name: 'visual', testDir: 'tests/visual', snapshotPathTemplate: '{testDir}/pictures/{arg}{ext}',
+      use: { ...devices['Desktop Chrome'], launchOptions: { args: ['--font-render-hinting=none'] } },
+    },
   ],
 });
