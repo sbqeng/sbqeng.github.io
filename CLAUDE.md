@@ -93,7 +93,7 @@ Older test files do not follow all of this yet. Write new tests this way, and mo
 
 | Layer | Holds | Never holds |
 | --- | --- | --- |
-| Test (`tests/ui`, `tests/api`) | A title, a one-line reason and a list of steps | Selectors, `expect`, `page`, calculations, typed-in values |
+| Test (`tests/ui`, `tests/api`) | A title, a one-line reason and named steps that call actions | Selectors, `expect`, `page`, calculations, typed-in values |
 | Actions (`tests/actions`) | Steps: what a visitor does (`openCard`) and must see (`checkOnlyOpenCard`) | Selectors, typed-in values |
 | Page objects (`tests/pages`) | Selectors, and reading values from the page | `expect`, expected values |
 | Helpers (`tests/support`) | Logic that needs no page: reading files, HTML text | Anything about one single test |
@@ -102,7 +102,11 @@ Older test files do not follow all of this yet. Write new tests this way, and mo
 
 **Steps and descriptions**
 
-- Every line of a test is a step: a method marked with `@step('Open the resume card')`. The report then shows the steps in plain English, with their values.
+- The body of a test is a list of `await test.step('Open a closed card', async () => { ... })` blocks, with an empty line between them. Nothing stands outside a block. Fold the blocks in the editor and the test reads as a list of sentences; the report folds the same way.
+- A step is one sentence of the story: something the visitor does, or something they must see. It holds one to three actions that belong together, not one block per click.
+- A test has at most seven steps. A longer one is usually two tests.
+- Every action is a method marked with `@step('Open the resume card')`. Inside the block, the report then shows what exactly was done, with the values.
+- A `beforeEach` that calls one action needs no block: the action already has a name.
 - Every test has a title that says the behaviour, and a one-line `/** ... */` above it that says why it matters. Do not repeat the title.
 - Every class and helper has a one-line `/** ... */`. The text in `@step` is the description of an action, so add a comment only when something is surprising.
 
@@ -111,7 +115,7 @@ Older test files do not follow all of this yet. Write new tests this way, and mo
 - No `if`, `switch`, `? :`, `try`, loops or calculations in the body of a test. Different behaviour means a different test.
 - Do not write `try`/`catch` to hide or log a failure: let the test fail. Catch only when the helper can add what to fix, and then throw one of our own errors.
 - Make an error class only when its message tells the reader what to change. Its name says what is wrong (`PostFileError`). When `tests/errors/` gets crowded, group the files in folders by module.
-- Keep it flat: a test calls actions, actions call page objects and helpers. Actions never call tests, page objects never call actions.
+- Keep it flat: a step calls actions, actions call page objects and helpers. Actions never call tests, page objects never call actions.
 
 **Parameters**
 

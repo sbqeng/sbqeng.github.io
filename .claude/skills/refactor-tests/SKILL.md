@@ -25,8 +25,8 @@ Check the open pull requests first and skip a file that one of them changes. Oth
 2. **Write down every check** in the old file, also those inside loops and `beforeEach`. This is the list nothing may fall out of.
 3. **Move the values** to `tests/data/<part>.yaml` and add the shape to `types.ts`. Remove a value from `site-facts.ts` or `addresses.ts` only when `grep -rn` shows that nothing else uses it. While another old file still needs it, leave it there, and read it from there: the same value never lives in two places.
 4. **Move the selectors** that are still in the test to its page object.
-5. **Write the steps** in `tests/actions/`, and add the class to `tests/support/site.ts`.
-6. **Rewrite the tests** as lists of steps, each with a one-line reason above it. Split a test that needs an `if`.
+5. **Write the actions** in `tests/actions/`, and add the class to `tests/support/site.ts`.
+6. **Rewrite the tests** as named `test.step` blocks that call the actions, with a one-line reason above each test. Split a test that needs an `if`.
 7. **Remove what is left over:** page object methods and imports that nothing uses.
 
 The Python tests (`tests/flask_server`) follow the same idea with `yaml.safe_load` and `subTest`. They need `pyyaml` next to `flask` in the install step of `.github/workflows/tests.yml` and in the README.
@@ -41,7 +41,6 @@ The Python tests (`tests/flask_server`) follow the same idea with `yaml.safe_loa
 
 ## Do not
 
-- Do not make a step for one line that is used once and already reads well inside a bigger step.
-- Do not make one giant step such as `checkEverything`. A step is one sentence.
+- Do not make one giant action such as `checkEverything`, or one step around a whole test. A step is one sentence.
 - Do not add base classes, or options to an action. Two short actions are easier to read than one with a switch.
-- Do not make a check weaker so that it fits a shared step. Write a second step.
+- Do not make a check weaker so that it fits a shared action. Write a second action.

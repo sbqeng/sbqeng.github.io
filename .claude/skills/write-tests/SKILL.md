@@ -48,8 +48,13 @@ const { cards } = readTestData<ResumeData>('resume');
 /** The cards share one row, so opening one makes room by closing the others. */
 for (const card of cards) {
   test(`opening "${card}" leaves only that card open`, async ({ resumeActions }) => {
-    await resumeActions.openCard(card);
-    await resumeActions.checkOnlyOpenCard(card);
+    await test.step(`Open the "${card}" card`, async () => {
+      await resumeActions.openCard(card);
+    });
+
+    await test.step('It is open and every other card is closed', async () => {
+      await resumeActions.checkOnlyOpenCard(card);
+    });
   });
 }
 ```
@@ -62,11 +67,19 @@ async openCard(name: string): Promise<void> {
 }
 ```
 
-The report shows `Open the resume card: High-load fintech`.
+The report shows the steps, and each one opens to the actions inside it:
+
+```text
+Open the "High-load fintech" card
+    Open the resume card: High-load fintech
+It is open and every other card is closed
+    Check that the only open card is: High-load fintech
+```
 
 - **New part of the page:** add a page object, an actions class, a YAML file with its shape in `types.ts`, and one line for the actions in `tests/support/site.ts`.
 - **Names:** a step that does something starts with what the visitor does (`openCard`, `chooseTheme`). A step that checks starts with `check`.
-- **Step texts:** the values are added at the end, so write a text that reads well before them: `Check that the only open card is`.
+- **Steps in the test** say why this moment matters in the story: `Click the same card again`, `It is still the only open card`. Group actions that belong together, such as filling in a form, into one step.
+- **Action texts** say what exactly is done. The values are added at the end, so write one that reads well before them: `Check that the only open card is`.
 - **YAML:** put quotes around a number that is meant as text (`"6000"`), and around a text with `: ` or ` #` in it.
 
 Read the finished test aloud. If a person who does not write code would get lost, rename the step.
