@@ -133,7 +133,6 @@ html[data-theme="dark"] #recommendations .rec-more { background: #e7edf3; color:
 	gap: 1em;
 	margin-top: 1.9em;
 }
-#recommendations .rec-dots { display: flex; flex-wrap: wrap; gap: 0.35em; margin-right: auto; }
 #recommendations .rec-dots button {
 	position: relative;
 	overflow: hidden;
@@ -195,7 +194,6 @@ html[data-theme="dark"] #recommendations .rec-btn { border-color: rgba(255, 255,
 	#recommendations .rec-quote { font-size: 1.45em; }
 	#recommendations .rec-dots { display: none; }
 	/* The dots are gone, so the counter takes the free space and the arrows stay side by side. */
-	#recommendations .rec-count { margin-right: auto; }
 }
 @media screen and (max-width: 480px) {
 	#recommendations .rec-quote { font-size: 1.28em; padding-left: 14px; }
