@@ -3,7 +3,7 @@
 [<img src="assets/readme/banner.svg" alt="Sviatoslav Bordovskyi: personal website and blog" width="880">](https://sbqeng.github.io/)
 
 [<img src="assets/readme/badge-live.svg" alt="live: sbqeng.github.io">](https://sbqeng.github.io/)
-[<img src="assets/readme/badge-tests.svg" alt="tests: 420 checks">](https://github.com/sbqeng/sbqeng.github.io/actions/workflows/tests.yml)
+[<img src="assets/readme/badge-tests.svg" alt="tests: 423 checks">](https://github.com/sbqeng/sbqeng.github.io/actions/workflows/tests.yml)
 [<img src="assets/readme/badge-review.svg" alt="code review: every pull request">](https://github.com/sbqeng/sbqeng.github.io/actions/workflows/code-review.yml)
 [<img src="assets/readme/badge-hosting.svg" alt="hosted on GitHub Pages">](https://pages.github.com/)
 
@@ -38,7 +38,7 @@
 
 <table>
 <tr>
-<td width="50%"><img src="assets/readme/test-pyramid.svg" alt="Test pyramid: 112 unit, 205 browser, 87 HTTP and 6 local-server tests, 410 in total" width="440"></td>
+<td width="50%"><img src="assets/readme/test-pyramid.svg" alt="Test pyramid: 125 unit, 205 browser, 87 HTTP and 6 local-server tests, 410 in total" width="440"></td>
 <td width="50%"><img src="assets/readme/test-coverage.svg" alt="Coverage of the 292 browser and HTTP tests: 68 addresses and menu, 78 page sections, 55 files and links, 47 layout and theme, 11 content and accessibility, 27 blog, 6 visual look" width="440"></td>
 </tr>
 </table>
@@ -231,6 +231,7 @@ flowchart LR
 │   ├── data/                   what the tests expect and the values they try (YAML)
 │   ├── errors/                 our own error messages
 │   └── support/                shared test, HTML helpers, GitHub-Pages-like test server
+├── assets/email/               pictures of the test emails: the drawing (SVG) and the PNG that mail programs show
 ├── assets/readme/              pictures used by this README (made by scripts/readme_art.py)
 ├── scripts/readme_art.py       redraws those pictures from the real test counts
 ├── scripts/share-on-dev.ts     publishes a new post on dev.to
@@ -335,7 +336,7 @@ CHECK_EXTERNAL=1 npm run test:api  # also check that outside links answer
 
 | Kind | Tool | Count (Dec 2026) | What it proves |
 | --- | --- | --- | --- |
-| Unit | Vitest | 122 | Address rules, carousel timing, every post file, the top button, the dev.to text and the test report, including broken input |
+| Unit | Vitest | 125 | Address rules, carousel timing, every post file, the top button, the dev.to text and the test report, including broken input |
 | UI | Playwright | 205 | What a visitor sees and does, in a real Chromium |
 | API | Playwright request client | 87 (1 gated by `CHECK_EXTERNAL=1`) | HTTP answers, files, link hygiene |
 | Local server | Python unittest | 6 | The Flask helper serves files and the 404 page like GitHub Pages |
@@ -356,7 +357,7 @@ The report is one HTML file, saved with the run on GitHub. Its link opens it in 
 | Where the link goes | When |
 | --- | --- |
 | Comment on the pull request, with the counts and the failed tests | Every run. The same comment is updated |
-| Email with the same text | Every failure, and green runs on `master` |
+| Email with the same text and a picture | Every failure, and green runs on `master` |
 
 The email needs two secrets, and without them the job skips it. [Make a Gmail app password](https://myaccount.google.com/apppasswords) (it needs 2-Step Verification), then [save here](https://github.com/sbqeng/sbqeng.github.io/settings/secrets/actions) the Gmail address as `MAIL_USERNAME` and the app password, without spaces, as `MAIL_PASSWORD`. The email goes from this address to itself.
 
