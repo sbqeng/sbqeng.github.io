@@ -1,5 +1,7 @@
 import type { HomePage } from './HomePage';
-import { ROTATION_DELAY, HERO_SERVICE_COUNT, MISSION_PHRASES, RECOMMENDATION_COUNT } from '../data/site-facts';
+import { ROTATION_DELAY, HERO_SERVICE_COUNT, RECOMMENDATION_COUNT } from '../data/site-facts';
+import { readTestData } from '../support/test-data';
+import type { MissionData } from '../data/types';
 
 /**
  * What every auto-rotating part of the page has in common.
@@ -40,7 +42,7 @@ function buildCarousels(home: HomePage): Record<string, Carousel> {
     'mission headline': {
       name: 'mission headline',
       delay: ROTATION_DELAY.mission,
-      itemCount: MISSION_PHRASES.length,
+      itemCount: readTestData<MissionData>('mission').phrases.length,
       watchedSelector: '#mission-rot',
       current: async () => (await mission.headingLine.textContent()) ?? '',
       bringOnScreen: async () => { await home.scrollTo(home.page.locator('#mission-rot')); await home.waitForVisibility('#mission-rot', true); },

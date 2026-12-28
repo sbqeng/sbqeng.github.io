@@ -8,15 +8,6 @@ export const OWNER = {
   linkedIn: 'https://www.linkedin.com/in/sviatoslavbordovskyi/',
 };
 
-/** The paragraph exactly as the owner wrote it. Do not change it without being asked. */
-export const MISSION_PARAGRAPH =
-  "My mission? To ensure no bug survives the gauntlet of automation! From taming flaky tests to wrestling rogue APIs, " +
-  "I bring harmony to chaotic codebases. Think of me as the software whisperer, armed with scripts and caffeine, " +
-  "ensuring your app shines like a fresh latte macchiato. Quality isn't just a goal. It's my relentless pursuit!";
-
-export const MISSION_PHRASES = ['boringly reliable', 'predictable', 'release-day calm', 'unbreakable', 'quietly thorough'];
-export const ACHIEVEMENTS_PER_PHRASE = 4;
-
 /** The first two banner services (enough to test clicking); the banner has five in total. */
 export const HERO_SERVICES = [
   { card: 'Frameworks from scratch', headline: 'Test automation that scales with your product' },

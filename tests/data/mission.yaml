@@ -1,0 +1,34 @@
+# The Mission section: the headline phrases, their achievements and the paragraph.
+
+# Exactly as the owner wrote it. Do not change it without being asked.
+paragraph: >-
+  My mission? To ensure no bug survives the gauntlet of automation!
+  From taming flaky tests to wrestling rogue APIs, I bring harmony to chaotic codebases.
+  Think of me as the software whisperer, armed with scripts and caffeine,
+  ensuring your app shines like a fresh latte macchiato.
+  Quality isn't just a goal. It's my relentless pursuit!
+
+# In page order. The first phrase shows when the page starts.
+phrases:
+  - boringly reliable
+  - predictable
+  - release-day calm
+  - unbreakable
+  - quietly thorough
+
+achievementsPerPhrase: 4
+
+# One achievement that belongs to one phrase, to see that both change together.
+example:
+  phrase: release-day calm
+  achievement: Friday Deploy Survivor
+
+# Old texts that must not come back.
+oldLine:
+  - Coding Smarter
+  - Connect with me
+smallPrint:
+  - "*"
+  - Terms and conditions
+
+bugReportLink: https://linkedin.com/in/sviatoslavbordovskyi/
