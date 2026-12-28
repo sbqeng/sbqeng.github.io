@@ -89,3 +89,11 @@ export const SCREEN_WIDTHS = [360, 390, 768, 820, 1024, 1025, 1280, 1440, 1920];
 export const PHONE_WIDTHS = [320, 390, 736];
 export const PHONE = { width: 390, height: 800 };
 export const TABLET = { width: 820, height: 900 };
+
+/** The screens that the visual tests take pictures of. Dark only on a phone: the theme changes colours, not the layout. */
+export const PICTURE_SCREENS: Array<{ name: string; width: number; height: number; theme: 'light' | 'dark' }> = [
+  { name: 'phone', ...PHONE, theme: 'light' },
+  { name: 'phone-dark', ...PHONE, theme: 'dark' },
+  { name: 'tablet', ...TABLET, theme: 'light' },
+  { name: 'desktop', width: 1440, height: 780, theme: 'light' },
+];

@@ -1,0 +1,5 @@
+/* Used only while the visual tests take pictures of the home page. */
+/* These float over the page, so they would cover a different part of every section. */
+#titleBar, .top-button { visibility: hidden !important; }
+/* A new blog post must not break the pictures. */
+.blog-cards { display: none !important; }

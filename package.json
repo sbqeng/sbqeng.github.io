@@ -9,6 +9,8 @@
     "test:unit": "vitest run",
     "test:e2e": "playwright test --trace off",
     "test:ui": "playwright test --project=ui --trace off",
+    "test:visual": "playwright test visual --project=ui --trace off",
+    "test:visual:update": "playwright test visual --project=ui --trace off --update-snapshots",
     "test:api": "playwright test --project=api --trace off"
   },
   "devDependencies": {

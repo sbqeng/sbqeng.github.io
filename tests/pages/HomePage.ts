@@ -60,6 +60,16 @@ export class HomePage {
     });
   }
 
+  /** Waits until the fonts and every picture are loaded, so a screenshot never shows a half-loaded page. */
+  async waitUntilDrawn(): Promise<void> {
+    await this.page.evaluate(async () => {
+      const pictures = [...document.querySelectorAll('img')];
+      pictures.forEach((picture) => { picture.loading = 'eager'; });
+      await Promise.all(pictures.map((picture) => picture.decode()));
+      await document.fonts.ready;
+    });
+  }
+
   /** How far the page is scrolled down, in pixels. */
   async scrolledDown(): Promise<number> {
     return this.page.evaluate(() => Math.round(window.scrollY));

@@ -9,6 +9,8 @@ export default defineConfig({
   fullyParallel: true,
   retries: process.env.CI ? 1 : 0,
   reporter: process.env.CI ? [['github'], ['html', { open: 'never' }]] : 'list',
+  // The saved pictures of the visual tests. One set for everybody, so the file names carry no system name.
+  snapshotPathTemplate: '{testDir}/pictures/{arg}{ext}',
   use: { baseURL, trace: 'off' },
   // Local runs use a server that behaves like GitHub Pages (serves 404.html for unknown paths).
   webServer: process.env.BASE_URL

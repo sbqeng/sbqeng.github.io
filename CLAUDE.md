@@ -47,6 +47,8 @@ npm run test:unit                 # fast, no browser
 npm run test:ui                   # browser tests only (starts the local server by itself)
 npm run test:api                  # HTTP tests only
 npm run test:e2e                  # UI + API together
+npm run test:visual               # compare every section with its saved picture
+npm run test:visual:update        # save new pictures after a change of the look
 CHECK_EXTERNAL=1 npm run test:api # also checks that outside links answer
 ```
 
@@ -96,6 +98,7 @@ Apply these in a practical way, not as a ceremony:
 - Every file in `_posts/` is tested by itself (`tests/support/posts.ts` reads the folder): a new post needs no new test.
 - No test depends on another test. No test depends on outside websites unless it is gated by `CHECK_EXTERNAL=1`.
 - Do not skip or loosen a test to get green: fix the cause.
+- Visual tests (`tests/ui/visual.spec.ts`) compare with the pictures in `tests/ui/pictures`. Save new ones only when the look changed on purpose: look at every changed picture first and name the change in the pull request.
 
 ## Working agreements
 
