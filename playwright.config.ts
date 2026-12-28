@@ -8,7 +8,7 @@ export default defineConfig({
   testMatch: /.*\.spec\.ts/,
   fullyParallel: true,
   retries: process.env.CI ? 1 : 0,
-  reporter: process.env.CI ? [['github'], ['html', { open: 'never' }]] : 'list',
+  reporter: process.env.CI ? [['github'], ['html', { open: 'never' }], ['allure-playwright']] : 'list',
   use: { baseURL, trace: 'off' },
   // Local runs use a server that behaves like GitHub Pages (serves 404.html for unknown paths).
   webServer: process.env.BASE_URL

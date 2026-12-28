@@ -14,6 +14,10 @@ ENV/
 node_modules/
 test-results/
 playwright-report/
+allure-results/
+allure-report/
+comment.md
+email.txt
 
 # Jekyll build output
 _site/

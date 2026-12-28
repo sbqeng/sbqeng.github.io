@@ -108,7 +108,7 @@ While fixing, run only the tests that failed. Run everything once at the end.
 | "the file name must be a real date", "needs quotes" | A mistake in a post file. The message says what to change |
 | It fails only sometimes | The test does not wait for the right thing. Use `expect(...)` on a locator, `expect.poll`, or the fake clock. Never a fixed pause |
 | A test about the window size passes without the fix | Above 790px of height the banner changes size with the window and the browser scrolls by itself. Use lower windows |
-| A visual test fails | On GitHub: the look changed. Open the difference in `playwright-report`. A mistake: fix it. On purpose: add the label `new pictures` to the pull request. On your own computer: expected, see README |
+| A visual test fails | On GitHub: the look changed. Open the test report linked in the comment on the pull request. A mistake: fix it. On purpose: add the label `new pictures` to the pull request. On your own computer: expected, see README |
 | It fails only on the live site | Test builds show drafts, the live site does not |
 
 Never skip, delete or loosen a test to get green. If the website changed on purpose, update the expected value in `tests/data/` and say so in the pull request.

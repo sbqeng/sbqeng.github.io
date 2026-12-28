@@ -28,6 +28,7 @@ Sections, in page order: `mission`, `blog`, `accomplishments`, `resume`, `recomm
 | `tests/data/` | What the tests expect and the values they try, in YAML: one file per part of the page, its shape in `types.ts`. `site-facts.ts` and `addresses.ts` hold the values of tests that are not moved to YAML yet |
 | `tests/errors/` | Our own error classes, one file per class |
 | `tests/support/` | The shared `test` (adds the actions, `home` and the "no JavaScript errors" rule), `@step`, the YAML reader, HTML helpers for API tests, the reader of the post files, and the GitHub-Pages-like test server |
+| `allurerc.mjs`, `scripts/test-report.ts` | The test report: its settings, and the text of the comment and the email. The `report` job in `tests.yml` runs them; the setup is in the README ("Test report") |
 | `assets/readme/`, `scripts/readme_art.py` | The pictures in README.md and the script that draws them. Never edit an SVG by hand: run `python3 scripts/readme_art.py` (it reads the real test counts and the README roadmap), then `python3 scripts/readme_art.py --check` to see if numbers typed in the README text are stale |
 | `.claude/skills/` | Step-by-step guides that Claude Code loads when they fit: `write-post` (blog posts), `share-post` (LinkedIn, X, Threads and dev.to texts, accounts and times), `write-tests` (adding, running and fixing tests) and `refactor-tests` (moving an old test file to the standards). `.claude/settings.json` turns on Anthropic's Skill Creator plugin, for testing and improving them |
 | `.github/workflows/share-on-dev.yml`, `scripts/share-on-dev.ts` | Publish a new post on dev.to by themselves after it is merged. Merging a post therefore publishes it in two places |
@@ -52,10 +53,11 @@ npm run test:api                  # HTTP tests only
 npm run test:e2e                  # UI + API together
 npm run test:visual               # compare every section with its saved picture
 npm run test:visual:update        # take new pictures on this computer, to compare before and after (do not commit them)
+npm run report                    # build one Allure report from allure-results (tests write it when CI=1)
 CHECK_EXTERNAL=1 npm run test:api # also checks that outside links answer
 ```
 
-CI (`.github/workflows/tests.yml`) runs all of this on every pull request. Do not merge on red.
+CI (`.github/workflows/tests.yml`) runs all of this on every pull request, then its `report` job comments the result. Do not merge on red.
 `.github/workflows/code-review.yml` runs an automatic code review on every pull request and posts inline comments. It needs the `ANTHROPIC_API_KEY` or `CLAUDE_CODE_OAUTH_TOKEN` repository secret; without one it skips quietly. Fix or answer its findings before merging.
 
 ## Rules for the website content

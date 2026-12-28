@@ -3,7 +3,7 @@
 [<img src="assets/readme/banner.svg" alt="Sviatoslav Bordovskyi: personal website and blog" width="880">](https://sbqeng.github.io/)
 
 [<img src="assets/readme/badge-live.svg" alt="live: sbqeng.github.io">](https://sbqeng.github.io/)
-[<img src="assets/readme/badge-tests.svg" alt="tests: 410 checks">](https://github.com/sbqeng/sbqeng.github.io/actions/workflows/tests.yml)
+[<img src="assets/readme/badge-tests.svg" alt="tests: 420 checks">](https://github.com/sbqeng/sbqeng.github.io/actions/workflows/tests.yml)
 [<img src="assets/readme/badge-review.svg" alt="code review: every pull request">](https://github.com/sbqeng/sbqeng.github.io/actions/workflows/code-review.yml)
 [<img src="assets/readme/badge-hosting.svg" alt="hosted on GitHub Pages">](https://pages.github.com/)
 
@@ -222,7 +222,7 @@ flowchart LR
 │   ├── images/                 photos, banners, recommender photos
 │   └── files/                  resume PDF
 ├── tests/
-│   ├── unit/                   Vitest: routing rules, carousel timer, post files, top button, dev.to text
+│   ├── unit/                   Vitest: routing rules, carousel timer, post files, top button, dev.to text, test report
 │   ├── ui/                     Playwright: what a visitor sees and does
 │   ├── api/                    Playwright: HTTP answers, files, links
 │   ├── flask_server/           Python unittest: the local Flask helper
@@ -234,6 +234,8 @@ flowchart LR
 ├── assets/readme/              pictures used by this README (made by scripts/readme_art.py)
 ├── scripts/readme_art.py       redraws those pictures from the real test counts
 ├── scripts/share-on-dev.ts     publishes a new post on dev.to
+├── scripts/test-report.ts      writes the comment and the email about a test run
+├── allurerc.mjs                settings of the test report
 ├── .github/workflows/          tests.yml, code-review.yml, share-on-dev.yml
 ├── CLAUDE.md                   rules for anyone changing this repo (human or AI)
 ├── .claude/skills/             guides for Claude Code (readable for people too): write a post, share it, write tests, tidy up old tests
@@ -333,17 +335,32 @@ CHECK_EXTERNAL=1 npm run test:api  # also check that outside links answer
 
 | Kind | Tool | Count (Dec 2026) | What it proves |
 | --- | --- | --- | --- |
-| Unit | Vitest | 112 | Address rules, carousel timing, every post file, the top button and the dev.to text, including broken input |
+| Unit | Vitest | 122 | Address rules, carousel timing, every post file, the top button, the dev.to text and the test report, including broken input |
 | UI | Playwright | 205 | What a visitor sees and does, in a real Chromium |
 | API | Playwright request client | 87 (1 gated by `CHECK_EXTERNAL=1`) | HTTP answers, files, link hygiene |
 | Local server | Python unittest | 6 | The Flask helper serves files and the 404 page like GitHub Pages |
 
 **Visual tests** compare each section and a blog post with their saved pictures in `tests/visual/pictures`: 24 pictures, four screens for each part. They use Playwright's own screenshot comparison, so there is no account and no cost.
 
-1. When one fails on a pull request, download `playwright-report` from the failed run and open `visual/index.html`: it shows the saved picture, the new one and the difference.
+1. When one fails on a pull request, open the [test report](#test-report): it shows the saved picture, the new one and the difference.
 2. A mistake? Fix it. A change on purpose? Add the label `new pictures` to the pull request. GitHub takes the new pictures and commits them, and the pull request shows old and new side by side.
 
 Every computer draws letters a little differently, so only GitHub's pictures are saved. To compare on your own computer, run `npm run test:visual:update` before your change and `npm run test:visual` after it, and do not commit those pictures.
+
+### Test report
+
+After every run a separate `report` job on GitHub puts all kinds of tests into one [Allure](https://allurereport.org) report, with the steps of each test and the pictures of the visual tests.
+
+The report is one HTML file, saved with the run on GitHub. Its link opens it in the browser for anyone signed in to GitHub, for 90 days.
+
+| Where the link goes | When |
+| --- | --- |
+| Comment on the pull request, with the counts and the failed tests | Every run. The same comment is updated |
+| Email with the same text | Every failure, and green runs on `master` |
+
+The email needs two secrets, and without them the job skips it. [Make a Gmail app password](https://myaccount.google.com/apppasswords) (it needs 2-Step Verification), then [save here](https://github.com/sbqeng/sbqeng.github.io/settings/secrets/actions) the Gmail address as `MAIL_USERNAME` and the app password, without spaces, as `MAIL_PASSWORD`. The email goes from this address to itself.
+
+To see a report on your own computer: `CI=1 npm run test:unit`, then `npm run report`, and open `allure-report/index.html`.
 
 Every pull request runs all of it on GitHub, plus the automatic code review. Carousel timing uses a fake clock, so tests are fast and never flaky from waiting.
 

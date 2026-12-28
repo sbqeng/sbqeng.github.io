@@ -4,6 +4,10 @@ on:
   workflow_dispatch:   # new-pictures.yml starts the tests this way
   push:
     branches: [master]
+# A new push stops the older run of the same branch, so that an old result never replaces a newer one.
+concurrency:
+  group: tests-${{ github.head_ref || github.ref_name }}
+  cancel-in-progress: true
 jobs:
   test:
     runs-on: ubuntu-latest
@@ -22,21 +26,96 @@ jobs:
           ruby-version: '3.3'
           bundler-cache: true
       - run: npm run build
-      - name: Local server tests (Python)
-        run: pip install flask && python -W ignore -m unittest discover tests/flask_server
       - run: npx playwright install --with-deps chromium
-      - run: npm run test:unit
+      - name: Local server tests (Python)
+        run: pip install flask pytest allure-pytest && python -m pytest -q tests/flask_server --alluredir allure-results
+      # Every kind of test runs even when another kind failed, so that the report is complete.
+      - name: Unit tests
+        if: ${{ !cancelled() }}
+        run: npm run test:unit
       - name: UI tests (browser)
+        if: ${{ !cancelled() }}
         run: npm run test:ui
       - name: Visual tests (pictures)
-        if: success() || failure()   # also show what the look is like when another test fails
+        if: ${{ !cancelled() }}
         run: npm run test:visual
         env:
           PLAYWRIGHT_HTML_OUTPUT_DIR: playwright-report/visual
       - name: API tests (HTTP)
+        if: ${{ !cancelled() }}
         run: npm run test:api
       - uses: actions/upload-artifact@v4
         if: failure()
         with:
           name: playwright-report
           path: playwright-report/
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        with:
+          name: allure-results
+          path: allure-results/
+          retention-days: 7
+
+  # Tells people how the tests went. The README ("Test report") says which secrets turn on the email.
+  report:
+    needs: test
+    if: ${{ !cancelled() && !github.event.pull_request.head.repo.fork }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: write   # the comment with the result
+    env:
+      CAN_EMAIL: ${{ secrets.MAIL_USERNAME != '' && secrets.MAIL_PASSWORD != '' }}
+      GH_TOKEN: ${{ github.token }}
+      BRANCH: ${{ github.head_ref || github.ref_name }}
+      RUN_LINK: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+      TEST_RESULT: ${{ needs.test.result }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - uses: actions/download-artifact@v4
+        continue-on-error: true   # there are no results when the run broke before the tests
+        with:
+          name: allure-results
+          path: allure-results
+      - run: mkdir -p allure-results && npm run report
+      - run: mv allure-report/index.html test-report.html
+      - uses: actions/upload-artifact@v7
+        id: page
+        with:
+          path: test-report.html
+          archive: false   # not zipped, so that the link opens the report in the browser
+
+      - name: Find the pull request
+        run: |
+          number=$(gh api "repos/$GITHUB_REPOSITORY/pulls?state=open&head=$GITHUB_REPOSITORY_OWNER:$BRANCH" --jq '.[0].number // empty')
+          echo "NUMBER=$number" >> "$GITHUB_ENV"
+          echo "ABOUT=${number:+pull request #}${number:-$BRANCH}" >> "$GITHUB_ENV"
+
+      - name: Write the result
+        env:
+          REPORT_LINK: ${{ steps.page.outputs.artifact-url }}
+          MAIL_USERNAME: ${{ secrets.MAIL_USERNAME }}
+        run: npx tsx scripts/test-report.ts >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Comment on the pull request
+        if: env.NUMBER != ''
+        run: |
+          comments="repos/$GITHUB_REPOSITORY/issues"
+          mine=$(gh api --paginate "$comments/$NUMBER/comments" --jq '.[] | select(.user.login == "github-actions[bot]" and (.body | startswith("<!-- test-report -->"))) | .id' | head -1)
+          if [ -n "$mine" ]; then gh api -X PATCH "$comments/comments/$mine" -F body=@comment.md --silent
+          else gh api "$comments/$NUMBER/comments" -F body=@comment.md --silent; fi
+
+      # Every failure, but green runs only on master: an email for every green push would soon be ignored.
+      - name: Send the email
+        if: env.CAN_EMAIL == 'true' && (needs.test.result != 'success' || github.ref == 'refs/heads/master')
+        env:
+          MAIL_USERNAME: ${{ secrets.MAIL_USERNAME }}
+          MAIL_PASSWORD: ${{ secrets.MAIL_PASSWORD }}
+        run: |
+          curl --silent --show-error --fail --url smtps://smtp.gmail.com:465 --user "$MAIL_USERNAME:$MAIL_PASSWORD" \
+            --mail-from "$MAIL_USERNAME" --mail-rcpt "$MAIL_USERNAME" --upload-file email.txt
