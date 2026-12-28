@@ -1,0 +1,22 @@
+# The Online Resume section: what it must say, and the cards the tests open.
+# When the owner changes the wording on the page, change it here too.
+
+title: I build test automation teams can trust
+
+roles:
+  - Senior & Lead SDET
+  - Test Automation Architect
+  - ML & AI Testing
+
+# In page order. The first card is open when the page starts.
+cards:
+  - AI / ML quality
+  - High-load fintech
+  - Frameworks from scratch
+
+pdfPath: static/files/Sviatoslav_Bordovskyi_Resume.pdf
+
+# Claims the owner does not want in this section ("6000" lives only in Accomplishments).
+forbiddenClaims:
+  - 11+
+  - "6000"

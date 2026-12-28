@@ -1,6 +1,7 @@
 /** Reads the blog posts from their Markdown files, so every new post is tested without writing a new test. */
 import fs from 'node:fs';
 import path from 'node:path';
+import { PostFileError } from '../errors/PostFileError';
 
 export const ROOT = path.resolve(__dirname, '../..');
 
@@ -50,14 +51,14 @@ function needsQuotes(value: string): boolean {
 export function parsePost(file: string, text: string): Post {
   const [, date, name] = FILE_NAME.exec(file) ?? [];
   if (!date || !isRealDate(date)) {
-    throw new Error(`${file}: the file name must be a real date and a name in small letters, such as 2026-12-27-my-post.md`);
+    throw new PostFileError(file, 'the file name must be a real date and a name in small letters, such as 2026-12-27-my-post.md');
   }
   const top = readTopLines(text);
   for (const line of ['title', 'description']) {
-    if (!top[line]) throw new Error(`${file}: the "${line}:" line at the top is missing or empty`);
+    if (!top[line]) throw new PostFileError(file, `the "${line}:" line at the top is missing or empty`);
   }
   for (const [line, value] of Object.entries(readRawTopLines(text))) {
-    if (needsQuotes(value)) throw new Error(`${file}: the "${line}:" line needs quotes, such as ${line}: "Bugs: a love story"`);
+    if (needsQuotes(value)) throw new PostFileError(file, `the "${line}:" line needs quotes, such as ${line}: "Bugs: a love story"`);
   }
   return {
     file, date,

@@ -227,14 +227,16 @@ flowchart LR
 │   ├── api/                    Playwright: HTTP answers, files, links
 │   ├── flask_server/           Python unittest: the local Flask helper
 │   ├── pages/                  page objects: one small class per part of the page
-│   ├── data/                   what the tests expect, and the addresses they try
+│   ├── actions/                the steps tests are written with, in plain English
+│   ├── data/                   what the tests expect and the values they try (YAML)
+│   ├── errors/                 our own error messages
 │   └── support/                shared test, HTML helpers, GitHub-Pages-like test server
 ├── assets/readme/              pictures used by this README (made by scripts/readme_art.py)
 ├── scripts/readme_art.py       redraws those pictures from the real test counts
 ├── scripts/share-on-dev.ts     publishes a new post on dev.to
 ├── .github/workflows/          tests.yml, code-review.yml, share-on-dev.yml
 ├── CLAUDE.md                   rules for anyone changing this repo (human or AI)
-├── .claude/skills/             guides for Claude Code (readable for people too): write a post, share it, write tests
+├── .claude/skills/             guides for Claude Code (readable for people too): write a post, share it, write tests, tidy up old tests
 ├── .claude/settings.json       turns on the Skill Creator plugin, which tests and improves those guides
 ├── server.py, templates/       Flask helper for local development (templates/ holds a plain example page)
 └── package.json                test tooling only
@@ -370,7 +372,7 @@ There is no line-coverage percentage because the site is plain browser scripts. 
 3. Run `npm run test:unit && npm run test:e2e`.
 4. Open a pull request. Tests and the automatic code review run by themselves. Fix or answer the review comments, then merge when everything is green.
 
-**Add a test for a part of the page:** put its selectors in a small class in `tests/pages/`, its expected wording in `tests/data/site-facts.ts`, and write the check in the matching spec in `tests/ui/`.
+**Add a test for a part of the page:** put its selectors in a small class in `tests/pages/`, its steps in `tests/actions/`, its expected wording in a YAML file in `tests/data/`, and write the test as a list of steps in `tests/ui/`. Copy the style of `tests/ui/resume.spec.ts`.
 **Update the pictures in this README:** run `python3 scripts/readme_art.py` (it reads the real test counts and the roadmap checkboxes), commit the new files in `assets/readme/`, and run `python3 scripts/readme_art.py --check` to see whether numbers typed in this text are stale.
 **Add a carousel:** call `SiteRotator.create({ count, delay, area, watch, show })` and only describe how to draw one item.
 **Add a section:** add it to `SECTIONS` in `routes.js`, to `index.html` and the side menu, then add tests for it.

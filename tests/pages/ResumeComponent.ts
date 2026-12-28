@@ -6,6 +6,7 @@ export class ResumeComponent {
 
   get root(): Locator { return this.page.locator('#resume'); }
   get cards(): Locator { return this.root.locator('.res-panel'); }
+  get cardNames(): Locator { return this.cards.locator('h4'); }
   get openCards(): Locator { return this.root.locator('.res-panel.is-active'); }
   get expandedCards(): Locator { return this.root.locator('.res-panel[aria-expanded="true"]'); }
   get roleBadges(): Locator { return this.root.locator('.res-roles li'); }
@@ -14,11 +15,7 @@ export class ResumeComponent {
   get downloadButton(): Locator { return this.page.getByRole('link', { name: 'Download PDF' }); }
   get viewFullButton(): Locator { return this.page.getByRole('link', { name: /View full resume/ }); }
 
-  card(index: number): Locator {
-    return this.cards.nth(index);
-  }
-
-  async text(): Promise<string> {
-    return (await this.root.textContent()) ?? '';
+  card(name: string): Locator {
+    return this.cards.filter({ has: this.page.getByRole('heading', { name, exact: true }) });
   }
 }

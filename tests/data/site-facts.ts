@@ -35,13 +35,6 @@ export const RECOMMENDATION_COUNT = 20;
 /** People whose LinkedIn profile has no photo at all. Everyone else must show a real photo. */
 export const RECOMMENDERS_WITHOUT_PHOTO = ['Felipe Lima'];
 
-export const RESUME = {
-  title: 'I build test automation teams can trust',
-  roles: ['Senior & Lead SDET', 'Test Automation Architect', 'ML & AI Testing'],
-  cardCount: 3,
-  pdfPath: 'static/files/Sviatoslav_Bordovskyi_Resume.pdf',
-};
-
 /** The name of the blog in the menu and at the top of the list of posts. */
 export const BLOG_TITLE = 'Blog';
 
