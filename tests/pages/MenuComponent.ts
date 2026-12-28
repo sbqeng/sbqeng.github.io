@@ -35,6 +35,16 @@ export class MenuComponent {
     return this.sidebar.evaluate((sidebar) => sidebar.getBoundingClientRect().left);
   }
 
+  /** The name of the owner above the menu. */
+  get ownerName(): Locator {
+    return this.page.locator('#logo');
+  }
+
+  /** Where the contact icons below the menu point, in order. */
+  async contactTargets(): Promise<Array<string | null>> {
+    return this.sidebar.locator('.icons a').evaluateAll((links) => links.map((a) => a.getAttribute('href')));
+  }
+
   /** Where every menu link points, in order. */
   async linkTargets(): Promise<Array<string | null>> {
     return this.page.locator('#nav a').evaluateAll((links) => links.map((a) => a.getAttribute('href')));

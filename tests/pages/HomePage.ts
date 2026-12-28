@@ -47,6 +47,15 @@ export class HomePage {
     return this.page.locator(`#${sectionId}`);
   }
 
+  get accomplishmentPictures(): Locator {
+    return this.section('accomplishments').locator('img');
+  }
+
+  /** The stock photo that was at the top of the page before the banner with the service cards. */
+  get oldBanner(): Locator {
+    return this.page.locator('img[src$="banner.png"], #mission .image.main');
+  }
+
   /** How far the first thing in a section (its heading) is from the top of the window, in pixels. */
   async contentTop(sectionId: string): Promise<number> {
     return this.page.locator(`#${sectionId} .container > :first-child`)

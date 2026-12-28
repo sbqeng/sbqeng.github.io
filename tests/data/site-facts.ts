@@ -51,12 +51,6 @@ export const HOME_PAGE_FOR_GOOGLE = {
   ownerCode: 'QdkQHQuk3U5LYS8hKgcpKN3AucAUJxQ_fcKr776s-0I',
 };
 
-export const CONTACT_LINKS = [
-  'https://linkedin.com/in/sviatoslavbordovskyi',
-  'mailto:sbordovski@gmail.com',
-  'https://github.com/sbqeng',
-];
-
 /** How long each carousel waits before moving on, in milliseconds. */
 export const ROTATION_DELAY = { hero: 10_000, mission: 8_000, recommendations: 8_000 };
 
