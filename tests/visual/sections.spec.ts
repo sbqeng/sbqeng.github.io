@@ -8,7 +8,7 @@ import { PICTURE_SCREENS } from '../data/site-facts';
 import { SAMPLE_POST_ADDRESS } from '../data/addresses';
 
 /** An arrow button that moves changes 60 pixels or more. The same page drawn twice can differ by about 40, in the edges of big letters. */
-const TOLERANCE = { threshold: 0.1, maxDiffPixels: 50 };
+const TOLERANCE = { threshold: 0.1, maxDiffPixels: 20 };
 const HIDE_WHAT_DIFFERS = 'tests/visual/hide.css';
 
 // Letters keep their own shapes, instead of being adjusted to the settings of the computer.

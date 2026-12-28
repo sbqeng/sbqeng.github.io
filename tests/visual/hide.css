@@ -5,3 +5,5 @@
 .blog-cards { display: none !important; }
 /* Emoji come from the computer's own font, so they look different after every update of it. */
 .ach .e, .res-ic { color: transparent !important; }
+/* The heading font changes its shape a little with its size, and the browser does not draw that the same way every time. */
+* { font-optical-sizing: none !important; }
