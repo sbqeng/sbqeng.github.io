@@ -9,6 +9,11 @@ export interface ResumeData {
   forbiddenClaims: string[];
 }
 
+/** theme.yaml */
+export interface ThemeData {
+  brokenSavedValues: string[];
+}
+
 /** visual.yaml */
 export interface VisualData {
   screens: Record<string, Screen>;

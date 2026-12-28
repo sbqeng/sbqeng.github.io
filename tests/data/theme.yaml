@@ -1,0 +1,9 @@
+# The light and dark theme.
+
+# Values that could end up in the browser's storage and must never break the page.
+brokenSavedValues:
+  - <script>
+  - ""
+  - DARK
+  - "null"
+  - light dark

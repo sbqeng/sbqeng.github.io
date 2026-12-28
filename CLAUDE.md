@@ -124,6 +124,7 @@ Older test files do not follow all of this yet. Write new tests this way, and mo
 
 - One YAML file per part of the page, with plain names and short comments. Add its shape to `tests/data/types.ts`.
 - To repeat a test, put one `for` loop around it over a list from YAML, with the value in the title. Never nest loops around tests.
+- A choice that the code itself names, such as `'dark'` in `checkTheme('dark')`, may stand in a test. Everything the owner could reword, and every number, goes to YAML.
 - A value in the list is one word, or a few named fields (`name`, `address`). If it needs options or flags, write a second test.
 - Python tests read the same kind of YAML file and repeat with `subTest`.
 
