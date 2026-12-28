@@ -1,20 +1,25 @@
 /**
  * The shared `test` for every browser test.
  *
- * It adds two things to Playwright's own `test`:
+ * It adds these to Playwright's own `test`:
  *  - `home`: the page object for the whole website (see tests/pages).
+ *  - `siteActions`, `resumeActions`: the steps a test is written with (see tests/actions). One line per actions class.
  *  - a rule that fails any test where the page logs a JavaScript error.
  */
 import { test as base, expect } from '@playwright/test';
 import { HomePage } from '../pages/HomePage';
+import { ResumeActions } from '../actions/ResumeActions';
+import { SiteActions } from '../actions/SiteActions';
 
 export { expect };
 export { SECTION_IDS } from './sections';
 
-export const test = base.extend<{ pageErrors: string[]; home: HomePage }>({
+export const test = base.extend<{ pageErrors: string[]; home: HomePage; siteActions: SiteActions; resumeActions: ResumeActions }>({
   home: async ({ page }, use) => {
     await use(new HomePage(page));
   },
+  siteActions: async ({ home }, use) => { await use(new SiteActions(home)); },
+  resumeActions: async ({ home }, use) => { await use(new ResumeActions(home)); },
 
   pageErrors: [
     async ({ page }, use) => {

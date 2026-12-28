@@ -1,49 +1,55 @@
 /** The Online Resume section: expandable cards, and the two buttons at the bottom. */
-import { test, expect } from '../support/site';
-import { RESUME } from '../data/site-facts';
+import { test } from '../support/site';
+import { readTestData } from '../support/test-data';
+import type { ResumeData } from '../data/types';
 
-test.beforeEach(async ({ home }) => { await home.open(); });
+const { title, roles, cards, pdfPath, forbiddenClaims } = readTestData<ResumeData>('resume');
+const [firstCard, secondCard, thirdCard] = cards;
 
-test('has the agreed cards and exactly one is open at the start', async ({ home }) => {
-  await expect(home.resume.cards).toHaveCount(RESUME.cardCount);
-  await expect(home.resume.openCards).toHaveCount(1);
-  await expect(home.resume.expandedCards).toHaveCount(1);
+test.beforeEach(async ({ siteActions }) => {
+  await siteActions.openHomePage();
 });
 
-// Opening any card closes the others, whichever one is chosen.
-for (let index = 0; index < RESUME.cardCount; index++) {
-  test(`opening card ${index + 1} leaves only that card open`, async ({ home }) => {
-    await home.resume.card(index).click();
-    await expect(home.resume.openCards).toHaveCount(1);
-    await expect(home.resume.card(index)).toHaveAttribute('aria-expanded', 'true');
+/** A visitor sees all the cards at once, with one already open as an example. */
+test('has the agreed cards and only the first one is open at the start', async ({ resumeActions }) => {
+  await resumeActions.checkCards(cards);
+  await resumeActions.checkOnlyOpenCard(firstCard);
+});
+
+/** The cards share one row, so opening one makes room by closing the others. */
+for (const card of cards) {
+  test(`opening "${card}" leaves only that card open`, async ({ resumeActions }) => {
+    await resumeActions.openCard(card);
+    await resumeActions.checkOnlyOpenCard(card);
   });
 }
 
-test('clicking the open card again keeps one card open (never none, never two)', async ({ home }) => {
-  await home.resume.card(1).click();
-  await home.resume.card(1).click();
-  await expect(home.resume.openCards).toHaveCount(1);
+/** A double click must not leave the visitor with everything closed. */
+test('clicking the open card again keeps it open', async ({ resumeActions }) => {
+  await resumeActions.openCard(secondCard);
+  await resumeActions.openCard(secondCard);
+  await resumeActions.checkOnlyOpenCard(secondCard);
 });
 
-test('cards can be opened with the keyboard', async ({ home, page }) => {
-  await home.resume.card(2).focus();
-  await page.keyboard.press('Enter');
-  await expect(home.resume.card(2)).toHaveAttribute('aria-expanded', 'true');
+/** Some visitors do not use a mouse. */
+test('cards can be opened with the keyboard', async ({ resumeActions }) => {
+  await resumeActions.openCardWithKeyboard(thirdCard);
+  await resumeActions.checkOnlyOpenCard(thirdCard);
 });
 
-test('the title and role badges are the agreed ones', async ({ home }) => {
-  await expect(home.resume.title).toContainText(RESUME.title);
-  expect(await home.resume.roleBadges.allTextContents()).toEqual(RESUME.roles);
+/** The owner chose these words. */
+test('the title and role badges are the agreed ones', async ({ resumeActions }) => {
+  await resumeActions.checkTitle(title);
+  await resumeActions.checkRoles(roles);
 });
 
-test('has no "11+ years" claim and no number repeated from Accomplishments', async ({ home }) => {
-  const text = await home.resume.text();
-  expect(text).not.toMatch(/11\+/);
-  expect(text).not.toContain('6000');
+/** The same number in two sections looks like padding. */
+test('has no "11+ years" claim and no number repeated from Accomplishments', async ({ resumeActions }) => {
+  await resumeActions.checkClaimsAreAbsent(forbiddenClaims);
 });
 
-test('"Download PDF" points to the resume file and "View full resume" opens safely in a new tab', async ({ home }) => {
-  await expect(home.resume.downloadButton).toHaveAttribute('href', RESUME.pdfPath);
-  await expect(home.resume.viewFullButton).toHaveAttribute('target', '_blank');
-  await expect(home.resume.viewFullButton).toHaveAttribute('rel', /noopener/);
+/** Recruiters come here for the file. */
+test('"Download PDF" points to the resume file and "View full resume" opens safely in a new tab', async ({ resumeActions }) => {
+  await resumeActions.checkDownloadLink(pdfPath);
+  await resumeActions.checkFullResumeOpensSafely();
 });
