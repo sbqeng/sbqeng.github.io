@@ -1,0 +1,7 @@
+# The side menu: how far down the page a visitor must land after a click. All values are pixels.
+
+# A section heading must land at most this far from the top of the window.
+furthestHeading: 120
+
+# Mission starts below the banner, so the page must scroll at least past this point.
+pastTheBanner: 200

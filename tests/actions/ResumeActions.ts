@@ -53,6 +53,11 @@ export class ResumeActions {
     for (const claim of claims) await expect(this.resume.root).not.toContainText(claim);
   }
 
+  @step('Check that the visitor sees the main button')
+  async checkMainButtonOnScreen(): Promise<void> {
+    await expect(this.resume.primaryButton).toBeInViewport();
+  }
+
   @step('Check that "Download PDF" leads to')
   async checkDownloadLink(pdfPath: string): Promise<void> {
     await expect(this.resume.downloadButton).toHaveAttribute('href', pdfPath);

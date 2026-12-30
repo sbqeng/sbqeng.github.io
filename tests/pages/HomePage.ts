@@ -49,8 +49,23 @@ export class HomePage {
     await this.page.waitForLoadState('load');
   }
 
+  /** Everything in the address bar after the name of the website. */
+  address(): string {
+    const { pathname, search, hash } = new URL(this.page.url());
+    return pathname + search + hash;
+  }
+
   section(sectionId: string): Locator {
     return this.page.locator(`#${sectionId}`);
+  }
+
+  heading(sectionId: string): Locator {
+    return this.section(sectionId).locator('h2');
+  }
+
+  /** The names of all sections, from the top of the page to the bottom. */
+  async sectionOrder(): Promise<string[]> {
+    return this.page.locator('#main > section[id]').evaluateAll((sections) => sections.map((section) => section.id));
   }
 
   /** The stock photo that was at the top of the page before the banner with the service cards. */

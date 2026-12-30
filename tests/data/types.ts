@@ -16,6 +16,12 @@ export interface HeroData {
   talkToMeLink: string;
 }
 
+/** menu.yaml */
+export interface MenuData {
+  furthestHeading: number;
+  pastTheBanner: number;
+}
+
 /** projects.yaml */
 export interface ProjectsData {
   posters: string[];

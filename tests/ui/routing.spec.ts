@@ -5,9 +5,11 @@
  */
 import { test, expect, SECTION_IDS } from '../support/site';
 import { testEach } from '../support/test-each';
+import { readTestData } from '../support/test-data';
+import type { MenuData } from '../data/types';
 import { NOT_SECTION_ADDRESSES, BROKEN_SECTION_QUERIES } from '../data/addresses';
 
-const SECTION_TOP_LIMIT = 120;
+const SECTION_TOP_LIMIT = readTestData<MenuData>('menu').furthestHeading;
 
 test.describe('opening a section address directly', () => {
   testEach(SECTION_IDS, (id) => {

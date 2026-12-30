@@ -7,8 +7,39 @@ import { step } from '../support/step';
 export class MenuActions {
   private readonly menu: MenuComponent;
 
-  constructor(home: HomePage) {
+  constructor(private readonly home: HomePage) {
     this.menu = home.menu;
+  }
+
+  @step('Choose the menu item')
+  async chooseItem(sectionId: string): Promise<void> {
+    await this.menu.link(sectionId).click();
+  }
+
+  @step('Open the menu on the phone')
+  async openOnPhone(): Promise<void> {
+    await this.menu.phoneToggle.click();
+  }
+
+  @step('Check that the phone menu is open')
+  async checkOpenOnPhone(): Promise<void> {
+    await expect(this.menu.pageWithOpenMenu).toHaveCount(1);
+  }
+
+  @step('Check that the phone menu is closed')
+  async checkClosedOnPhone(): Promise<void> {
+    await expect(this.menu.pageWithOpenMenu).toHaveCount(0);
+  }
+
+  @step('Check that the menu lists only these sections, in this order')
+  async checkItems(sectionIds: readonly string[]): Promise<void> {
+    expect(await this.menu.linkTargets()).toEqual(sectionIds.map((id) => `#${id}`));
+  }
+
+  @step('Check that the top bar of the phone does not cover the heading of')
+  async checkHeadingBelowTopBar(sectionId: string): Promise<void> {
+    const barBottom = await this.menu.topBarBottom();
+    await expect.poll(() => this.home.contentTop(sectionId)).toBeGreaterThanOrEqual(barBottom);
   }
 
   @step('Click these menu items one after another')

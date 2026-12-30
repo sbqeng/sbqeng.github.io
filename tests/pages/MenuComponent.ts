@@ -50,9 +50,13 @@ export class MenuComponent {
     return this.page.locator('#nav a').evaluateAll((links) => links.map((a) => a.getAttribute('href')));
   }
 
-  /** Opens the phone menu, then clicks the section. */
-  async chooseOnPhone(sectionId: string): Promise<void> {
-    await this.phoneToggle.click();
-    await this.link(sectionId).click();
+  /** The page while the phone menu is open. Nothing matches when the menu is closed. */
+  get pageWithOpenMenu(): Locator {
+    return this.page.locator('body.header-visible');
+  }
+
+  /** How far the bottom of the phone's top bar is from the top of the window, in pixels. */
+  async topBarBottom(): Promise<number> {
+    return this.topBar.evaluate((bar) => bar.getBoundingClientRect().bottom);
   }
 }
