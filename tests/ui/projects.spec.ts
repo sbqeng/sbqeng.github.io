@@ -50,6 +50,18 @@ test('the arrow keys turn the posters', async ({ projectsActions }) => {
   });
 });
 
+/** The button hides together with its project, and the keyboard must not get lost with it. */
+test('the arrow keys keep working from the button of a project', async ({ projectsActions }) => {
+  await test.step('Turn the posters while the button is selected', async () => {
+    await projectsActions.pressKeyOnButton('ArrowRight');
+  });
+
+  await test.step('The keyboard moves to the dot of the new front poster', async () => {
+    await projectsActions.checkFrontPoster(second);
+    await projectsActions.checkSelectedDot(second);
+  });
+});
+
 /** A visitor who clicks a half-hidden poster wants to see it first, not to leave the website. */
 test('clicking a poster at the side brings it to the front', async ({ projectsActions }) => {
   await test.step('Click the next poster', async () => {
@@ -101,6 +113,18 @@ test('the old address of the accomplishments opens Projects', async ({ siteActio
 
   await test.step('Projects opens, with its new address', async () => {
     await siteActions.checkHighlightedSection(newSection);
+    await siteActions.checkAddress(`/${newSection}`);
+  });
+});
+
+/** The browser cannot find the old name on the page by itself, so the website must scroll. */
+test('an old #hash link on the open page scrolls to Projects', async ({ siteActions }) => {
+  await test.step('Follow the old link', async () => {
+    await siteActions.followHash(oldAddress);
+  });
+
+  await test.step('Projects is on screen, with its new address', async () => {
+    await siteActions.checkSectionOnScreen(newSection);
     await siteActions.checkAddress(`/${newSection}`);
   });
 });

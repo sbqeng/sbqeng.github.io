@@ -95,18 +95,24 @@
 	/** The left and right arrow keys and a swipe inside `area` move the carousel. */
 	function connectControls(area, rotator) {
 		var SWIPE_MIN_PX = 50;
-		var swipeStartX = null;
+		var swipeStart = null;
 
 		area.addEventListener('keydown', function (event) {
+			// Alt + arrow is the browser's own "back" and "forward".
+			if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
 			if (event.key === 'ArrowLeft') { rotator.previous(); event.preventDefault(); }
 			if (event.key === 'ArrowRight') { rotator.next(); event.preventDefault(); }
 		});
-		area.addEventListener('touchstart', function (event) { swipeStartX = event.touches[0].clientX; }, { passive: true });
+		area.addEventListener('touchstart', function (event) { swipeStart = event.touches[0]; }, { passive: true });
 		area.addEventListener('touchend', function (event) {
-			if (swipeStartX === null) return;
-			var distance = event.changedTouches[0].clientX - swipeStartX;
-			if (Math.abs(distance) > SWIPE_MIN_PX) distance < 0 ? rotator.next() : rotator.previous();
-			swipeStartX = null;
+			if (!swipeStart) return;
+			var sideways = event.changedTouches[0].clientX - swipeStart.clientX;
+			var upOrDown = event.changedTouches[0].clientY - swipeStart.clientY;
+			swipeStart = null;
+			// A slanted scroll of the page is not a swipe.
+			if (Math.abs(sideways) <= SWIPE_MIN_PX || Math.abs(sideways) <= Math.abs(upOrDown)) return;
+			if (sideways < 0) rotator.next();
+			else rotator.previous();
 		});
 	}
 

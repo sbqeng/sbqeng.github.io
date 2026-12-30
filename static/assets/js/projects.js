@@ -13,6 +13,8 @@
 
 	/** Turns the half circle until poster `current` is in front. */
 	function turnTo(current) {
+		// The button under the old front poster is about to hide. Keep the keyboard here: move it to the dot of the new one.
+		if (document.activeElement && document.activeElement.closest('.proj-text')) dots[current].focus();
 		for (var i = 0; i < posters.length; i++) {
 			var isFront = i === current;
 			var place = SiteRotator.placeAround(i, current, posters.length); // 0 = front, -1 = left of it, 1 = right of it

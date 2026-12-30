@@ -32,6 +32,16 @@ export class ProjectsActions {
   }
 
   /** The posters must be on screen, because the mouse clicks a place and not an element. */
+  @step('Press on the keyboard, with the button of the project selected')
+  async pressKeyOnButton(key: string): Promise<void> {
+    await this.projects.button.press(key);
+  }
+
+  @step('Check that the keyboard is on the dot of')
+  async checkSelectedDot(name: string): Promise<void> {
+    await expect(this.projects.dot(name)).toBeFocused();
+  }
+
   @step('Click the poster to the right of the front one, which must not open its link')
   async clickNextPosterWithoutLeaving(): Promise<void> {
     await this.projects.frontPoster.scrollIntoViewIfNeeded();

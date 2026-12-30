@@ -53,9 +53,24 @@ describe('connectControls', () => {
     const rotator = { next: vi.fn(), previous: vi.fn() };
     Rotator.connectControls(area, rotator);
     listeners.touchstart({ touches: [{ clientX: 100, clientY: 0 }], changedTouches: [{ clientX: 100, clientY: 0 }] });
-    listeners.touchend({ touches: [], changedTouches: [{ clientX: 105, clientY: 300 }] });
+    listeners.touchend({ touches: [], changedTouches: [{ clientX: 40, clientY: 300 }] });
     expect(rotator.next).not.toHaveBeenCalled();
     expect(rotator.previous).not.toHaveBeenCalled();
+  });
+});
+
+describe('connectControls and the keyboard', () => {
+  it.each([
+    ['ArrowRight alone', {}, 1], ['Alt + ArrowRight (forward in the browser)', { altKey: true }, 0],
+    ['Cmd + ArrowRight', { metaKey: true }, 0],
+  ])('%s', (_name, modifiers, turns) => {
+    const { area, listeners } = fakeArea();
+    const rotator = { next: vi.fn(), previous: vi.fn() };
+    const preventDefault = vi.fn();
+    Rotator.connectControls(area, rotator);
+    listeners.keydown({ key: 'ArrowRight', preventDefault, ...modifiers });
+    expect(rotator.next).toHaveBeenCalledTimes(turns);
+    expect(preventDefault).toHaveBeenCalledTimes(turns);
   });
 });
 
