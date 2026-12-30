@@ -12,7 +12,11 @@ export interface ContentData {
 export interface ProjectsData {
   posters: string[];
   links: Array<{ name: string; address: string }>;
-  unfinished: { name: string; note: string };
+  githubButtons: string[];
+  withCode: { name: string; address: string };
+  unfinished: Array<{ name: string; note: string }>;
+  comingSoon: string[];
+  ribbon: string;
   pictures: string[];
   largestPicture: number;
   linksPerProject: number;

@@ -5,7 +5,9 @@ import { PHONE } from '../data/site-facts';
 import { readTestData } from '../support/test-data';
 import type { ProjectsData } from '../data/types';
 
-const { posters, links, unfinished, swipe, oldAddress, newSection } = readTestData<ProjectsData>('projects');
+const {
+  posters, links, githubButtons, withCode, unfinished, comingSoon, ribbon, swipe, oldAddress, newSection,
+} = readTestData<ProjectsData>('projects');
 const [first, second] = posters;
 const last = posters[posters.length - 1];
 const [firstLink] = links;
@@ -108,14 +110,77 @@ test('a click on the front poster opens the project in a new tab', async ({ site
   });
 });
 
-/** A button that leads nowhere looks broken. */
-test('a project without a link says so instead of showing a button', async ({ projectsActions }) => {
+/** People know the logo faster than they read the words. */
+testEach(githubButtons, (name) => {
+  test(`the button of "${name}" shows the GitHub logo`, async ({ projectsActions }) => {
+    await test.step('Bring the poster to the front', async () => {
+      await projectsActions.clickDot(name);
+      await projectsActions.checkText(name);
+    });
+
+    await test.step('The logo is on the button', async () => {
+      await projectsActions.checkGithubLogo();
+    });
+  });
+});
+
+/** Some visitors want to use the project, and others want to read its code. */
+test('a project that lives outside GitHub also has a button to its code', async ({ projectsActions }) => {
   await test.step('Bring the poster to the front', async () => {
-    await projectsActions.clickDot(unfinished.name);
+    await projectsActions.clickDot(withCode.name);
+    await projectsActions.checkText(withCode.name);
   });
 
-  await test.step('There is a note and no button', async () => {
-    await projectsActions.checkNoteWithoutButton(unfinished.note);
+  await test.step('The second button leads to the code', async () => {
+    await projectsActions.checkCodeButton(withCode.address);
+  });
+});
+
+/** The words must not fade just before the click. */
+test('the buttons stay readable under the mouse', async ({ projectsActions }) => {
+  await test.step('Bring a project with two buttons to the front', async () => {
+    await projectsActions.clickDot(withCode.name);
+    await projectsActions.checkText(withCode.name);
+  });
+
+  await test.step('Move the mouse over them', async () => {
+    await projectsActions.checkHoverKeepsColour();
+  });
+});
+
+/** A button that leads nowhere looks broken. */
+testEach(unfinished, ({ name, note }) => {
+  test(`"${name}" has no link and says so instead of showing a button`, async ({ projectsActions }) => {
+    await test.step('Bring the poster to the front', async () => {
+      await projectsActions.clickDot(name);
+      await projectsActions.checkText(name);
+    });
+
+    await test.step('There is a note and no button', async () => {
+      await projectsActions.checkNoteWithoutButton(note);
+    });
+  });
+});
+
+/** Nobody should look for a project that is not ready yet. */
+testEach(comingSoon, (name) => {
+  test(`the poster of "${name}" says that it is not ready`, async ({ projectsActions }) => {
+    await test.step('Bring the poster to the front', async () => {
+      await projectsActions.clickDot(name);
+      await projectsActions.checkFrontPoster(name);
+    });
+
+    await test.step('It has a ribbon', async () => {
+      await projectsActions.checkRibbon(ribbon);
+    });
+  });
+});
+
+/** A ribbon on everything would mean nothing. */
+test('a finished project has no ribbon', async ({ projectsActions }) => {
+  await test.step('Look at the first poster', async () => {
+    await projectsActions.checkFrontPoster(first);
+    await projectsActions.checkNoRibbon();
   });
 });
 

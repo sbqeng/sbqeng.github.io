@@ -15,6 +15,10 @@ export interface Project {
   link?: string;
   button?: string;
   note?: string;
+  /** Where the source code is, when the link leads somewhere else. */
+  code?: string;
+  /** A few words across the corner of the poster, for a project that is not ready. */
+  ribbon?: string;
 }
 
 const NEEDED_LINES = ['name', 'tagline', 'credit', 'text', 'art'] as const;
@@ -25,6 +29,7 @@ function checkProject(project: Partial<Project>, position: number): void {
   const missing = NEEDED_LINES.filter((line) => !project[line]);
   if (missing.length) throw new ProjectListError(name, `add the missing lines: ${missing.join(', ')}`);
   if (project.link && !project.link.startsWith('https://')) throw new ProjectListError(name, 'the link must start with https://');
+  if (project.code && !project.code.startsWith('https://')) throw new ProjectListError(name, 'the address in "code:" must start with https://');
   if (project.link && !project.button) throw new ProjectListError(name, 'a project with a link needs a "button:" line, the text of the button');
   if (!project.link && !project.note) throw new ProjectListError(name, 'a project without a link needs a "note:" line that says why');
 }

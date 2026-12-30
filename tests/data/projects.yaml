@@ -7,6 +7,8 @@ posters:
   - The Four Agents
   - Deeply Concerned Committee
   - My Digital Showcase
+  - GeoCode
+  - HypeScore
 
 # Where the poster and its button lead.
 links:
@@ -15,8 +17,21 @@ links:
   - { name: The Four Agents, address: https://github.com/sbqeng/Typescript_AI_Agents_Tests_Automation }
   - { name: My Digital Showcase, address: https://github.com/sbqeng/sbqeng.github.io }
 
+# The button to GitHub shows its logo.
+githubButtons: [Tessella, The Four Agents, My Digital Showcase]
+
+# The button of this project does not lead to GitHub, so it has a second one for the code.
+withCode: { name: Mosaic Market, address: https://github.com/sbqeng/mosaic-market }
+
 # A project without a link says why.
-unfinished: { name: Deeply Concerned Committee, note: English version on its way }
+unfinished:
+  - { name: Deeply Concerned Committee, note: English version on its way }
+  - { name: GeoCode, note: Work in progress }
+  - { name: HypeScore, note: Work in progress }
+
+# These have a ribbon across the corner of the poster.
+comingSoon: [GeoCode, HypeScore]
+ribbon: Coming soon
 
 # The section had another name before.
 oldAddress: accomplishments

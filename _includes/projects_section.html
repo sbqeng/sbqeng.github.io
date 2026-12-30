@@ -9,6 +9,7 @@
 {% for project in site.data.projects %}
 											<a class="proj-poster"{% if project.link %} href="{{ project.link }}" target="_blank" rel="noopener"{% endif %} tabindex="-1">
 												<span class="proj-art">{% include projects/{{ project.art }}.html %}</span>
+												{% if project.ribbon %}<span class="proj-ribbon">{{ project.ribbon | escape }}</span>{% endif %}
 												<span class="proj-words"><span class="proj-tagline">{{ project.tagline | escape }}</span><strong{% if project.name.size > 10 %} class="proj-long"{% endif %}>{{ project.name | escape }}</strong><span class="proj-credit">{{ project.credit | escape }}</span></span>
 											</a>
 {% endfor %}
@@ -17,7 +18,10 @@
 {% for project in site.data.projects %}
 											<div class="proj-text" role="group" aria-label="{{ project.name | escape }}">
 												<p>{{ project.text | escape }}</p>
-												{% if project.link %}<a class="proj-btn" href="{{ project.link }}" target="_blank" rel="noopener">{{ project.button | escape }}<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>{% else %}<span class="proj-note">{{ project.note | escape }}</span>{% endif %}
+												<div class="proj-buttons">
+												{% if project.link %}<a class="proj-btn" href="{{ project.link }}" target="_blank" rel="noopener">{% if project.link contains "github.com" %}{% include github_mark.svg %}{% endif %}{{ project.button | escape }}<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>{% else %}<span class="proj-note">{{ project.note | escape }}</span>{% endif %}
+												{% if project.code %}<a class="proj-btn proj-code" href="{{ project.code }}" target="_blank" rel="noopener">{% include github_mark.svg %}See the code</a>{% endif %}
+												</div>
 											</div>
 {% endfor %}
 										</div>
