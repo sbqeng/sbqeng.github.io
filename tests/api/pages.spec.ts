@@ -1,5 +1,6 @@
 /** HTTP answers for pages: what is served, what is a 404, and what must never be served. */
-import { test, expect } from '@playwright/test';
+import { expect } from '@playwright/test';
+import { test } from '../support/api';
 import { SECTION_IDS } from '../support/sections';
 import { NOT_SECTION_ADDRESSES, ODD_ADDRESSES, BROKEN_ENCODING_ADDRESSES, PRIVATE_ADDRESSES } from '../data/addresses';
 import { testEach } from '../support/test-each';
@@ -14,9 +15,11 @@ test.describe('pages that exist', () => {
     });
   });
 
-  test('the page contains every section', async ({ request }) => {
-    const html = await (await request.get('/')).text();
-    for (const id of SECTION_IDS) expect(html, id).toContain(`<section id="${id}"`);
+  /** A section can disappear when its file is not included. */
+  test('the page contains every section', async ({ siteApiActions }) => {
+    await test.step('All sections are in the page', async () => {
+      await siteApiActions.checkSections(SECTION_IDS);
+    });
   });
 });
 

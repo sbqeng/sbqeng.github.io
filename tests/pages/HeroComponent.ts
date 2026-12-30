@@ -35,6 +35,10 @@ export class HeroComponent {
     });
   }
 
+  async height(): Promise<number> {
+    return (await this.root.boundingBox())!.height;
+  }
+
   async text(): Promise<string> {
     return this.root.evaluate((el) => el.textContent ?? '');
   }

@@ -16,10 +16,10 @@ export const HERO_SERVICES = [
 export const HERO_SERVICE_COUNT = 5;
 /** Topics the owner asked to see in the banner. */
 export const HERO_TOPICS = ['Appium', 'MongoDB', 'PostgreSQL', 'MySQL', 'Vector DBs', 'FIX API', 'Jenkins'];
-/** The tools and checks the owner asked for on the first two cards, by card number. */
+/** The tools and checks the owner asked for on the first two cards. */
 export const HERO_TOOLBOXES = [
-  ['Playwright', 'Selenium', 'Cypress', 'WebdriverIO', 'Appium', 'Maestro', 'Requests', 'QuickFIX', 'WebSocket client', 'Pytest', 'Mocha', 'Chai', 'unittest', 'Jest', 'Node.js', 'Allure', 'ReportPortal', 'Python', 'TypeScript'],
-  ['RAG', 'AI agents', 'Drift', 'Bias', 'Safety', 'DeepEval'],
+  { card: { number: 1, title: HERO_SERVICES[0].card }, tools: ['Playwright', 'Selenium', 'Cypress', 'WebdriverIO', 'Appium', 'Maestro', 'Requests', 'QuickFIX', 'WebSocket client', 'Pytest', 'Mocha', 'Chai', 'unittest', 'Jest', 'Node.js', 'Allure', 'ReportPortal', 'Python', 'TypeScript'] },
+  { card: { number: 2, title: HERO_SERVICES[1].card }, tools: ['RAG', 'AI agents', 'Drift', 'Bias', 'Safety', 'DeepEval'] },
 ];
 
 export const RECOMMENDATION_COUNT = 20;

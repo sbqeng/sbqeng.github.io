@@ -4,6 +4,7 @@ import { testEach } from '../support/test-each';
 import { PHONE } from '../data/site-facts';
 
 const SECTION_TOP_LIMIT = 120; // a section heading must land within this many pixels of the window top
+const LAST_SECTION = SECTION_IDS[SECTION_IDS.length - 1];
 
 test.describe('desktop menu', () => {
   test.beforeEach(async ({ home }) => { await home.open(); });
@@ -47,11 +48,16 @@ test.describe('desktop menu', () => {
     await expect(home.resume.primaryButton).toBeInViewport();
   });
 
-  test('clicking every item one after another always ends on the last one', async ({ home, page }) => {
-    for (const id of SECTION_IDS) await home.menu.link(id).click();
-    const last = SECTION_IDS[SECTION_IDS.length - 1];
-    await expect(page).toHaveURL(new RegExp(`/${last}$`));
-    await expect(home.menu.highlightedLinks).toHaveCount(1);
+  /** An impatient visitor clicks again before the page has stopped scrolling. */
+  test('clicking every item one after another always ends on the last one', async ({ menuActions, siteActions }) => {
+    await test.step('Click every menu item', async () => {
+      await menuActions.clickItems(SECTION_IDS);
+    });
+
+    await test.step('The last one is highlighted, and the address is its own', async () => {
+      await menuActions.checkOnlyHighlightedItem(LAST_SECTION);
+      await siteActions.checkAddress(`/${LAST_SECTION}`);
+    });
   });
 
   test('the Resume buttons are visible after choosing Online Resume', async ({ home }) => {

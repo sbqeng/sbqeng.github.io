@@ -48,6 +48,6 @@ export class SiteActions {
 
   @step('Check that the address is')
   async checkAddress(path: string): Promise<void> {
-    expect(new URL(this.home.page.url()).pathname).toBe(path);
+    await expect.poll(() => new URL(this.home.page.url()).pathname).toBe(path);
   }
 }

@@ -48,12 +48,16 @@ test.describe('the Blog section on the home page', () => {
     await expect(home.blog.cardTitles).toHaveText(newest);
   });
 
-  test('every sticky note has a habit and a status', async ({ home }) => {
-    await home.open();
-    await expect(home.blog.notes).toHaveCount(NOTE_COUNT);
-    for (const { habit, status } of NOTES) {
-      await expect(home.blog.notes.filter({ hasText: habit })).toContainText(status);
-    }
+  /** The joke is in the status, so a note without it makes no sense. */
+  test('every sticky note has a habit and a status', async ({ siteActions, blogActions }) => {
+    await test.step('Open the home page', async () => {
+      await siteActions.openHomePage();
+    });
+
+    await test.step('All the notes are there, with the right status', async () => {
+      await blogActions.checkNoteCount(NOTE_COUNT);
+      await blogActions.checkNotes(NOTES);
+    });
   });
 });
 
@@ -125,11 +129,15 @@ test.describe('posts', () => {
     await expect(page).toHaveURL(new RegExp(`${SAMPLE_POST_ADDRESS}$`));
   });
 
-  test('Markdown becomes real headings, lists, code, tables and pictures', async ({ home }) => {
-    await home.open(SAMPLE_POST_ADDRESS);
-    for (const [name, element] of Object.entries(home.blog.formattedParts)) {
-      await expect(element, name).toBeVisible();
-    }
+  /** A post is written as plain text, and must not look like it. */
+  test('Markdown becomes real headings, lists, code, tables and pictures', async ({ blogActions }) => {
+    await test.step('Open the sample post, which has all of them', async () => {
+      await blogActions.openPage(SAMPLE_POST_ADDRESS);
+    });
+
+    await test.step('Each one is shown', async () => {
+      await blogActions.checkFormattedParts();
+    });
   });
 
   test('a post does not scroll sideways on a phone', async ({ home, page }) => {

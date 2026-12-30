@@ -1,5 +1,6 @@
 /** Files the page needs: they exist, have the right type, and are not empty. */
-import { test, expect } from '@playwright/test';
+import { expect } from '@playwright/test';
+import { test } from '../support/api';
 import fs from 'node:fs';
 import path from 'node:path';
 import { testEach } from '../support/test-each';
@@ -8,6 +9,7 @@ const ROOT = path.resolve(__dirname, '../..');
 const list = (dir: string, extension: string) =>
   fs.readdirSync(path.join(ROOT, dir)).filter((f) => f.endsWith(extension)).map((f) => `${dir}/${f}`);
 
+const LEAST_LOCAL_FILES = 25;
 const TYPES: Record<string, string> = { css: 'text/css', js: 'javascript', jpg: 'image/jpeg', png: 'image/png', pdf: 'pdf' };
 const typeOf = (file: string) => TYPES[file.split('.').pop()!];
 
@@ -45,15 +47,11 @@ test('resume PDF is served as a PDF and starts with the PDF marker', async ({ re
   expect((await response.body()).subarray(0, 5).toString()).toBe('%PDF-');
 });
 
-test('every local file the page points to exists', async ({ request }) => {
-  const html = (await (await request.get('/')).text()).replace(/<!--[\s\S]*?-->/g, '');
-  const files = [...html.matchAll(/(?:src|href)="(static\/[^"#?]+)"/g)].map((m) => m[1]);
-  expect(files.length).toBeGreaterThan(25);
-  const missing: string[] = [];
-  for (const file of new Set(files)) {
-    if ((await request.get('/' + file)).status() !== 200) missing.push(file);
-  }
-  expect(missing).toEqual([]);
+/** A wrong file name shows up as a hole in the page. */
+test('every local file the page points to exists', async ({ siteApiActions }) => {
+  await test.step('The server sends each of them', async () => {
+    await siteApiActions.checkLocalFiles(LEAST_LOCAL_FILES);
+  });
 });
 
 test('scripts are loaded in an order that works (shared helpers before the code that uses them)', async ({ request }) => {

@@ -89,6 +89,11 @@ function draftDates(folder = path.join(ROOT, '_drafts')): string[] {
     .map((file) => readTopLines(fs.readFileSync(path.join(folder, file), 'utf8')).date ?? '9999-12-31');
 }
 
+/** Every picture of a post: the ones in the text and its own image in the list. */
+export function picturesOf(post: Post): string[] {
+  return post.image ? [...post.pictures, post.image] : post.pictures;
+}
+
 /** Where a test build shows the drafts, such as /posts/sample-post/. The live site has none of them. */
 export function draftAddresses(folder = path.join(ROOT, '_drafts')): string[] {
   if (!fs.existsSync(folder)) return [];

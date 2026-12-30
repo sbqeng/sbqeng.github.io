@@ -8,6 +8,10 @@
  */
 import { test as base, expect } from '@playwright/test';
 import { HomePage } from '../pages/HomePage';
+import { BlogActions } from '../actions/BlogActions';
+import { HeroActions } from '../actions/HeroActions';
+import { MenuActions } from '../actions/MenuActions';
+import { RecommendationsActions } from '../actions/RecommendationsActions';
 import { ContentActions } from '../actions/ContentActions';
 import { MissionActions } from '../actions/MissionActions';
 import { ProjectsActions } from '../actions/ProjectsActions';
@@ -24,6 +28,10 @@ interface SiteFixtures {
   pageErrors: string[];
   home: HomePage;
   siteActions: SiteActions;
+  blogActions: BlogActions;
+  heroActions: HeroActions;
+  menuActions: MenuActions;
+  recommendationsActions: RecommendationsActions;
   contentActions: ContentActions;
   missionActions: MissionActions;
   projectsActions: ProjectsActions;
@@ -38,6 +46,10 @@ export const test = base.extend<SiteFixtures>({
     await use(new HomePage(page));
   },
   siteActions: async ({ home }, use) => { await use(new SiteActions(home)); },
+  blogActions: async ({ home }, use) => { await use(new BlogActions(home)); },
+  heroActions: async ({ home }, use) => { await use(new HeroActions(home)); },
+  menuActions: async ({ home }, use) => { await use(new MenuActions(home)); },
+  recommendationsActions: async ({ home }, use) => { await use(new RecommendationsActions(home)); },
   contentActions: async ({ home }, use) => { await use(new ContentActions(home)); },
   missionActions: async ({ home }, use) => { await use(new MissionActions(home)); },
   projectsActions: async ({ home }, use) => { await use(new ProjectsActions(home)); },

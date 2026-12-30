@@ -51,9 +51,15 @@ test.describe('arrows', () => {
     await expect(home.recommendations.counter).toHaveText(at(1));
   });
 
-  test('clicking next once for every quote comes back to the start', async ({ home }) => {
-    for (let click = 0; click < TOTAL; click++) await home.recommendations.nextArrow.click();
-    await expect(home.recommendations.counter).toHaveText(at(1));
+  /** A skipped quote would only show up after a whole round. */
+  test('clicking next once for every quote comes back to the start', async ({ recommendationsActions }) => {
+    await test.step('Go through all the quotes', async () => {
+      await recommendationsActions.clickNext(TOTAL);
+    });
+
+    await test.step('The first quote is shown again', async () => {
+      await recommendationsActions.checkCounter(1, TOTAL);
+    });
   });
 
   testEach(['previousArrow', 'nextArrow'] as const, (side) => {
