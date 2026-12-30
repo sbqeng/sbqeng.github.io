@@ -2,6 +2,7 @@
 import { test, expect } from '@playwright/test';
 import fs from 'node:fs';
 import path from 'node:path';
+import { testEach } from '../support/test-each';
 
 const ROOT = path.resolve(__dirname, '../..');
 const list = (dir: string, extension: string) =>
@@ -12,25 +13,25 @@ const typeOf = (file: string) => TYPES[file.split('.').pop()!];
 
 test.describe('own stylesheets and scripts', () => {
   const files = [...list('static/assets/css', '.css'), ...list('static/assets/js', '.js')];
-  for (const file of files) {
+  testEach(files, (file) => {
     test(`${file} is served, typed correctly and not empty`, async ({ request }) => {
       const response = await request.get('/' + file);
       expect(response.status()).toBe(200);
       expect(response.headers()['content-type']).toContain(typeOf(file));
       expect((await response.body()).length).toBeGreaterThan(50);
     });
-  }
+  });
 });
 
 test.describe('recommender photos', () => {
-  for (const file of list('static/images/recommenders', '.jpg')) {
+  testEach(list('static/images/recommenders', '.jpg'), (file) => {
     test(`${file} is a small JPEG`, async ({ request }) => {
       const response = await request.get('/' + file);
       expect(response.status()).toBe(200);
       expect(response.headers()['content-type']).toContain('image/jpeg');
       expect((await response.body()).length).toBeLessThan(60_000);
     });
-  }
+  });
 
   test('there are 19 photos (20 recommenders, one has no photo on LinkedIn)', async () => {
     expect(list('static/images/recommenders', '.jpg')).toHaveLength(19);

@@ -1,5 +1,6 @@
 /** The side menu: where it scrolls to, the address it shows, and how it behaves on a phone. */
 import { test, expect, SECTION_IDS } from '../support/site';
+import { testEach } from '../support/test-each';
 import { PHONE } from '../data/site-facts';
 
 const SECTION_TOP_LIMIT = 120; // a section heading must land within this many pixels of the window top
@@ -7,7 +8,7 @@ const SECTION_TOP_LIMIT = 120; // a section heading must land within this many p
 test.describe('desktop menu', () => {
   test.beforeEach(async ({ home }) => { await home.open(); });
 
-  for (const id of SECTION_IDS) {
+  testEach(SECTION_IDS, (id) => {
     test(`"${id}" scrolls to the section content and shows /${id}`, async ({ home, page }) => {
       await home.menu.link(id).click();
       await expect(page).toHaveURL(new RegExp(`/${id}$`));
@@ -15,7 +16,7 @@ test.describe('desktop menu', () => {
       await expect.poll(() => home.contentTop(id)).toBeGreaterThanOrEqual(0);
       await expect(home.menu.link(id)).toHaveClass(/active/);
     });
-  }
+  });
 
   test('only one menu item is highlighted at a time', async ({ home, page }) => {
     await home.menu.link('blog').click();
@@ -77,12 +78,12 @@ test.describe('phone menu', () => {
     await expect(page).toHaveURL(/\/resume$/);
   });
 
-  for (const id of SECTION_IDS) {
+  testEach(SECTION_IDS, (id) => {
     test(`the "${id}" heading is not hidden under the top bar`, async ({ home, page }) => {
       await home.menu.chooseOnPhone(id);
       await expect(page).toHaveURL(new RegExp(`/${id}$`));
       const barBottom = await home.menu.topBar.evaluate((el) => el.getBoundingClientRect().bottom);
       await expect.poll(() => home.contentTop(id)).toBeGreaterThanOrEqual(barBottom);
     });
-  }
+  });
 });

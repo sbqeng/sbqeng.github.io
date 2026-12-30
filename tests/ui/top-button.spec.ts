@@ -1,5 +1,6 @@
 /** The "Back to top" button: when it is there, what it does and that it stays clear of the sidebar. */
 import { test } from '../support/site';
+import { testEach } from '../support/test-each';
 import { readTestData } from '../support/test-data';
 import { PHONE } from '../data/site-facts';
 import type { TopButtonData } from '../data/types';
@@ -18,7 +19,7 @@ test('is hidden at the top of the page', async ({ siteActions, topButtonActions 
 });
 
 /** The address must change too, or a reload would jump back down to the section. */
-for (const section of sections) {
+testEach(sections, (section) => {
   test(`takes the visitor from "${section}" back to the top and the plain address`, async ({ siteActions, topButtonActions }) => {
     await test.step('Open a section far down the page', async () => {
       await siteActions.openSection(section);
@@ -39,7 +40,7 @@ for (const section of sections) {
       await siteActions.checkAddress('/');
     });
   });
-}
+});
 
 /** Some visitors do not see the arrow or do not use a mouse. */
 test('works with the keyboard and has a name for screen readers', async ({ siteActions, topButtonActions }) => {
@@ -71,7 +72,7 @@ test('works on a phone', async ({ siteActions, topButtonActions }) => {
 });
 
 /** The sidebar gets wider with the window, and the button must never cover it. */
-for (const { width, height } of windows) {
+testEach(windows, ({ width, height }) => {
   test(`stays beside the sidebar, not on it, in a ${width}px wide window`, async ({ siteActions, topButtonActions }) => {
     await test.step('Open a section in a window of this size', async () => {
       await siteActions.resizeWindow(width, height);
@@ -82,4 +83,4 @@ for (const { width, height } of windows) {
       await topButtonActions.checkBesideSidebar();
     });
   });
-}
+});

@@ -1,5 +1,6 @@
 /** The Online Resume section: expandable cards, and the two buttons at the bottom. */
 import { test } from '../support/site';
+import { testEach } from '../support/test-each';
 import { readTestData } from '../support/test-data';
 import type { ResumeData } from '../data/types';
 
@@ -22,7 +23,7 @@ test('has the agreed cards and only the first one is open at the start', async (
 });
 
 /** The cards share one row, so opening one makes room by closing the others. */
-for (const card of cards) {
+testEach(cards, (card) => {
   test(`opening "${card}" leaves only that card open`, async ({ resumeActions }) => {
     await test.step(`Open the "${card}" card`, async () => {
       await resumeActions.openCard(card);
@@ -32,7 +33,7 @@ for (const card of cards) {
       await resumeActions.checkOnlyOpenCard(card);
     });
   });
-}
+});
 
 /** A double click must not leave the visitor with everything closed. */
 test('clicking the open card again keeps it open', async ({ resumeActions }) => {

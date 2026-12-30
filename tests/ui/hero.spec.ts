@@ -1,5 +1,6 @@
 /** The top banner: five services, a "Talk to me" button, and clicking. (Timing is in carousels.spec.ts.) */
 import { test, expect } from '../support/site';
+import { testEach } from '../support/test-each';
 import { HERO_SERVICES, HERO_SERVICE_COUNT, HERO_TOOLBOXES, HERO_TOPICS, OWNER, SCREEN_WIDTHS } from '../data/site-facts';
 
 const [first, second] = HERO_SERVICES;
@@ -23,15 +24,15 @@ test('mentions the topics the owner asked for', async ({ home }) => {
   for (const topic of HERO_TOPICS) expect(text, topic).toContain(topic);
 });
 
-for (const [index, tools] of HERO_TOOLBOXES.entries()) {
+testEach(HERO_TOOLBOXES.entries(), ([index, tools]) => {
   test(`the "${HERO_SERVICES[index].card}" card lists its whole toolbox`, async ({ home }) => {
     await home.hero.showService(index);
     for (const tool of tools) await expect(home.hero.frontCard, tool).toContainText(tool);
   });
-}
+});
 
 test.describe('no card cuts off its text, and the page below does not jump', () => {
-  for (const width of SCREEN_WIDTHS) {
+  testEach(SCREEN_WIDTHS, (width) => {
     test(`at ${width}px wide`, async ({ home, page }) => {
       await page.setViewportSize({ width, height: 800 });
       const heightAtStart = (await home.hero.root.boundingBox())!.height;
@@ -41,7 +42,7 @@ test.describe('no card cuts off its text, and the page below does not jump', () 
         expect((await home.hero.root.boundingBox())!.height, `card ${index + 1}`).toBe(heightAtStart);
       }
     });
-  }
+  });
 });
 
 test('"Talk to me" is one button that opens LinkedIn in a new tab', async ({ home }) => {

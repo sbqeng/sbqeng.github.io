@@ -4,6 +4,7 @@ import { readable } from '../support/html';
 import { newestPosts, readPosts, type Post } from '../support/posts';
 import { BLOG_ADDRESS, FEED_ADDRESS, SAMPLE_POST_ADDRESS } from '../data/addresses';
 import { HOME_PAGE_POST_LIMIT, OWNER, SAMPLE_POST } from '../data/site-facts';
+import { testEach } from '../support/test-each';
 
 test('the list of posts answers 200 as HTML', async ({ request }) => {
   const response = await request.get(BLOG_ADDRESS);
@@ -28,7 +29,7 @@ const homePageAddresses = newestPosts(HOME_PAGE_POST_LIMIT).map((post) => post.a
 const isOnHomePage = (post: Post) => homePageAddresses.includes(post.address);
 
 /** Runs for every file in _posts, so a new post is covered as soon as it is added. */
-for (const post of readPosts()) {
+testEach(readPosts(), (post) => {
   test.describe(`the post "${post.title}"`, () => {
     test('answers 200 with its title and description for link previews', async ({ request }) => {
       const response = await request.get(post.address);
@@ -54,4 +55,4 @@ for (const post of readPosts()) {
       }
     });
   });
-}
+});
