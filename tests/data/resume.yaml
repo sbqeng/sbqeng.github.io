@@ -8,6 +8,8 @@ roles:
   - Test Automation Architect
   - ML & AI Testing
 
+fact: 6000 tests a night. They work while I sleep. Best team I ever had.
+
 # In page order. The first card is open when the page starts.
 cards:
   - AI / ML quality
@@ -16,7 +18,6 @@ cards:
 
 pdfPath: static/files/Sviatoslav_Bordovskyi_Resume.pdf
 
-# Claims the owner does not want in this section ("6000" lives only in Projects, under "Also on my record").
+# Claims the owner does not want in this section.
 forbiddenClaims:
   - 11+
-  - "6000"

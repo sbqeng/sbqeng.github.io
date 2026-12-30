@@ -1,4 +1,4 @@
-/* Projects: film posters in a half circle, the text of the front one, and the accomplishments. */
+/* Projects: film posters in a half circle and the text of the front one. */
 #projects { overflow: hidden; overflow: clip; } /* the outer posters may be cut off, but never make the page scroll sideways */
 .proj-show { --proj-width: clamp(200px, 24vw, 270px); position: relative; }
 
@@ -44,11 +44,6 @@
 .proj-dots button[aria-current="true"]::before { width: 26px; background: var(--t-accent); opacity: 1; }
 .proj-nav button:focus-visible, #main .proj-btn:focus-visible { outline: 2px solid var(--t-accent-text); outline-offset: 2px; }
 
-.proj-record h4 { margin: 0 0 0.8em; }
-.proj-record dl { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin: 0; }
-.proj-record dl div { padding-left: 14px; border-left: 4px solid var(--t-accent); line-height: 1.45; }
-.proj-record dt { margin: 0; color: var(--t-head); font-weight: 700; }
-.proj-record dd { margin: 2px 0 0; padding: 0; font-size: 0.9em; }
 
 /* What moves on the front poster. Everything stands still on the others. */
 .proj-tile-loose, .proj-eyes { transform-box: fill-box; transform-origin: 50% 50%; }
@@ -80,7 +75,6 @@
 
 @media screen and (max-width: 736px) {
 	.proj-show { --proj-width: min(62vw, 250px); }
-	.proj-record dl { grid-template-columns: 1fr; }
 }
 @media (prefers-reduced-motion: reduce) {
 	.proj-poster *, #main .proj-poster, .proj-text { animation: none !important; transition: none !important; }

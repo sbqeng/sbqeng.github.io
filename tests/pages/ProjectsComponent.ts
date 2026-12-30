@@ -1,6 +1,6 @@
 import type { Locator, Page } from '@playwright/test';
 
-/** The Projects section: film posters in a half circle, the text of the front one, arrows, dots and the short record. */
+/** The Projects section: film posters in a half circle, the text of the front one, arrows and dots. */
 export class ProjectsComponent {
   constructor(private readonly page: Page) {}
 
@@ -13,7 +13,6 @@ export class ProjectsComponent {
   get dotRow(): Locator { return this.root.locator('.proj-dots'); }
   get nextArrow(): Locator { return this.page.getByRole('button', { name: 'Next project' }); }
   get previousArrow(): Locator { return this.page.getByRole('button', { name: 'Previous project' }); }
-  get record(): Locator { return this.root.locator('.proj-record dt'); }
 
   textOf(name: string): Locator {
     return this.root.getByRole('group', { name, exact: true });

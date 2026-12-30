@@ -1,4 +1,4 @@
-{%- comment -%} The Projects section of the home page: film posters in a half circle (one per entry in _data/projects.yml), the text of the front one, and the accomplishments. {%- endcomment -%}
+{%- comment -%} The Projects section of the home page: film posters in a half circle (one per entry in _data/projects.yml) and the text of the front one. {%- endcomment -%}
 							<section id="projects">
 								<div class="container">
 									<h3>Projects</h3>
@@ -26,14 +26,6 @@
 											<div class="proj-dots">{% for project in site.data.projects %}<button type="button" aria-label="Show {{ project.name | escape }}"></button>{% endfor %}</div>
 											<button type="button" class="proj-arrow next" aria-label="Next project"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
 										</div>
-									</div>
-									<div class="proj-record">
-										<h4>Also on my record</h4>
-										<dl>
-											<div><dt>6000 tests a night</dt><dd>So efficient that even my toaster cheers me on.</dd></div>
-											<div><dt>7 projects at the same time</dt><dd>Delivered on time. Legend says it was the coffee.</dd></div>
-											<div><dt>Team mentoring</dt><dd>I told them to think outside the box. Now half of them code in circles.</dd></div>
-										</dl>
 									</div>
 								</div>
 							</section>

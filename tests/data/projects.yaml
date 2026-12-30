@@ -11,12 +11,6 @@ projects:
 
 unfinished: { name: Deeply Concerned Committee, note: English version on its way }
 
-# What is left of the old Accomplishments section.
-record:
-  - 6000 tests a night
-  - 7 projects at the same time
-  - Team mentoring
-
 # The section had another name before.
 oldAddress: accomplishments
 newSection: projects

@@ -3,7 +3,7 @@ import { test } from '../support/site';
 import { readTestData } from '../support/test-data';
 import type { ResumeData } from '../data/types';
 
-const { title, roles, cards, pdfPath, forbiddenClaims } = readTestData<ResumeData>('resume');
+const { title, roles, fact, cards, pdfPath, forbiddenClaims } = readTestData<ResumeData>('resume');
 const [firstCard, secondCard, thirdCard] = cards;
 
 test.beforeEach(async ({ siteActions }) => {
@@ -72,8 +72,15 @@ test('the title and role badges are the agreed ones', async ({ resumeActions }) 
   });
 });
 
-/** The same number in two sections looks like padding. */
-test('has no "11+ years" claim and no number repeated from Projects', async ({ resumeActions }) => {
+/** It is the one number a recruiter remembers. */
+test('says how many tests run every night', async ({ resumeActions }) => {
+  await test.step('The line is the one the owner chose', async () => {
+    await resumeActions.checkFact(fact);
+  });
+});
+
+/** The owner wants the work to speak, not the years. */
+test('has no "11+ years" claim', async ({ resumeActions }) => {
   await test.step('None of the unwanted claims is in the section', async () => {
     await resumeActions.checkClaimsAreAbsent(forbiddenClaims);
   });

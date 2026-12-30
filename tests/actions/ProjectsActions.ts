@@ -90,9 +90,4 @@ export class ProjectsActions {
     await expect(this.projects.visibleText.filter({ hasText: note })).toBeVisible();
     await expect(this.projects.button).toHaveCount(0);
   }
-
-  @step('Check that the short record says')
-  async checkRecord(facts: string[]): Promise<void> {
-    await expect(this.projects.record).toHaveText(facts);
-  }
 }

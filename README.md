@@ -80,7 +80,7 @@ One scrolling page with five sections and a side menu, plus the [blog](#️-writ
 | **Top banner** | Five rotating service cards ("What I can build for you"): test frameworks (UI, API, WebSocket, mobile), AI & LLM quality, high-load API testing, data and database testing, CI/CD. A "Talk to me" button opens my LinkedIn. |
 | **Mission** | "I make software *boringly reliable*" with five rotating phrases, each with its own four achievement badges, plus my mission paragraph. |
 | **Blog** | "Things I Can Do, and Write About": the newest post as a big card, up to three more beside it, and my habits as bug tickets on sticky notes. |
-| **Projects** | Five film posters in a half circle that turn by themselves. A click opens the project. Below them, a short record of results at work. |
+| **Projects** | Five film posters in a half circle that turn by themselves. A click opens the project. |
 | **Online Resume** | Three expandable cards with a typed terminal "test run", then "View full resume" and "Download PDF". |
 | **Recommendations** | All 20 LinkedIn recommendations, one at a time, with photos, arrows, dots, keyboard and swipe. |
 
@@ -380,9 +380,9 @@ There is no line-coverage percentage because the site is plain browser scripts. 
 | **Side menu** | Scroll target, one active item, clean address, double click, Resume buttons visible, phone menu opens and closes, heading not hidden under the top bar | Swipe gestures to open the phone menu |
 | **Top banner** | Five cards, the toolboxes on the first two, no cut-off text at any width, dots, click to switch, 10 s rotation, pause on hover and off-screen, reduced motion, "Talk to me" target, square corners, height on wide screens | The look of banner cards two to five |
 | **Mission** | Paragraph word for word, five phrases with four different badges each, rotation and pause, keyboard use | Emoji rendering on every operating system |
-| **Projects** | The posters in order, arrows past both ends, keyboard, also from the button that hides, a click on a side poster, where each one leads, a real click that opens the project in a new tab, a swipe on a phone, a project without a link, 8 s rotation and pauses, the short record. What the server sends: every poster with all its words, equal links, light pictures. Mistakes in the project list | The moving pictures on the posters |
+| **Projects** | The posters in order, arrows past both ends, keyboard, also from the button that hides, a click on a side poster, where each one leads, a real click that opens the project in a new tab, a swipe on a phone, a project without a link, 8 s rotation and pauses. What the server sends: every poster with all its words, equal links, light pictures. Mistakes in the project list | The moving pictures on the posters |
 | **Recommendations** | 20 quotes, photos load, arrows centred and side by side on phones, dots, keyboard, wrap-around, 8 s rotation and pauses, reduced motion | Touch swipe, the stack of small photos in the header |
-| **Online Resume** | Three cards, one open at a time, keyboard, title and badges, buttons and their targets | The typed terminal animation text |
+| **Online Resume** | Three cards, one open at a time, the "6000 tests a night" line, keyboard, title and badges, buttons and their targets | The typed terminal animation text |
 | **Blog** | Newest posts on the home page in the same order as the list, sticky notes, list of posts, a post page, way back to every home section, theme kept, RSS feed, link preview tags. Every post by itself: file name, title, description, pictures, its place on the home page, in the list and in the feed. The text sent to dev.to | Very long posts, the feed in a real reader, dev.to itself |
 | **Back to top** | Hidden at the top, works from three sections, keyboard, phone, clear of the sidebar at every sidebar width | The scroll animation itself |
 | **Theme** | Light default even on a dark computer, remembered after reload, bad saved value, both switches, phone button | Colour contrast of every text and background pair |

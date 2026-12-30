@@ -4,7 +4,7 @@ import { PHONE } from '../data/site-facts';
 import { readTestData } from '../support/test-data';
 import type { ProjectsData } from '../data/types';
 
-const { projects, unfinished, record, swipe, oldAddress, newSection } = readTestData<ProjectsData>('projects');
+const { projects, unfinished, swipe, oldAddress, newSection } = readTestData<ProjectsData>('projects');
 const names = projects.map((project) => project.name);
 const [first, second] = names;
 const last = names[names.length - 1];
@@ -125,13 +125,6 @@ test.describe('on a phone', () => {
       await projectsActions.swipe(swipe);
       await projectsActions.checkFrontPoster(first);
     });
-  });
-});
-
-/** They had a section of their own before. */
-test('the accomplishments are listed under the posters', async ({ projectsActions }) => {
-  await test.step('All of them are there', async () => {
-    await projectsActions.checkRecord(record);
   });
 });
 

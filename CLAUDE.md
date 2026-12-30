@@ -68,7 +68,7 @@ CI (`.github/workflows/tests.yml`) runs all of this on every pull request, then 
 - Never touch the blog link. Never show a phone number.
 - The Mission paragraph ("My mission? To ensure ...") stays word for word unless the owner asks.
 - Do not change the resume PDF unless asked.
-- Do not repeat numbers or claims across sections (for example the "6000 nightly tests" lives only in Projects, under "Also on my record").
+- Do not repeat numbers or claims across sections (for example the "6000 nightly tests" lives only in Online Resume).
 - Jokes must make sense to people who do not write code (recruiters read this too).
 - Ask before naming a new employer publicly.
 - Light theme is the default; it does not follow the computer's setting.

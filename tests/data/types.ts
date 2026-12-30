@@ -12,7 +12,6 @@ export interface ContentData {
 export interface ProjectsData {
   projects: Array<{ name: string; address: string }>;
   unfinished: { name: string; note: string };
-  record: string[];
   pictures: string[];
   largestPicture: number;
   linksPerProject: number;
@@ -25,6 +24,7 @@ export interface ProjectsData {
 export interface ResumeData {
   title: string;
   roles: string[];
+  fact: string;
   cards: string[];
   pdfPath: string;
   forbiddenClaims: string[];
