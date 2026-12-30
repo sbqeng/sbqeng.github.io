@@ -1,0 +1,106 @@
+/** The Projects section: which posters it has, how they turn and where they lead. (Timing is in carousels.spec.ts.) */
+import { test } from '../support/site';
+import { readTestData } from '../support/test-data';
+import type { ProjectsData } from '../data/types';
+
+const { projects, unfinished, record, oldAddress, newSection } = readTestData<ProjectsData>('projects');
+const names = projects.map((project) => project.name);
+const [first, second] = names;
+const last = names[names.length - 1];
+
+test.beforeEach(async ({ siteActions }) => {
+  await siteActions.openHomePage();
+});
+
+/** The owner chose the projects and their order. */
+test('shows every project, starting with the first', async ({ projectsActions }) => {
+  await test.step('All posters are there', async () => {
+    await projectsActions.checkPosters(names);
+  });
+
+  await test.step('The first one is in front, with its text', async () => {
+    await projectsActions.checkFrontPoster(first);
+    await projectsActions.checkText(first);
+  });
+});
+
+/** The posters stand in a circle, so there is no dead end. */
+test('the arrows turn the posters, also past the first and the last one', async ({ projectsActions }) => {
+  await test.step('Back from the first poster comes the last one', async () => {
+    await projectsActions.clickPrevious();
+    await projectsActions.checkFrontPoster(last);
+  });
+
+  await test.step('Forward from the last poster comes the first one', async () => {
+    await projectsActions.clickNext();
+    await projectsActions.checkFrontPoster(first);
+  });
+});
+
+/** Not everybody uses a mouse. */
+test('the arrow keys turn the posters', async ({ projectsActions }) => {
+  await test.step('The right key goes forward', async () => {
+    await projectsActions.pressKey('ArrowRight');
+    await projectsActions.checkFrontPoster(second);
+  });
+
+  await test.step('The left key goes back', async () => {
+    await projectsActions.pressKey('ArrowLeft');
+    await projectsActions.checkFrontPoster(first);
+  });
+});
+
+/** A visitor who clicks a half-hidden poster wants to see it first, not to leave the website. */
+test('clicking a poster at the side brings it to the front', async ({ projectsActions }) => {
+  await test.step('Click the next poster', async () => {
+    await projectsActions.clickNextPosterWithoutLeaving();
+  });
+
+  await test.step('It is in front now', async () => {
+    await projectsActions.checkFrontPoster(second);
+  });
+});
+
+/** A poster is a promise, and the link keeps it. */
+for (const { name, address } of projects.filter((project) => project.address)) {
+  test(`"${name}" leads to its project`, async ({ projectsActions }) => {
+    await test.step('Bring the poster to the front', async () => {
+      await projectsActions.clickDot(name);
+      await projectsActions.checkText(name);
+    });
+
+    await test.step('The poster and the button lead to the right place', async () => {
+      await projectsActions.checkLinks(address);
+    });
+  });
+}
+
+/** A button that leads nowhere looks broken. */
+test('a project without a link says so instead of showing a button', async ({ projectsActions }) => {
+  await test.step('Bring the poster to the front', async () => {
+    await projectsActions.clickDot(unfinished.name);
+  });
+
+  await test.step('There is a note and no button', async () => {
+    await projectsActions.checkNoteWithoutButton(unfinished.note);
+  });
+});
+
+/** They had a section of their own before. */
+test('the accomplishments are listed under the posters', async ({ projectsActions }) => {
+  await test.step('All of them are there', async () => {
+    await projectsActions.checkRecord(record);
+  });
+});
+
+/** People may have saved or shared the old address. */
+test('the old address of the accomplishments opens Projects', async ({ siteActions }) => {
+  await test.step('Open the old address', async () => {
+    await siteActions.openSection(oldAddress);
+  });
+
+  await test.step('Projects opens, with its new address', async () => {
+    await siteActions.checkHighlightedSection(newSection);
+    await siteActions.checkAddress(`/${newSection}`);
+  });
+});

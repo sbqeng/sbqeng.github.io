@@ -4,7 +4,9 @@
 	if (typeof module === 'object' && module.exports) module.exports = api;
 	else root.SiteRoutes = api;
 })(typeof self !== 'undefined' ? self : this, function () {
-	var SECTIONS = ['mission', 'blog', 'accomplishments', 'resume', 'recommendations'];
+	var SECTIONS = ['mission', 'blog', 'projects', 'resume', 'recommendations'];
+	// Sections that got a new name. Links people saved must keep working.
+	var OLD_NAMES = { accomplishments: 'projects' };
 
 	// Percent codes such as "%72esume" mean "resume". Broken codes such as "%" give "" instead of an error.
 	function decode(text) {
@@ -14,6 +16,7 @@
 	// One shared step for every input: decode percent codes, ignore letter case.
 	function knownSection(name) {
 		var id = decode(String(name)).toLowerCase();
+		if (Object.prototype.hasOwnProperty.call(OLD_NAMES, id)) id = OLD_NAMES[id];
 		return SECTIONS.indexOf(id) === -1 ? null : id;
 	}
 

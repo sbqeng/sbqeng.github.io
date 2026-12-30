@@ -1,5 +1,5 @@
 /**
- * Auto-rotating carousels (hero banner, Mission phrases, Recommendations) share this one helper.
+ * Auto-rotating carousels (hero banner, Mission phrases, Projects, Recommendations) share this one helper.
  *
  * It owns the boring parts: wrapping the index, the timer, and pausing when the user hovers or
  * focuses, when the tab is hidden, when the carousel is off-screen, or when the visitor prefers
@@ -14,6 +14,15 @@
 	function wrapIndex(index, count) {
 		if (!count || count < 1) return 0;
 		return ((index % count) + count) % count;
+	}
+
+	/**
+	 * How far item `index` stands from the current one when all items form a circle: -1 is just before it, 1 just after.
+	 * Of the two ways around, it takes the shorter one.
+	 */
+	function placeAround(index, current, count) {
+		var steps = wrapIndex(index - current, count);
+		return steps > count / 2 ? steps - count : steps;
 	}
 
 	/** 7 -> "07", 12 -> "12". */
@@ -83,5 +92,23 @@
 		};
 	}
 
-	return { wrapIndex: wrapIndex, padTwo: padTwo, create: create };
+	/** The left and right arrow keys and a swipe inside `area` move the carousel. */
+	function connectControls(area, rotator) {
+		var SWIPE_MIN_PX = 50;
+		var swipeStartX = null;
+
+		area.addEventListener('keydown', function (event) {
+			if (event.key === 'ArrowLeft') { rotator.previous(); event.preventDefault(); }
+			if (event.key === 'ArrowRight') { rotator.next(); event.preventDefault(); }
+		});
+		area.addEventListener('touchstart', function (event) { swipeStartX = event.touches[0].clientX; }, { passive: true });
+		area.addEventListener('touchend', function (event) {
+			if (swipeStartX === null) return;
+			var distance = event.changedTouches[0].clientX - swipeStartX;
+			if (Math.abs(distance) > SWIPE_MIN_PX) distance < 0 ? rotator.next() : rotator.previous();
+			swipeStartX = null;
+		});
+	}
+
+	return { wrapIndex: wrapIndex, placeAround: placeAround, connectControls: connectControls, padTwo: padTwo, create: create };
 });

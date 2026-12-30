@@ -1,0 +1,39 @@
+{%- comment -%} The Projects section of the home page: film posters in a half circle (one per entry in _data/projects.yml), the text of the front one, and the accomplishments. {%- endcomment -%}
+							<section id="projects">
+								<div class="container">
+									<h3>Projects</h3>
+									<p>Things I built. All of them real, some of them even finished.</p>
+									<div class="proj-show" role="group" aria-roledescription="carousel" aria-label="Projects">
+{%- comment -%} The posters are for eyes and mouse only: the text, the button and the dots below say and do the same for a keyboard or a screen reader. {%- endcomment -%}
+										<div class="proj-stage" aria-hidden="true">
+{% for project in site.data.projects %}
+											<a class="proj-poster"{% if project.link %} href="{{ project.link }}" target="_blank" rel="noopener"{% endif %} tabindex="-1">
+												<span class="proj-art">{% include projects/{{ project.art }}.html %}</span>
+												<span class="proj-words"><span class="proj-tagline">{{ project.tagline | escape }}</span><strong{% if project.name.size > 10 %} class="proj-long"{% endif %}>{{ project.name | escape }}</strong><span class="proj-credit">{{ project.credit | escape }}</span></span>
+											</a>
+{% endfor %}
+										</div>
+										<div class="proj-texts">
+{% for project in site.data.projects %}
+											<div class="proj-text" role="group" aria-label="{{ project.name | escape }}">
+												<p>{{ project.text | escape }}</p>
+												{% if project.link %}<a class="proj-btn" href="{{ project.link }}" target="_blank" rel="noopener">{{ project.button | escape }}<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>{% else %}<span class="proj-note">{{ project.note | escape }}</span>{% endif %}
+											</div>
+{% endfor %}
+										</div>
+										<div class="proj-nav">
+											<button type="button" class="proj-arrow prev" aria-label="Previous project"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+											<div class="proj-dots">{% for project in site.data.projects %}<button type="button" aria-label="Show {{ project.name | escape }}"></button>{% endfor %}</div>
+											<button type="button" class="proj-arrow next" aria-label="Next project"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+										</div>
+									</div>
+									<div class="proj-record">
+										<h4>Also on my record</h4>
+										<dl>
+											<div><dt>6000 tests a night</dt><dd>So efficient that even my toaster cheers me on.</dd></div>
+											<div><dt>7 projects at the same time</dt><dd>Delivered on time. Legend says it was the coffee.</dd></div>
+											<div><dt>Team mentoring</dt><dd>I told them to think outside the box. Now half of them code in circles.</dd></div>
+										</dl>
+									</div>
+								</div>
+							</section>

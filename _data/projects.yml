@@ -1,0 +1,41 @@
+# The posters in the Projects section, in this order. To add a project, copy a block and change it (up to 10 look good).
+# name     the big title on the poster
+# tagline  the line above the title
+# credit   the small line under the title
+# text     what the project does, shown under the poster
+# art      the picture: a file in _includes/projects/ without ".html"
+# link     where the button and the poster lead, and "button" is its text. Without a link, the text of "note" is shown instead.
+- name: Tessella
+  tagline: Every failed test hides a story
+  credit: Starring one stubborn bug
+  text: It explains why each test failed, drafts the bug ticket and proposes a fix. A person approves everything, so nobody has to argue with a robot.
+  art: tiles
+  link: https://github.com/sbqeng/tessella
+  button: See it on GitHub
+- name: Mosaic Market
+  tagline: The shop that breaks on purpose
+  credit: Based on real bugs
+  text: An online tile shop with customers called “slow”, “locked” and “problem”. Testers practise on it, and nobody gets the wrong tiles delivered.
+  art: crack
+  link: https://mosaic-market.github.io/
+  button: Open the shop
+- name: The Four Agents
+  tagline: You give the goal. They write the test.
+  credit: No humans were replaced
+  text: Four AI agents plan, write, debug and check a test. They only make suggestions. Ordinary code makes the decisions.
+  art: robots
+  link: https://github.com/sbqeng/Typescript_AI_Agents_Tests_Automation
+  button: See it on GitHub
+- name: Deeply Concerned Committee
+  tagline: The family is fine. The news is not.
+  credit: Short cartoons about long news
+  text: Short satirical cartoons about an ordinary Ukrainian family, a phone at one percent, and a grandmother with a plan for everything.
+  art: phone
+  note: English version on its way
+- name: My Digital Showcase
+  tagline: Bugs check in. They do not check out.
+  credit: Tested by its own owner
+  text: A free template, rebuilt, with a blog and a small army of automated tests. Yes, my own website has a test team. It is me.
+  art: spider
+  link: https://github.com/sbqeng/sbqeng.github.io
+  button: See how it is built

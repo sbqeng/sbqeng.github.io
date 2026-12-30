@@ -6,7 +6,7 @@ Guide for anyone (human or AI) changing this repository. Keep it short and true;
 
 Sviatoslav Bordovskyi's personal website: https://sbqeng.github.io/
 A static one-page site (HTML5 UP "Read Only" template) on GitHub Pages, plus a small blog at `/posts/`. GitHub Pages builds the blog with Jekyll by itself.
-Sections, in page order: `mission`, `blog`, `accomplishments`, `resume`, `recommendations`.
+Sections, in page order: `mission`, `blog`, `projects`, `resume`, `recommendations`.
 
 ## Where things are
 
@@ -17,10 +17,11 @@ Sections, in page order: `mission`, `blog`, `accomplishments`, `resume`, `recomm
 | `_layouts/`, `posts/index.html`, `_config.yml` | `blog.html` (frame), `post.html` (one post), the list of posts, Jekyll settings |
 | `_includes/`, `_data/known_issues.yml` | `sidebar.html` (the one side menu for every page), `blog_section.html` (Blog section of the home page: newest posts and sticky notes); the texts on the sticky notes |
 | `404.html` | Redirect page for section addresses (`/resume`) and the "not found" page |
-| `static/assets/css/` | `main.css` (template, do not edit), `theme.css` (light/dark, sidebar), `mission.css` (hero, Mission), `recommendations.css`, `resume.css`, `blog.css`, `top-button.css` |
+| `_data/projects.yml`, `_includes/projects_section.html`, `_includes/projects/` | The Projects section: the list of projects (add a project here), the section, and one small picture file per poster |
+| `static/assets/css/` | `main.css` (template, do not edit), `theme.css` (light/dark, sidebar), `mission.css` (hero, Mission), `projects.css`, `recommendations.css`, `resume.css`, `blog.css`, `top-button.css` |
 | `static/assets/js/routes.js` | The list of sections and the address rules (shared by site, 404 page and tests) |
-| `static/assets/js/rotator.js` | The one auto-rotation helper used by every carousel |
-| `static/assets/js/` others | `main.js` (template + menu scrolling), `addons.js` (address handling), `theme.js`, `mission.js`, `recommendations.js`, `resume.js`, `top-button.js` ("Back to top") |
+| `static/assets/js/rotator.js` | The one auto-rotation helper used by every carousel, with the arrow keys and swipe |
+| `static/assets/js/` others | `main.js` (template + menu scrolling), `addons.js` (address handling), `theme.js`, `mission.js`, `projects.js`, `recommendations.js`, `resume.js`, `top-button.js` ("Back to top") |
 | `tests/unit`, `tests/ui`, `tests/api`, `tests/flask_server` | Vitest unit tests, Playwright browser tests, Playwright HTTP tests, Python tests for `server.py` |
 | `tests/visual/`, `.github/workflows/new-pictures.yml` | Visual tests with their saved pictures, and the workflow that takes new ones |
 | `tests/pages/` | Page objects: `HomePage` plus one small component per part of the page (menu, hero, mission, ...) and the shared `carousels.ts` |
@@ -40,6 +41,7 @@ GitHub Pages has no server routing. `/resume` is not a file, so GitHub answers 4
 `404.html` sends known section names to `/?s=resume`; `addons.js` then scrolls to the section and shows the clean `/resume` address.
 Menu clicks use the same code path (`main.js`), so clicking and opening directly look the same.
 Do not add a real file or folder named like a section (also not `resume.html`: GitHub Pages serves it at `/resume`): it would hide this redirect.
+When a section gets a new name, add the old one to `OLD_NAMES` in `routes.js`, so that shared links keep working (`/accomplishments` opens `projects`).
 
 ## Commands
 
@@ -66,7 +68,7 @@ CI (`.github/workflows/tests.yml`) runs all of this on every pull request, then 
 - Never touch the blog link. Never show a phone number.
 - The Mission paragraph ("My mission? To ensure ...") stays word for word unless the owner asks.
 - Do not change the resume PDF unless asked.
-- Do not repeat numbers or claims across sections (for example the "6000 nightly tests" lives only in Accomplishments).
+- Do not repeat numbers or claims across sections (for example the "6000 nightly tests" lives only in Projects, under "Also on my record").
 - Jokes must make sense to people who do not write code (recruiters read this too).
 - Ask before naming a new employer publicly.
 - Light theme is the default; it does not follow the computer's setting.
@@ -87,7 +89,7 @@ Apply these in a practical way, not as a ceremony:
 - **Comments**: short, plain English, say *why* and *what for*. Every function that is not obvious gets a one-line description.
 - JavaScript in `static/assets/js/` is classic browser code (`var`, IIFE, no modules) so it runs without a build. Shared logic is written so that tests can `require` it (see the small wrapper at the top of `routes.js`).
 - Style that depends on the theme uses the CSS variables in `theme.css` (`--t-*`), never hard-coded colours.
-- Unique class names per feature (`hero-`, `mission-`, `rec-`, `res-`, `blog-`, `note-`) because the template has generic ones such as `.row`.
+- Unique class names per feature (`hero-`, `mission-`, `proj-`, `rec-`, `res-`, `blog-`, `note-`) because the template has generic ones such as `.row`.
 
 ## Rules for tests
 

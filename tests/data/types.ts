@@ -5,8 +5,16 @@ export interface ContentData {
   misspelledName: string;
   phoneNumber: string;
   shortestPageTitle: number;
-  accomplishmentPictures: number;
   contactLinks: string[];
+}
+
+/** projects.yaml */
+export interface ProjectsData {
+  projects: Array<{ name: string; address: string }>;
+  unfinished: { name: string; note: string };
+  record: string[];
+  oldAddress: string;
+  newSection: string;
 }
 
 /** resume.yaml */

@@ -73,7 +73,7 @@ test('the title and role badges are the agreed ones', async ({ resumeActions }) 
 });
 
 /** The same number in two sections looks like padding. */
-test('has no "11+ years" claim and no number repeated from Accomplishments', async ({ resumeActions }) => {
+test('has no "11+ years" claim and no number repeated from Projects', async ({ resumeActions }) => {
   await test.step('None of the unwanted claims is in the section', async () => {
     await resumeActions.checkClaimsAreAbsent(forbiddenClaims);
   });

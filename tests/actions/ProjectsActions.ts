@@ -1,0 +1,77 @@
+import { expect } from '@playwright/test';
+import type { HomePage } from '../pages/HomePage';
+import type { ProjectsComponent } from '../pages/ProjectsComponent';
+import { step } from '../support/step';
+
+/** What a visitor does with the project posters, and what they must see there. */
+export class ProjectsActions {
+  private readonly projects: ProjectsComponent;
+
+  constructor(home: HomePage) {
+    this.projects = home.projects;
+  }
+
+  @step('Click the arrow to the next project')
+  async clickNext(): Promise<void> {
+    await this.projects.nextArrow.click();
+  }
+
+  @step('Click the arrow to the previous project')
+  async clickPrevious(): Promise<void> {
+    await this.projects.previousArrow.click();
+  }
+
+  @step('Click the dot of the project')
+  async clickDot(name: string): Promise<void> {
+    await this.projects.dot(name).click();
+  }
+
+  @step('Press on the keyboard, with the arrow button selected')
+  async pressKey(key: string): Promise<void> {
+    await this.projects.nextArrow.press(key);
+  }
+
+  /** The posters must be on screen, because the mouse clicks a place and not an element. */
+  @step('Click the poster to the right of the front one, which must not open its link')
+  async clickNextPosterWithoutLeaving(): Promise<void> {
+    await this.projects.frontPoster.scrollIntoViewIfNeeded();
+    expect(await this.projects.clickEdgeOfNextPoster(), 'the click opens the link').toBe(false);
+  }
+
+  @step('Check that the posters are, in this order')
+  async checkPosters(names: string[]): Promise<void> {
+    await expect(this.projects.titles).toHaveText(names);
+  }
+
+  @step('Check that the front poster is')
+  async checkFrontPoster(name: string): Promise<void> {
+    await expect(this.projects.frontTitle).toHaveText(name);
+  }
+
+  @step('Check that the only text under the posters is about')
+  async checkText(name: string): Promise<void> {
+    await expect(this.projects.visibleText).toHaveCount(1);
+    await expect(this.projects.visibleText).toHaveAttribute('aria-label', name);
+  }
+
+  /** `noopener` stops the new tab from controlling the page it came from. */
+  @step('Check that the poster and the button open in a new tab')
+  async checkLinks(address: string): Promise<void> {
+    for (const link of [this.projects.frontPoster, this.projects.button]) {
+      await expect(link).toHaveAttribute('href', address);
+      await expect(link).toHaveAttribute('target', '_blank');
+      await expect(link).toHaveAttribute('rel', /noopener/);
+    }
+  }
+
+  @step('Check that there is no button, only the note')
+  async checkNoteWithoutButton(note: string): Promise<void> {
+    await expect(this.projects.button).toHaveCount(0);
+    await expect(this.projects.visibleText).toContainText(note);
+  }
+
+  @step('Check that the short record says')
+  async checkRecord(facts: string[]): Promise<void> {
+    await expect(this.projects.record).toHaveText(facts);
+  }
+}

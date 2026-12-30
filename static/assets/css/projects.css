@@ -1,0 +1,87 @@
+/* Projects: film posters in a half circle, the text of the front one, and the accomplishments. */
+#projects { overflow: hidden; overflow: clip; } /* the outer posters may be cut off, but never make the page scroll sideways */
+.proj-show { --proj-width: clamp(200px, 24vw, 270px); position: relative; }
+
+.proj-stage { position: relative; height: calc(var(--proj-width) * 1.45); margin-bottom: 26px; perspective: 1500px; }
+#main .proj-poster {
+	position: absolute; top: 0; left: 50%; width: var(--proj-width); height: 100%; margin-left: calc(var(--proj-width) / -2);
+	container-type: inline-size; overflow: hidden; border: 0; border-radius: 4px; background: #0e1218; box-shadow: 0 0 0 1px var(--t-card-line), 0 22px 44px rgba(15, 23, 36, 0.35); cursor: pointer;
+	z-index: calc(5 - var(--depth, 0));
+	transform: translateX(calc(var(--place, 0) * 68%)) translateZ(calc(var(--depth, 0) * -190px)) rotateY(calc(var(--place, 0) * -34deg));
+	filter: brightness(calc(1 - var(--depth, 0) * 0.22));
+	transition: transform 0.85s cubic-bezier(0.3, 0.8, 0.25, 1), filter 0.85s, opacity 0.5s;
+}
+/* With more than five projects, the ones behind wait out of sight. */
+#main .proj-poster.is-away { opacity: 0; pointer-events: none; }
+#main .proj-poster:not([href]).is-front { cursor: default; }
+
+/* One poster. Its sizes are shares of its own width (cqw), so it looks the same at every size. The colours are the same in both themes. */
+.proj-art { position: absolute; inset: 3cqw 3cqw 24cqw; overflow: hidden; -webkit-mask: linear-gradient(#000 60%, transparent 94%); mask: linear-gradient(#000 60%, transparent 94%); }
+.proj-art svg, .proj-art img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; }
+.proj-words { position: absolute; right: 4cqw; bottom: 6.5cqw; left: 4cqw; line-height: 1.25; text-align: center; }
+.proj-tagline { display: block; color: #ffd08a; font-size: 5cqw; }
+#wrapper .proj-words strong { display: block; margin: 2cqw 0 2.4cqw; color: #fff; font: 600 13cqw/1.05 Fraunces, Georgia, serif; }
+#wrapper .proj-words strong.proj-long { font-size: 9.6cqw; }
+.proj-credit { display: block; color: #9fb0c2; font-size: 4.4cqw; }
+
+/* All texts share one grid cell, so the page does not jump when they change. */
+.proj-texts { display: grid; }
+.proj-text { grid-area: 1 / 1; display: flex; flex-direction: column; align-items: center; visibility: hidden; opacity: 0; text-align: center; transition: opacity 0.35s, visibility 0.35s; }
+.proj-text.is-front { visibility: visible; opacity: 1; }
+.proj-text p { max-width: 34em; margin: 0 0 16px; }
+#main .proj-btn { display: inline-flex; align-items: center; gap: 8px; margin-top: auto; padding: 14px 22px; border: 0; border-radius: 2em; background: #ffb84d; color: #0b121d; font-size: 15px; font-weight: 700; line-height: 1; }
+#main .proj-btn:hover { background: #ffc873; }
+.proj-note { margin-top: auto; padding: 13px 20px; border: 1px solid var(--t-chip-line); border-radius: 2em; background: var(--t-chip-bg); color: var(--t-chip-fg); font-size: 15px; font-weight: 700; line-height: 1; }
+
+.proj-nav { display: flex; align-items: center; justify-content: center; gap: 18px; margin: 20px 0 2.4em; }
+.proj-nav button { all: unset; box-sizing: border-box; cursor: pointer; }
+.proj-nav .proj-arrow { display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; border: 1px solid var(--t-card-line); border-radius: 50%; background: var(--t-card); color: var(--t-accent-text); }
+.proj-nav .proj-arrow:hover { border-color: var(--t-accent); }
+.proj-dots { display: flex; }
+/* The dot is small, but the area to press is bigger. */
+.proj-dots button { padding: 10px 4px; }
+.proj-dots button::before { content: ""; display: block; width: 9px; height: 9px; border-radius: 9px; background: var(--t-muted); opacity: 0.4; transition: width 0.3s; }
+.proj-dots button[aria-current="true"]::before { width: 26px; background: var(--t-accent); opacity: 1; }
+.proj-nav button:focus-visible, #main .proj-btn:focus-visible { outline: 2px solid var(--t-accent-text); outline-offset: 2px; }
+
+.proj-record h4 { margin: 0 0 0.8em; }
+.proj-record dl { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin: 0; }
+.proj-record dl div { padding-left: 14px; border-left: 4px solid var(--t-accent); line-height: 1.45; }
+.proj-record dt { margin: 0; color: var(--t-head); font-weight: 700; }
+.proj-record dd { margin: 2px 0 0; padding: 0; font-size: 0.9em; }
+
+/* What moves on the front poster. Everything stands still on the others. */
+.proj-tile-loose, .proj-eyes { transform-box: fill-box; transform-origin: 50% 50%; }
+.is-front .proj-tile-loose { animation: proj-fall 5s cubic-bezier(0.5, 0, 0.5, 1) infinite; }
+.is-front .proj-tile-glow { animation: proj-glow 2.4s ease-in-out infinite alternate; }
+.proj-crack path { fill: none; stroke: #140c08; stroke-linejoin: bevel; stroke-dasharray: 1; }
+.is-front .proj-crack path { animation: proj-crack 5s ease-out infinite; }
+.is-front .proj-robot { animation: proj-bounce 1.2s ease-in-out infinite alternate; }
+.is-front .proj-robot:nth-of-type(even) { animation-delay: -0.6s; }
+.is-front .proj-eyes { animation: proj-blink 2.6s infinite; }
+.is-front .proj-moon { animation: proj-moon 2.4s ease-in-out infinite alternate; }
+.proj-blackout { position: absolute; inset: 0; background: #05070d; opacity: 0.1; }
+.is-front .proj-blackout { animation: proj-flicker 3.2s steps(1) infinite; }
+.is-front .proj-family { animation: proj-closer 3s ease-in-out infinite alternate; }
+.is-front .proj-spider { animation: proj-drop 4s ease-in-out infinite; }
+.proj-bug { transform-box: fill-box; transform-origin: 50% 50%; }
+.is-front .proj-bug { animation: proj-wriggle 0.45s ease-in-out infinite alternate; }
+
+@keyframes proj-fall { 0%, 14%, 90%, 100% { transform: none; } 22% { transform: rotate(9deg); } 28% { transform: rotate(-4deg) translateY(2px); } 52%, 72% { transform: translate(16px, 66px) rotate(108deg); } }
+@keyframes proj-glow { to { opacity: 1; } }
+@keyframes proj-crack { 0% { stroke-dashoffset: 1; } 10%, 22% { stroke-dashoffset: 0.8; } 34%, 48% { stroke-dashoffset: 0.4; } 62%, 100% { stroke-dashoffset: 0; } }
+@keyframes proj-bounce { to { translate: 0 -9px; } }
+@keyframes proj-blink { 0%, 88%, 100% { transform: none; } 93% { transform: scaleY(0.1); } }
+@keyframes proj-moon { to { opacity: 0.75; } }
+@keyframes proj-flicker { 0%, 40%, 68% { opacity: 0; } 18% { opacity: 0.35; } 22% { opacity: 0.05; } 56% { opacity: 0.55; } 60% { opacity: 0.1; } 64% { opacity: 0.4; } }
+@keyframes proj-closer { to { transform: scale(1.06); } }
+@keyframes proj-drop { 0%, 100% { transform: translateY(-34px); } 45%, 60% { transform: translateY(16px); } }
+@keyframes proj-wriggle { from { transform: rotate(-9deg); } to { transform: rotate(9deg); } }
+
+@media screen and (max-width: 736px) {
+	.proj-show { --proj-width: min(62vw, 250px); }
+	.proj-record dl { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+	.proj-poster *, #main .proj-poster, .proj-text { animation: none !important; transition: none !important; }
+}

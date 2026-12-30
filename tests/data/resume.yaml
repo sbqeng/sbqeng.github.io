@@ -16,7 +16,7 @@ cards:
 
 pdfPath: static/files/Sviatoslav_Bordovskyi_Resume.pdf
 
-# Claims the owner does not want in this section ("6000" lives only in Accomplishments).
+# Claims the owner does not want in this section ("6000" lives only in Projects, under "Also on my record").
 forbiddenClaims:
   - 11+
   - "6000"

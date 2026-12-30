@@ -1,0 +1,22 @@
+# The Projects section: the posters in page order, and what is written under them.
+# When _data/projects.yml changes, change it here too.
+
+# Where the poster and its button lead. An empty address means that the project has no link yet.
+projects:
+  - { name: Tessella, address: https://github.com/sbqeng/tessella }
+  - { name: Mosaic Market, address: https://mosaic-market.github.io/ }
+  - { name: The Four Agents, address: https://github.com/sbqeng/Typescript_AI_Agents_Tests_Automation }
+  - { name: Deeply Concerned Committee, address: "" }
+  - { name: My Digital Showcase, address: https://github.com/sbqeng/sbqeng.github.io }
+
+unfinished: { name: Deeply Concerned Committee, note: English version on its way }
+
+# What is left of the old Accomplishments section.
+record:
+  - 6000 tests a night
+  - 7 projects at the same time
+  - Team mentoring
+
+# The section had another name before.
+oldAddress: accomplishments
+newSection: projects
