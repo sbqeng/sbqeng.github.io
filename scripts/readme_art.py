@@ -21,7 +21,7 @@ FONT = 'font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif"'
 # Which spec files belong to which area of the coverage donut: label, spec files, colour.
 AREAS = [("addresses and menu", ["ui/routing", "ui/navigation", "api/pages"], "#0969da"),
          ("page sections", ["ui/carousels", "ui/hero", "ui/mission", "ui/projects",
-                            "ui/recommendations", "ui/resume"], "#2da44e"),
+                            "ui/recommendations", "ui/resume", "api/projects"], "#2da44e"),
          ("files and links", ["api/assets", "api/links", "api/search-engines"], "#e8590c"),
          ("layout and theme", ["ui/layout", "ui/theme", "ui/top-button"], "#8250df"),
          ("content and accessibility", ["ui/content", "ui/accessibility"], "#0f9d9a"),

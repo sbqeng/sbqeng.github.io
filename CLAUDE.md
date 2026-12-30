@@ -28,7 +28,7 @@ Sections, in page order: `mission`, `blog`, `projects`, `resume`, `recommendatio
 | `tests/actions/` | The steps that tests are written with: one class per part of the page (`ResumeActions`), each method named with `@step` |
 | `tests/data/` | What the tests expect and the values they try, in YAML: one file per part of the page, its shape in `types.ts`. `site-facts.ts` and `addresses.ts` hold the values of tests that are not moved to YAML yet |
 | `tests/errors/` | Our own error classes, one file per class |
-| `tests/support/` | The shared `test` (adds the actions, `home` and the "no JavaScript errors" rule), `@step`, the YAML reader, HTML helpers for API tests, the reader of the post files, and the GitHub-Pages-like test server |
+| `tests/support/` | The shared `test` (adds the actions, `home` and the "no JavaScript errors" rule), `@step`, the YAML reader, the `test` for API tests written with actions (`api.ts`), HTML helpers for them, the readers of the post files and of the project list, and the GitHub-Pages-like test server |
 | `allurerc.mjs`, `scripts/test-report.ts`, `assets/email/` | The test report: its settings, the text of the comment and the email, and the pictures of the email (after changing an SVG, save it as a PNG again, 1200 × 400). The `report` job in `tests.yml` runs them; the setup is in the README ("Test report") |
 | `assets/readme/`, `scripts/readme_art.py` | The pictures in README.md and the script that draws them. Never edit an SVG by hand: run `python3 scripts/readme_art.py` (it reads the real test counts and the README roadmap), then `python3 scripts/readme_art.py --check` to see if numbers typed in the README text are stale |
 | `.claude/skills/` | Step-by-step guides that Claude Code loads when they fit: `write-post` (blog posts), `share-post` (LinkedIn, X, Threads and dev.to texts, accounts and times), `write-tests` (adding, running and fixing tests) and `refactor-tests` (moving an old test file to the standards). `.claude/settings.json` turns on Anthropic's Skill Creator plugin, for testing and improving them |
@@ -138,7 +138,7 @@ Older test files do not follow all of this yet. Write new tests this way, and mo
 - Test good cases, bad cases (broken input, unknown addresses) and edge cases (first and last item, wrap-around, empty values).
 - Unit tests (`tests/unit`) cover pure logic; UI tests cover what a visitor sees; API tests cover HTTP answers and files. A unit test calls one function and checks the answer, so it uses `expect` directly and needs no actions.
 - Rules that are the same for every carousel go in `tests/ui/carousels.spec.ts`; add the new carousel to `tests/pages/carousels.ts`.
-- Every file in `_posts/` is tested by itself (`tests/support/posts.ts` reads the folder): a new post needs no new test.
+- Every file in `_posts/` is tested by itself (`tests/support/posts.ts` reads the folder): a new post needs no new test. `tests/support/projects.ts` does the same for `_data/projects.yml`; only the UI tests need the new project in `tests/data/projects.yaml`.
 
 **Always**
 

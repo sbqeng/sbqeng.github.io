@@ -23,6 +23,27 @@ export class ProjectsComponent {
     return this.page.getByRole('button', { name: `Show ${name}`, exact: true });
   }
 
+  /** Moves one finger sideways over the front poster. A minus means to the left. */
+  async swipe(distance: number): Promise<void> {
+    await this.frontPoster.scrollIntoViewIfNeeded();
+    const front = (await this.frontPoster.boundingBox())!;
+    const start = { x: front.x + front.width / 2, y: front.y + front.height / 2 };
+    const finger = await this.page.context().newCDPSession(this.page);
+    await finger.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [start] });
+    await finger.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x: start.x + distance, y: start.y }] });
+    await finger.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+  }
+
+  /** Clicks the front poster and gives the address of the tab that opens. The real website is not visited. */
+  async openFrontPoster(address: string): Promise<string> {
+    await this.page.context().route(address, (route) => route.fulfill({ body: 'The project' }));
+    const newTab = this.page.context().waitForEvent('page');
+    await this.frontPoster.click();
+    const tab = await newTab;
+    await tab.waitForURL(address);
+    return tab.url();
+  }
+
   /**
    * Clicks the part of a side poster that sticks out from behind the front one.
    * Tells if the browser then follows the link. (Counting open tabs is not reliable: a new tab appears a moment later.)

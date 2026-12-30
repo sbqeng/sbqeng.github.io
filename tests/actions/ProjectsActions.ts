@@ -48,6 +48,16 @@ export class ProjectsActions {
     expect(await this.projects.clickEdgeOfNextPoster(), 'the click opens the link').toBe(false);
   }
 
+  @step('Swipe over the posters, a minus means to the left')
+  async swipe(distance: number): Promise<void> {
+    await this.projects.swipe(distance);
+  }
+
+  @step('Click the front poster and check that a new tab opens')
+  async openProject(address: string): Promise<void> {
+    expect(await this.projects.openFrontPoster(address)).toBe(address);
+  }
+
   @step('Check that the posters are, in this order')
   async checkPosters(names: string[]): Promise<void> {
     await expect(this.projects.titles).toHaveText(names);

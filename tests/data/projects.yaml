@@ -20,3 +20,15 @@ record:
 # The section had another name before.
 oldAddress: accomplishments
 newSection: projects
+
+# Photos on the posters. The other posters are drawn inside the page.
+pictures:
+  - /static/images/projects/deeply-concerned-committee.jpg
+  - /static/images/projects/mosaic-market.jpg
+largestPicture: 100000 # bytes
+
+# The poster itself and the button under it.
+linksPerProject: 2
+
+# How far a finger moves in a swipe, in pixels.
+swipe: 120

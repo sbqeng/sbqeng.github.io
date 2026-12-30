@@ -1,9 +1,10 @@
 /** The Projects section: which posters it has, how they turn and where they lead. (Timing is in carousels.spec.ts.) */
 import { test } from '../support/site';
+import { PHONE } from '../data/site-facts';
 import { readTestData } from '../support/test-data';
 import type { ProjectsData } from '../data/types';
 
-const { projects, unfinished, record, oldAddress, newSection } = readTestData<ProjectsData>('projects');
+const { projects, unfinished, record, swipe, oldAddress, newSection } = readTestData<ProjectsData>('projects');
 const names = projects.map((project) => project.name);
 const [first, second] = names;
 const last = names[names.length - 1];
@@ -87,6 +88,18 @@ for (const { name, address } of projects.filter((project) => project.address)) {
   });
 }
 
+/** The whole way of a visitor: from the menu address to the project itself. */
+test('a click on the front poster opens the project in a new tab', async ({ siteActions, projectsActions }) => {
+  await test.step('Open the section by its address', async () => {
+    await siteActions.openSection(newSection);
+    await projectsActions.checkFrontPoster(first);
+  });
+
+  await test.step('The project opens beside the website', async () => {
+    await projectsActions.openProject(projects[0].address);
+  });
+});
+
 /** A button that leads nowhere looks broken. */
 test('a project without a link says so instead of showing a button', async ({ projectsActions }) => {
   await test.step('Bring the poster to the front', async () => {
@@ -95,6 +108,23 @@ test('a project without a link says so instead of showing a button', async ({ pr
 
   await test.step('There is a note and no button', async () => {
     await projectsActions.checkNoteWithoutButton(unfinished.note);
+  });
+});
+
+/** On a phone a finger is the first thing people try. */
+test.describe('on a phone', () => {
+  test.use({ viewport: PHONE, hasTouch: true });
+
+  test('a swipe turns the posters both ways', async ({ projectsActions }) => {
+    await test.step('To the left comes the next poster', async () => {
+      await projectsActions.swipe(-swipe);
+      await projectsActions.checkFrontPoster(second);
+    });
+
+    await test.step('To the right comes the one before', async () => {
+      await projectsActions.swipe(swipe);
+      await projectsActions.checkFrontPoster(first);
+    });
   });
 });
 

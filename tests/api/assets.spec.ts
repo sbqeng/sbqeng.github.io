@@ -61,5 +61,6 @@ test('scripts are loaded in an order that works (shared helpers before the code 
   expect(index('routes.js')).toBeLessThan(index('addons.js'));
   expect(index('rotator.js')).toBeLessThan(index('recommendations.js'));
   expect(index('rotator.js')).toBeLessThan(index('mission.js'));
+  expect(index('rotator.js')).toBeLessThan(index('projects.js'));
   expect(index('jquery.min.js')).toBeLessThan(index('main.js'));
 });

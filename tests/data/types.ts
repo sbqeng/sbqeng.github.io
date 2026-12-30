@@ -13,6 +13,10 @@ export interface ProjectsData {
   projects: Array<{ name: string; address: string }>;
   unfinished: { name: string; note: string };
   record: string[];
+  pictures: string[];
+  largestPicture: number;
+  linksPerProject: number;
+  swipe: number;
   oldAddress: string;
   newSection: string;
 }
