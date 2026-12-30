@@ -4,10 +4,10 @@ import { PHONE } from '../data/site-facts';
 import { readTestData } from '../support/test-data';
 import type { ProjectsData } from '../data/types';
 
-const { projects, unfinished, swipe, oldAddress, newSection } = readTestData<ProjectsData>('projects');
-const names = projects.map((project) => project.name);
-const [first, second] = names;
-const last = names[names.length - 1];
+const { posters, links, unfinished, swipe, oldAddress, newSection } = readTestData<ProjectsData>('projects');
+const [first, second] = posters;
+const last = posters[posters.length - 1];
+const [firstLink] = links;
 
 test.beforeEach(async ({ siteActions }) => {
   await siteActions.openHomePage();
@@ -16,7 +16,7 @@ test.beforeEach(async ({ siteActions }) => {
 /** The owner chose the projects and their order. */
 test('shows every project, starting with the first', async ({ projectsActions }) => {
   await test.step('All posters are there', async () => {
-    await projectsActions.checkPosters(names);
+    await projectsActions.checkPosters(posters);
   });
 
   await test.step('The first one is in front, with its text', async () => {
@@ -82,7 +82,7 @@ test('clicking a poster at the side brings it to the front', async ({ projectsAc
 });
 
 /** A poster is a promise, and the link keeps it. */
-for (const { name, address } of projects.filter((project) => project.address)) {
+for (const { name, address } of links) {
   test(`"${name}" leads to its project`, async ({ projectsActions }) => {
     await test.step('Bring the poster to the front', async () => {
       await projectsActions.clickDot(name);
@@ -103,7 +103,7 @@ test('a click on the front poster opens the project in a new tab', async ({ site
   });
 
   await test.step('The project opens beside the website', async () => {
-    await projectsActions.openProject(projects[0].address);
+    await projectsActions.openProject(firstLink.address);
   });
 });
 

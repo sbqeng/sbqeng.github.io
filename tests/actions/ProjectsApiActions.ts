@@ -8,10 +8,10 @@ export class ProjectsApiActions {
   constructor(private readonly request: APIRequestContext) {}
 
   @step('Check that the home page has a poster for each project, in this order')
-  async checkPosters(names: string[]): Promise<void> {
+  async checkPosters(projects: Project[]): Promise<void> {
     const html = readable(await homeHtml(this.request));
     const titles = [...html.matchAll(/<strong[^>]*>([^<]*)<\/strong><span class="proj-credit">/g)].map((match) => match[1]);
-    expect(titles).toEqual(names.map(readable));
+    expect(titles).toEqual(projects.map(({ name }) => readable(name)));
   }
 
   @step('Check that the home page has all the words of the project')

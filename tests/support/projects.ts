@@ -40,3 +40,8 @@ export function parseProjects(text: string): Project[] {
 export function readProjects(): Project[] {
   return parseProjects(fs.readFileSync(path.join(ROOT, '_data/projects.yml'), 'utf8'));
 }
+
+/** The projects that have a link, such as the ones already on GitHub. */
+export function readLinkedProjects(): Array<Project & { link: string }> {
+  return readProjects().filter((project): project is Project & { link: string } => !!project.link);
+}

@@ -1,16 +1,17 @@
 /** What the server answers for the Projects section. The projects come from the website's own list, so a new one is tested by itself. */
 import { test } from '../support/api';
-import { readProjects } from '../support/projects';
+import { readLinkedProjects, readProjects } from '../support/projects';
 import { readTestData } from '../support/test-data';
 import type { ProjectsData } from '../data/types';
 
 const { pictures, largestPicture, linksPerProject, oldAddress } = readTestData<ProjectsData>('projects');
 const projects = readProjects();
+const linkedProjects = readLinkedProjects();
 
 /** Search engines read the page as the server sends it. */
 test('the home page is sent with every project', async ({ projectsApiActions }) => {
   await test.step('Each project has a poster', async () => {
-    await projectsApiActions.checkPosters(projects.map((project) => project.name));
+    await projectsApiActions.checkPosters(projects);
   });
 });
 
@@ -24,10 +25,10 @@ for (const project of projects) {
 }
 
 /** The poster and the button must never lead to different places. */
-for (const { name, link } of projects.filter((project) => project.link)) {
+for (const { name, link } of linkedProjects) {
   test(`the poster and the button of "${name}" have the same link`, async ({ projectsApiActions }) => {
     await test.step('Both lead to the project', async () => {
-      await projectsApiActions.checkLinkCount(link!, linksPerProject);
+      await projectsApiActions.checkLinkCount(link, linksPerProject);
     });
   });
 }

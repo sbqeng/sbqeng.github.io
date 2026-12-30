@@ -10,7 +10,8 @@ export interface ContentData {
 
 /** projects.yaml */
 export interface ProjectsData {
-  projects: Array<{ name: string; address: string }>;
+  posters: string[];
+  links: Array<{ name: string; address: string }>;
   unfinished: { name: string; note: string };
   pictures: string[];
   largestPicture: number;

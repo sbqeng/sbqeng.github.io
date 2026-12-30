@@ -52,7 +52,7 @@ function buildCarousels(home: HomePage): Record<string, Carousel> {
     projects: {
       name: 'projects',
       delay: ROTATION_DELAY.projects,
-      itemCount: readTestData<ProjectsData>('projects').projects.length,
+      itemCount: readTestData<ProjectsData>('projects').posters.length,
       watchedSelector: '.proj-show',
       current: async () => (await projects.frontTitle.textContent()) ?? '',
       bringOnScreen: async () => { await home.scrollTo(projects.dotRow); await home.waitForVisibility('.proj-show', true); },
