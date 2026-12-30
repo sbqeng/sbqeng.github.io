@@ -28,9 +28,9 @@ export interface ProjectsData {
   links: Array<{ name: string; address: string }>;
   githubButtons: string[];
   withCode: { name: string; address: string };
-  unfinished: Array<{ name: string; note: string }>;
-  comingSoon: string[];
-  ribbon: string;
+  buttonSpace: { computer: number; phone: number };
+  unfinished: { name: string; note: string };
+  ribbons: Array<{ name: string; words: string }>;
   pictures: string[];
   largestPicture: number;
   linksPerProject: number;

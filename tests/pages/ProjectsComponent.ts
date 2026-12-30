@@ -27,6 +27,11 @@ export class ProjectsComponent {
     return this.page.getByRole('button', { name: `Show ${name}`, exact: true });
   }
 
+  /** Where a button stands on the page and how big it is. */
+  async placeOf(button: Locator): Promise<{ x: number; y: number; width: number; height: number }> {
+    return (await button.boundingBox())!;
+  }
+
   /** Scrolls until the button is the last thing in the window, so the dots under it are out of sight. */
   async scrollButtonToBottomEdge(): Promise<void> {
     await this.button.evaluate((button) => button.scrollIntoView({ block: 'end', behavior: 'instant' }));

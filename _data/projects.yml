@@ -6,7 +6,7 @@
 # art      the picture: a file in _includes/projects/ without ".html"
 # link     where the button and the poster lead, and "button" is its text. Without a link, the text of "note" is shown instead.
 # code     only when "link" is not GitHub: where the source code is, for a second button
-# ribbon   only for a project that is not ready: a few words across the corner of the poster
+# ribbon   only for a project that is not ready: a few words (Early access, Q1 2027) across the corner of the poster
 - name: Tessella
   tagline: Every failed test hides a story
   credit: Starring one stubborn bug
@@ -32,9 +32,10 @@
 - name: Deeply Concerned Committee
   tagline: The family is fine. The news is not.
   credit: Short cartoons about long news
-  text: Short satirical cartoons about an ordinary Ukrainian family, a phone at one percent, and a grandmother with a plan for everything.
+  text: Short satirical cartoons about a Ukrainian family, a phone at one percent, and a grandmother with a plan. The English version is on its way.
   art: phone
-  note: English version on its way
+  link: https://github.com/sbqeng/Deeply_Concerned_Committee
+  button: Learn more
 - name: My Digital Showcase
   tagline: Bugs check in. They do not check out.
   credit: Tested by its own owner
@@ -47,12 +48,13 @@
   credit: Filmed on location
   text: You type a city or a ZIP code, and it answers with the exact point on the map. It is still being built, so please do not cancel your GPS yet.
   art: map
-  note: Work in progress
-  ribbon: Coming soon
+  link: https://github.com/sbqeng/geolocation_program
+  button: See it on GitHub
+  ribbon: Early access
 - name: HypeScore
   tagline: They promised. We kept the receipts.
-  credit: Out next year. Probably.
+  credit: Out soon. Probably.
   text: Tech leaders love big promises. HypeScore will put each one next to what really happened, with a date, a source and a score.
   art: balloon
   note: Work in progress
-  ribbon: Coming soon
+  ribbon: Q1 2027
