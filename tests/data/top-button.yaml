@@ -5,7 +5,7 @@ name: Back to top
 
 # Sections far enough down to need the button.
 sections:
-  - accomplishments
+  - projects
   - resume
   - recommendations
 

@@ -4,6 +4,7 @@ import { MenuComponent } from './MenuComponent';
 import { ThemeComponent } from './ThemeComponent';
 import { HeroComponent } from './HeroComponent';
 import { MissionComponent } from './MissionComponent';
+import { ProjectsComponent } from './ProjectsComponent';
 import { RecommendationsComponent } from './RecommendationsComponent';
 import { ResumeComponent } from './ResumeComponent';
 import { BlogComponent } from './BlogComponent';
@@ -19,6 +20,7 @@ export class HomePage {
   readonly theme: ThemeComponent;
   readonly hero: HeroComponent;
   readonly mission: MissionComponent;
+  readonly projects: ProjectsComponent;
   readonly recommendations: RecommendationsComponent;
   readonly resume: ResumeComponent;
   readonly blog: BlogComponent;
@@ -30,6 +32,7 @@ export class HomePage {
     this.theme = new ThemeComponent(page);
     this.hero = new HeroComponent(page);
     this.mission = new MissionComponent(page);
+    this.projects = new ProjectsComponent(page);
     this.recommendations = new RecommendationsComponent(page);
     this.resume = new ResumeComponent(page);
     this.blog = new BlogComponent(page);
@@ -45,10 +48,6 @@ export class HomePage {
 
   section(sectionId: string): Locator {
     return this.page.locator(`#${sectionId}`);
-  }
-
-  get accomplishmentPictures(): Locator {
-    return this.section('accomplishments').locator('img');
   }
 
   /** The stock photo that was at the top of the page before the banner with the service cards. */

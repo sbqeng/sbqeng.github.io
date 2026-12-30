@@ -1,0 +1,160 @@
+/** The Projects section: which posters it has, how they turn and where they lead. (Timing is in carousels.spec.ts.) */
+import { test } from '../support/site';
+import { PHONE } from '../data/site-facts';
+import { readTestData } from '../support/test-data';
+import type { ProjectsData } from '../data/types';
+
+const { posters, links, unfinished, swipe, oldAddress, newSection } = readTestData<ProjectsData>('projects');
+const [first, second] = posters;
+const last = posters[posters.length - 1];
+const [firstLink] = links;
+
+test.beforeEach(async ({ siteActions }) => {
+  await siteActions.openHomePage();
+});
+
+/** The owner chose the projects and their order. */
+test('shows every project, starting with the first', async ({ projectsActions }) => {
+  await test.step('All posters are there', async () => {
+    await projectsActions.checkPosters(posters);
+  });
+
+  await test.step('The first one is in front, with its text', async () => {
+    await projectsActions.checkFrontPoster(first);
+    await projectsActions.checkText(first);
+  });
+});
+
+/** The posters stand in a circle, so there is no dead end. */
+test('the arrows turn the posters, also past the first and the last one', async ({ projectsActions }) => {
+  await test.step('Back from the first poster comes the last one', async () => {
+    await projectsActions.clickPrevious();
+    await projectsActions.checkFrontPoster(last);
+  });
+
+  await test.step('Forward from the last poster comes the first one', async () => {
+    await projectsActions.clickNext();
+    await projectsActions.checkFrontPoster(first);
+  });
+});
+
+/** Not everybody uses a mouse. */
+test('the arrow keys turn the posters', async ({ projectsActions }) => {
+  await test.step('The right key goes forward', async () => {
+    await projectsActions.pressKey('ArrowRight');
+    await projectsActions.checkFrontPoster(second);
+  });
+
+  await test.step('The left key goes back', async () => {
+    await projectsActions.pressKey('ArrowLeft');
+    await projectsActions.checkFrontPoster(first);
+  });
+});
+
+/** The button hides together with its project, and the keyboard must not get lost with it. */
+test('the arrow keys keep working from the button of a project', async ({ projectsActions }) => {
+  await test.step('Turn the posters while the button is selected', async () => {
+    await projectsActions.pressKeyOnButton('ArrowRight');
+  });
+
+  await test.step('The keyboard moves to the dot of the new front poster', async () => {
+    await projectsActions.checkFrontPoster(second);
+    await projectsActions.checkSelectedDot(second);
+  });
+});
+
+/** A page that moves by itself makes people lose the line they are reading. */
+test('the page does not jump when the posters turn from the button', async ({ projectsActions }) => {
+  await test.step('Turn the posters', async () => {
+    await projectsActions.checkTurnKeepsPagePlace('ArrowRight', second);
+  });
+});
+
+/** A visitor who clicks a half-hidden poster wants to see it first, not to leave the website. */
+test('clicking a poster at the side brings it to the front', async ({ projectsActions }) => {
+  await test.step('Click the next poster', async () => {
+    await projectsActions.clickNextPosterWithoutLeaving();
+  });
+
+  await test.step('It is in front now', async () => {
+    await projectsActions.checkFrontPoster(second);
+  });
+});
+
+/** A poster is a promise, and the link keeps it. */
+for (const { name, address } of links) {
+  test(`"${name}" leads to its project`, async ({ projectsActions }) => {
+    await test.step('Bring the poster to the front', async () => {
+      await projectsActions.clickDot(name);
+      await projectsActions.checkText(name);
+    });
+
+    await test.step('The poster and the button lead to the right place', async () => {
+      await projectsActions.checkLinks(address);
+    });
+  });
+}
+
+/** The whole way of a visitor: from the menu address to the project itself. */
+test('a click on the front poster opens the project in a new tab', async ({ siteActions, projectsActions }) => {
+  await test.step('Open the section by its address', async () => {
+    await siteActions.openSection(newSection);
+    await projectsActions.checkFrontPoster(first);
+  });
+
+  await test.step('The project opens beside the website', async () => {
+    await projectsActions.openProject(firstLink.address);
+  });
+});
+
+/** A button that leads nowhere looks broken. */
+test('a project without a link says so instead of showing a button', async ({ projectsActions }) => {
+  await test.step('Bring the poster to the front', async () => {
+    await projectsActions.clickDot(unfinished.name);
+  });
+
+  await test.step('There is a note and no button', async () => {
+    await projectsActions.checkNoteWithoutButton(unfinished.note);
+  });
+});
+
+/** On a phone a finger is the first thing people try. */
+test.describe('on a phone', () => {
+  test.use({ viewport: PHONE, hasTouch: true });
+
+  test('a swipe turns the posters both ways', async ({ projectsActions }) => {
+    await test.step('To the left comes the next poster', async () => {
+      await projectsActions.swipe(-swipe);
+      await projectsActions.checkFrontPoster(second);
+    });
+
+    await test.step('To the right comes the one before', async () => {
+      await projectsActions.swipe(swipe);
+      await projectsActions.checkFrontPoster(first);
+    });
+  });
+});
+
+/** People may have saved or shared the old address. */
+test('the old address of the accomplishments opens Projects', async ({ siteActions }) => {
+  await test.step('Open the old address', async () => {
+    await siteActions.openSection(oldAddress);
+  });
+
+  await test.step('Projects opens, with its new address', async () => {
+    await siteActions.checkHighlightedSection(newSection);
+    await siteActions.checkAddress(`/${newSection}`);
+  });
+});
+
+/** The browser cannot find the old name on the page by itself, so the website must scroll. */
+test('an old #hash link on the open page scrolls to Projects', async ({ siteActions }) => {
+  await test.step('Follow the old link', async () => {
+    await siteActions.followHash(oldAddress);
+  });
+
+  await test.step('Projects is on screen, with its new address', async () => {
+    await siteActions.checkSectionOnScreen(newSection);
+    await siteActions.checkAddress(`/${newSection}`);
+  });
+});

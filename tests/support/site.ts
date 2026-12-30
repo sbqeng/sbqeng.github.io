@@ -10,6 +10,7 @@ import { test as base, expect } from '@playwright/test';
 import { HomePage } from '../pages/HomePage';
 import { ContentActions } from '../actions/ContentActions';
 import { MissionActions } from '../actions/MissionActions';
+import { ProjectsActions } from '../actions/ProjectsActions';
 import { ResumeActions } from '../actions/ResumeActions';
 import { SiteActions } from '../actions/SiteActions';
 import { ThemeActions } from '../actions/ThemeActions';
@@ -25,6 +26,7 @@ interface SiteFixtures {
   siteActions: SiteActions;
   contentActions: ContentActions;
   missionActions: MissionActions;
+  projectsActions: ProjectsActions;
   resumeActions: ResumeActions;
   themeActions: ThemeActions;
   topButtonActions: TopButtonActions;
@@ -38,6 +40,7 @@ export const test = base.extend<SiteFixtures>({
   siteActions: async ({ home }, use) => { await use(new SiteActions(home)); },
   contentActions: async ({ home }, use) => { await use(new ContentActions(home)); },
   missionActions: async ({ home }, use) => { await use(new MissionActions(home)); },
+  projectsActions: async ({ home }, use) => { await use(new ProjectsActions(home)); },
   resumeActions: async ({ home }, use) => { await use(new ResumeActions(home)); },
   themeActions: async ({ home }, use) => { await use(new ThemeActions(home)); },
   topButtonActions: async ({ home }, use) => { await use(new TopButtonActions(home)); },

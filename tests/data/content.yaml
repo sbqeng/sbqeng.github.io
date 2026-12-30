@@ -6,8 +6,6 @@ phoneNumber: \+\d{1,3}[\s-]?\(?\d{2,}
 
 shortestPageTitle: 4   # letters
 
-accomplishmentPictures: 3
-
 # In the order of the icons.
 contactLinks:
   - https://linkedin.com/in/sviatoslavbordovskyi

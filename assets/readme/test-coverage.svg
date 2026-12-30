@@ -1,20 +1,20 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="440" height="200" viewBox="0 0 440 200" role="img" aria-label="Coverage">
 <rect x="1" y="1" width="438" height="198" rx="14" fill="#fff" stroke="#d0d7de"/>
 <circle cx="100" cy="100" r="64" fill="none" stroke="#eaeef2" stroke-width="24"/>
-<circle cx="100" cy="100" r="64" fill="none" stroke="#0969da" stroke-width="24" stroke-dasharray="93.65 402.12" stroke-dashoffset="-0.00" transform="rotate(-90 100 100)"/>
-<circle cx="100" cy="100" r="64" fill="none" stroke="#2da44e" stroke-width="24" stroke-dasharray="107.42 402.12" stroke-dashoffset="-93.65" transform="rotate(-90 100 100)"/>
-<circle cx="100" cy="100" r="64" fill="none" stroke="#e8590c" stroke-width="24" stroke-dasharray="75.74 402.12" stroke-dashoffset="-201.06" transform="rotate(-90 100 100)"/>
-<circle cx="100" cy="100" r="64" fill="none" stroke="#8250df" stroke-width="24" stroke-dasharray="64.73 402.12" stroke-dashoffset="-276.80" transform="rotate(-90 100 100)"/>
-<circle cx="100" cy="100" r="64" fill="none" stroke="#0f9d9a" stroke-width="24" stroke-dasharray="15.15 402.12" stroke-dashoffset="-341.53" transform="rotate(-90 100 100)"/>
-<circle cx="100" cy="100" r="64" fill="none" stroke="#bf3989" stroke-width="24" stroke-dasharray="37.18 402.12" stroke-dashoffset="-356.68" transform="rotate(-90 100 100)"/>
-<circle cx="100" cy="100" r="64" fill="none" stroke="#bf8700" stroke-width="24" stroke-dasharray="8.26 402.12" stroke-dashoffset="-393.86" transform="rotate(-90 100 100)"/>
-<text x="100" y="106" text-anchor="middle" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="38" font-weight="700" fill="#1f2328">292</text><text x="100" y="128" text-anchor="middle" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="11" fill="#57606a">browser + HTTP</text>
+<circle cx="100" cy="100" r="64" fill="none" stroke="#0969da" stroke-width="24" stroke-dasharray="82.12 402.12" stroke-dashoffset="-0.00" transform="rotate(-90 100 100)"/>
+<circle cx="100" cy="100" r="64" fill="none" stroke="#2da44e" stroke-width="24" stroke-dasharray="135.25 402.12" stroke-dashoffset="-82.12" transform="rotate(-90 100 100)"/>
+<circle cx="100" cy="100" r="64" fill="none" stroke="#e8590c" stroke-width="24" stroke-dasharray="68.83 402.12" stroke-dashoffset="-217.36" transform="rotate(-90 100 100)"/>
+<circle cx="100" cy="100" r="64" fill="none" stroke="#8250df" stroke-width="24" stroke-dasharray="56.76 402.12" stroke-dashoffset="-286.20" transform="rotate(-90 100 100)"/>
+<circle cx="100" cy="100" r="64" fill="none" stroke="#0f9d9a" stroke-width="24" stroke-dasharray="12.08 402.12" stroke-dashoffset="-342.95" transform="rotate(-90 100 100)"/>
+<circle cx="100" cy="100" r="64" fill="none" stroke="#bf3989" stroke-width="24" stroke-dasharray="39.85 402.12" stroke-dashoffset="-355.03" transform="rotate(-90 100 100)"/>
+<circle cx="100" cy="100" r="64" fill="none" stroke="#bf8700" stroke-width="24" stroke-dasharray="7.25 402.12" stroke-dashoffset="-394.88" transform="rotate(-90 100 100)"/>
+<text x="100" y="106" text-anchor="middle" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="38" font-weight="700" fill="#1f2328">333</text><text x="100" y="128" text-anchor="middle" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="11" fill="#57606a">browser + HTTP</text>
 <text x="214" y="28" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="20" font-weight="700" fill="#1f2328">Coverage</text>
 <rect x="214" y="44" width="14" height="14" rx="3" fill="#0969da"/><text x="236" y="57" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="15" fill="#1f2328"><tspan font-weight="700">68</tspan> addresses and menu</text>
-<rect x="214" y="66" width="14" height="14" rx="3" fill="#2da44e"/><text x="236" y="79" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="15" fill="#1f2328"><tspan font-weight="700">78</tspan> page sections</text>
-<rect x="214" y="88" width="14" height="14" rx="3" fill="#e8590c"/><text x="236" y="101" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="15" fill="#1f2328"><tspan font-weight="700">55</tspan> files and links</text>
+<rect x="214" y="66" width="14" height="14" rx="3" fill="#2da44e"/><text x="236" y="79" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="15" fill="#1f2328"><tspan font-weight="700">112</tspan> page sections</text>
+<rect x="214" y="88" width="14" height="14" rx="3" fill="#e8590c"/><text x="236" y="101" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="15" fill="#1f2328"><tspan font-weight="700">57</tspan> files and links</text>
 <rect x="214" y="110" width="14" height="14" rx="3" fill="#8250df"/><text x="236" y="123" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="15" fill="#1f2328"><tspan font-weight="700">47</tspan> layout and theme</text>
-<rect x="214" y="132" width="14" height="14" rx="3" fill="#0f9d9a"/><text x="236" y="145" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="15" fill="#1f2328"><tspan font-weight="700">11</tspan> content and accessibility</text>
-<rect x="214" y="154" width="14" height="14" rx="3" fill="#bf3989"/><text x="236" y="167" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="15" fill="#1f2328"><tspan font-weight="700">27</tspan> blog</text>
+<rect x="214" y="132" width="14" height="14" rx="3" fill="#0f9d9a"/><text x="236" y="145" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="15" fill="#1f2328"><tspan font-weight="700">10</tspan> content and accessibility</text>
+<rect x="214" y="154" width="14" height="14" rx="3" fill="#bf3989"/><text x="236" y="167" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="15" fill="#1f2328"><tspan font-weight="700">33</tspan> blog</text>
 <rect x="214" y="176" width="14" height="14" rx="3" fill="#bf8700"/><text x="236" y="189" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="15" fill="#1f2328"><tspan font-weight="700">6</tspan> visual look</text>
 </svg>

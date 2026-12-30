@@ -26,11 +26,6 @@ export class ContentActions {
     expect((await this.home.page.title()).length).toBeGreaterThanOrEqual(shortest);
   }
 
-  @step('Check that the number of pictures in Accomplishments is')
-  async checkAccomplishmentPictures(count: number): Promise<void> {
-    await expect(this.home.accomplishmentPictures).toHaveCount(count);
-  }
-
   @step('Check that the contact icons lead, in this order, to')
   async checkContactLinks(addresses: string[]): Promise<void> {
     expect(await this.home.menu.contactTargets()).toEqual(addresses);

@@ -43,6 +43,11 @@ export class ResumeActions {
     await expect(this.resume.roleBadges).toHaveText(roles);
   }
 
+  @step('Check that the line under the badges is')
+  async checkFact(fact: string): Promise<void> {
+    await expect(this.resume.fact).toHaveText(fact);
+  }
+
   @step('Check that the section never says')
   async checkClaimsAreAbsent(claims: string[]): Promise<void> {
     for (const claim of claims) await expect(this.resume.root).not.toContainText(claim);

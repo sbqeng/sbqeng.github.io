@@ -21,7 +21,7 @@
 	color: transparent;
 }
 html[data-theme="dark"] #resume .res-card h3 .g { background-image: linear-gradient(90deg, #4acaa8, #7ee8fa); }
-#resume .res-roles { display: flex; flex-wrap: wrap; gap: 0.5em; margin: 0 0 1.75em; padding: 0; list-style: none; }
+#resume .res-roles { display: flex; flex-wrap: wrap; gap: 0.5em; margin: 0 0 1em; padding: 0; list-style: none; }
 #resume .res-roles li {
 	margin: 0;
 	padding: 0.35em 0.95em;
@@ -111,6 +111,8 @@ html[data-theme="dark"] #resume .res-panel.is-active { background: rgba(74, 202,
 #resume .res-where { display: block; margin-top: 0.75em; font-size: 0.75em; color: var(--t-muted); }
 #resume .res-where b { color: var(--t-accent-text); }
 
+#resume .res-fact { margin: 0 0 1.5em; }
+#resume .res-fact b { color: var(--t-head); }
 #resume .res-hint { font-size: 0.72em; color: var(--t-muted); margin: 0.8em 0 0; }
 #resume .res-cta { display: flex; flex-wrap: wrap; gap: 0.6em; margin-top: 1.5em; }
 #resume .res-btn {

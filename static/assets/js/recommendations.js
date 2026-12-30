@@ -1,13 +1,12 @@
 /**
  * Recommendations spotlight: one quote at a time, with arrows, dots, keyboard and swipe.
- * The auto-advance and its pause rules live in rotator.js.
+ * The auto-advance, its pause rules, the keyboard and the swipe live in rotator.js.
  */
 (function () {
 	var section = document.getElementById('recommendations');
 	if (!section) return;
 
 	var DELAY_MS = 8000;
-	var SWIPE_MIN_PX = 50;
 	var slides = section.querySelectorAll('.rec-slide');
 	var dotsBox = section.querySelector('.rec-dots');
 	var counter = section.querySelector('.rec-count');
@@ -61,17 +60,5 @@
 	section.querySelector('.rec-btn.prev').addEventListener('click', rotator.previous);
 	section.querySelector('.rec-btn.next').addEventListener('click', rotator.next);
 
-	card.addEventListener('keydown', function (event) {
-		if (event.key === 'ArrowLeft') { rotator.previous(); event.preventDefault(); }
-		if (event.key === 'ArrowRight') { rotator.next(); event.preventDefault(); }
-	});
-
-	var swipeStartX = null;
-	card.addEventListener('touchstart', function (event) { swipeStartX = event.touches[0].clientX; }, { passive: true });
-	card.addEventListener('touchend', function (event) {
-		if (swipeStartX === null) return;
-		var distance = event.changedTouches[0].clientX - swipeStartX;
-		if (Math.abs(distance) > SWIPE_MIN_PX) distance < 0 ? rotator.next() : rotator.previous();
-		swipeStartX = null;
-	});
+	SiteRotator.connectControls(card, rotator);
 })();

@@ -1,5 +1,5 @@
 /**
- * Auto-rotating carousels (hero banner, Mission phrases, Recommendations) share this one helper.
+ * Auto-rotating carousels (hero banner, Mission phrases, Projects, Recommendations) share this one helper.
  *
  * It owns the boring parts: wrapping the index, the timer, and pausing when the user hovers or
  * focuses, when the tab is hidden, when the carousel is off-screen, or when the visitor prefers
@@ -14,6 +14,15 @@
 	function wrapIndex(index, count) {
 		if (!count || count < 1) return 0;
 		return ((index % count) + count) % count;
+	}
+
+	/**
+	 * How far item `index` stands from the current one when all items form a circle: -1 is just before it, 1 just after.
+	 * Of the two ways around, it takes the shorter one.
+	 */
+	function placeAround(index, current, count) {
+		var steps = wrapIndex(index - current, count);
+		return steps > count / 2 ? steps - count : steps;
 	}
 
 	/** 7 -> "07", 12 -> "12". */
@@ -83,5 +92,29 @@
 		};
 	}
 
-	return { wrapIndex: wrapIndex, padTwo: padTwo, create: create };
+	/** The left and right arrow keys and a swipe inside `area` move the carousel. */
+	function connectControls(area, rotator) {
+		var SWIPE_MIN_PX = 50;
+		var swipeStart = null;
+
+		area.addEventListener('keydown', function (event) {
+			// Alt + arrow is the browser's own "back" and "forward".
+			if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+			if (event.key === 'ArrowLeft') { rotator.previous(); event.preventDefault(); }
+			if (event.key === 'ArrowRight') { rotator.next(); event.preventDefault(); }
+		});
+		area.addEventListener('touchstart', function (event) { swipeStart = event.touches[0]; }, { passive: true });
+		area.addEventListener('touchend', function (event) {
+			if (!swipeStart) return;
+			var sideways = event.changedTouches[0].clientX - swipeStart.clientX;
+			var upOrDown = event.changedTouches[0].clientY - swipeStart.clientY;
+			swipeStart = null;
+			// A slanted scroll of the page is not a swipe.
+			if (Math.abs(sideways) <= SWIPE_MIN_PX || Math.abs(sideways) <= Math.abs(upOrDown)) return;
+			if (sideways < 0) rotator.next();
+			else rotator.previous();
+		});
+	}
+
+	return { wrapIndex: wrapIndex, placeAround: placeAround, connectControls: connectControls, padTwo: padTwo, create: create };
 });

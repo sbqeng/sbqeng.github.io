@@ -1,5 +1,5 @@
 /**
- * Timing rules shared by every auto-rotating part of the page (top banner, Mission, Recommendations).
+ * Timing rules shared by every auto-rotating part of the page (top banner, Mission, Projects, Recommendations).
  * The same checks run for each one, so a new carousel only needs to be added to the list in tests/pages/carousels.ts.
  * Time is controlled with a fake clock, so nothing here really waits.
  */
