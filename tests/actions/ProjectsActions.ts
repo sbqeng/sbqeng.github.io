@@ -7,7 +7,7 @@ import { step } from '../support/step';
 export class ProjectsActions {
   private readonly projects: ProjectsComponent;
 
-  constructor(home: HomePage) {
+  constructor(private readonly home: HomePage) {
     this.projects = home.projects;
   }
 
@@ -35,6 +35,15 @@ export class ProjectsActions {
   @step('Press on the keyboard, with the button of the project selected')
   async pressKeyOnButton(key: string): Promise<void> {
     await this.projects.button.press(key);
+  }
+
+  @step('Turn the posters while the dots are out of sight, and check that the page does not jump')
+  async checkTurnKeepsPagePlace(key: string, nextName: string): Promise<void> {
+    await this.projects.scrollButtonToBottomEdge();
+    const place = await this.home.scrolledDown();
+    await this.pressKeyOnButton(key);
+    await this.checkFrontPoster(nextName);
+    expect(await this.home.scrolledDown()).toBe(place);
   }
 
   @step('Check that the keyboard is on the dot of')

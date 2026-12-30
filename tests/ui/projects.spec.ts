@@ -63,6 +63,13 @@ test('the arrow keys keep working from the button of a project', async ({ projec
   });
 });
 
+/** A page that moves by itself makes people lose the line they are reading. */
+test('the page does not jump when the posters turn from the button', async ({ projectsActions }) => {
+  await test.step('Turn the posters', async () => {
+    await projectsActions.checkTurnKeepsPagePlace('ArrowRight', second);
+  });
+});
+
 /** A visitor who clicks a half-hidden poster wants to see it first, not to leave the website. */
 test('clicking a poster at the side brings it to the front', async ({ projectsActions }) => {
   await test.step('Click the next poster', async () => {

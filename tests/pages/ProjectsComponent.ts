@@ -22,6 +22,11 @@ export class ProjectsComponent {
     return this.page.getByRole('button', { name: `Show ${name}`, exact: true });
   }
 
+  /** Scrolls until the button is the last thing in the window, so the dots under it are out of sight. */
+  async scrollButtonToBottomEdge(): Promise<void> {
+    await this.button.evaluate((button) => button.scrollIntoView({ block: 'end', behavior: 'instant' }));
+  }
+
   /** Moves one finger sideways over the front poster. A minus means to the left. */
   async swipe(distance: number): Promise<void> {
     await this.frontPoster.scrollIntoViewIfNeeded();
