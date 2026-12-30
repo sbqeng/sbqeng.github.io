@@ -1,0 +1,46 @@
+# The top banner: the service cards, and the words the owner asked for.
+# When the owner changes the wording on the page, change it here too.
+
+# In page order. The first one is in front when the page starts.
+services:
+  - card: Frameworks from scratch
+    headline: Test automation that scales with your product
+  - card: AI & LLM quality
+    headline: Quality gates for AI products
+  - card: High-load API testing
+    headline: APIs that hold up under real traffic
+  - card: Data & database testing
+    headline: Data you can rely on
+  - card: CI/CD you can trust
+    headline: Pipelines that fail for the right reasons
+
+# Topics that must be somewhere in the banner.
+topics: [Appium, MongoDB, PostgreSQL, MySQL, Vector DBs, FIX API, Jenkins]
+
+# Tools and checks that must be on these cards.
+toolboxes:
+  - card: Frameworks from scratch
+    tools:
+      - Playwright
+      - Selenium
+      - Cypress
+      - WebdriverIO
+      - Appium
+      - Maestro
+      - Requests
+      - QuickFIX
+      - WebSocket client
+      - Pytest
+      - Mocha
+      - Chai
+      - unittest
+      - Jest
+      - Node.js
+      - Allure
+      - ReportPortal
+      - Python
+      - TypeScript
+  - card: AI & LLM quality
+    tools: [RAG, AI agents, Drift, Bias, Safety, DeepEval]
+
+talkToMeLink: https://www.linkedin.com/in/sviatoslavbordovskyi/

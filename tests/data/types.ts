@@ -8,6 +8,14 @@ export interface ContentData {
   contactLinks: string[];
 }
 
+/** hero.yaml */
+export interface HeroData {
+  services: Array<{ card: string; headline: string }>;
+  topics: string[];
+  toolboxes: Array<{ card: string; tools: string[] }>;
+  talkToMeLink: string;
+}
+
 /** projects.yaml */
 export interface ProjectsData {
   posters: string[];

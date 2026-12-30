@@ -1,37 +1,52 @@
 /** The top banner: five services, a "Talk to me" button, and clicking. (Timing is in carousels.spec.ts.) */
-import { test, expect } from '../support/site';
+import { test } from '../support/site';
 import { testEach } from '../support/test-each';
-import { HERO_SERVICES, HERO_SERVICE_COUNT, HERO_TOOLBOXES, HERO_TOPICS, OWNER, PHONE, SCREEN_WIDTHS } from '../data/site-facts';
+import { readTestData } from '../support/test-data';
+import { PHONE, SCREEN_WIDTHS } from '../data/site-facts';
+import type { HeroData } from '../data/types';
 
-const [first, second] = HERO_SERVICES;
+const { services, topics, toolboxes, talkToMeLink } = readTestData<HeroData>('hero');
+const [first, second] = services;
+const cards = services.map((service) => service.card);
+const headlines = services.map((service) => service.headline);
 
-test.beforeEach(async ({ home }) => { await home.open(); });
-
-test('starts on the first service', async ({ home }) => {
-  await expect(home.hero.frontCardTitle).toHaveText(first.card);
-  await expect(home.hero.headline).toHaveText(first.headline);
+test.beforeEach(async ({ siteActions }) => {
+  await siteActions.openHomePage();
 });
 
-test('has five services, five dots, and exactly one front card', async ({ home }) => {
-  await expect(home.hero.cards).toHaveCount(HERO_SERVICE_COUNT);
-  await expect(home.hero.dots).toHaveCount(HERO_SERVICE_COUNT);
-  await expect(home.hero.frontCard).toHaveCount(1);
-  await expect(home.hero.activeDot).toHaveCount(1);
+/** The first service is the one the owner most wants to be hired for. */
+test('starts on the first service', async ({ heroActions }) => {
+  await test.step('The first card is in front, with its headline', async () => {
+    await heroActions.checkFrontCard(first.card);
+    await heroActions.checkHeadline(first.headline);
+  });
+});
+
+/** A missing card or dot would hide a service from the visitor. */
+test('has five services, five dots, and exactly one front card', async ({ heroActions }) => {
+  await test.step('Every service has its card, dot and headline', async () => {
+    await heroActions.checkCards(cards);
+    await heroActions.checkAllHeadlines(headlines);
+  });
+
+  await test.step('Only one card is in front', async () => {
+    await heroActions.checkOneCardInFront();
+  });
 });
 
 /** These are the words a client searches for. */
 test('mentions the topics the owner asked for', async ({ heroActions }) => {
   await test.step('Every topic is in the banner', async () => {
-    await heroActions.checkTopics(HERO_TOPICS);
+    await heroActions.checkTopics(topics);
   });
 });
 
 /** The owner chose the tools on these cards. */
-testEach(HERO_TOOLBOXES, ({ card, tools }) => {
-  test(`the "${card.title}" card lists its whole toolbox`, async ({ heroActions }) => {
+testEach(toolboxes, ({ card, tools }) => {
+  test(`the "${card}" card lists its whole toolbox`, async ({ heroActions }) => {
     await test.step('Bring the card to the front', async () => {
-      await heroActions.showCard(card.number);
-      await heroActions.checkFrontCard(card.title);
+      await heroActions.showCard(card);
+      await heroActions.checkFrontCard(card);
     });
 
     await test.step('Every tool is on it', async () => {
@@ -49,35 +64,51 @@ test.describe('no card cuts off its text, and the page below does not jump', () 
       });
 
       await test.step('Every card fits', async () => {
-        await heroActions.checkEveryCardFits(HERO_SERVICE_COUNT);
+        await heroActions.checkEveryCardFits(cards);
       });
     });
   });
 });
 
-test('"Talk to me" is one button that opens LinkedIn in a new tab', async ({ home }) => {
-  await expect(home.hero.talkToMe).toHaveCount(1);
-  await expect(home.hero.talkToMe).toHaveAttribute('href', OWNER.linkedIn);
-  await expect(home.hero.talkToMe).toHaveAttribute('target', '_blank');
-  await expect(home.hero.talkToMe).toHaveAttribute('rel', /noopener/);
+/** This is how a client gets in touch, and the website stays open behind it. */
+test('"Talk to me" is one button that opens LinkedIn in a new tab', async ({ heroActions }) => {
+  await test.step('The button leads to LinkedIn', async () => {
+    await heroActions.checkTalkToMe(talkToMeLink);
+  });
+
+  await test.step('It opens in a new tab', async () => {
+    await heroActions.checkTalkToMeOpensNewTab();
+  });
 });
 
 test.describe('clicking', () => {
-  test('a dot shows that service', async ({ home }) => {
-    await home.hero.showService(1);
-    await expect(home.hero.frontCardTitle).toHaveText(second.card);
-    await expect(home.hero.headline).toHaveText(second.headline);
+  /** A visitor can go straight to a service without waiting for it. */
+  test('a dot shows that service', async ({ heroActions }) => {
+    await test.step('Click the dot of the second service', async () => {
+      await heroActions.showCard(second.card);
+    });
+
+    await test.step('Its card and headline are shown', async () => {
+      await heroActions.checkFrontCard(second.card);
+      await heroActions.checkHeadline(second.headline);
+    });
   });
 
-  test('a card behind the front one brings it forward', async ({ home }) => {
-    await home.hero.bringForward(1);
-    await expect(home.hero.frontCardTitle).toHaveText(second.card);
+  /** The cards look like a pile, so people click the one they want to read. */
+  test('a card behind the front one brings it forward', async ({ heroActions }) => {
+    await test.step('Click the next card in the pile', async () => {
+      await heroActions.clickNextCard();
+    });
+
+    await test.step('It is in front now', async () => {
+      await heroActions.checkFrontCard(second.card);
+    });
   });
 
   /** Going backwards never follows the order of the automatic rotation. */
   test('every dot works, going backwards, and the first dot returns to the start', async ({ heroActions }) => {
     await test.step('Click every dot, from the last to the first', async () => {
-      await heroActions.clickEveryDotBackwards(HERO_SERVICE_COUNT);
+      await heroActions.clickEveryDotBackwards(cards);
     });
 
     await test.step('The first card is back in front', async () => {
@@ -85,9 +116,15 @@ test.describe('clicking', () => {
     });
   });
 
-  test('clicking the dot that is already shown changes nothing', async ({ home }) => {
-    await home.hero.showService(0);
-    await expect(home.hero.frontCardTitle).toHaveText(first.card);
-    await expect(home.hero.frontCard).toHaveCount(1);
+  /** An extra click must not move the cards or leave none in front. */
+  test('clicking the dot that is already shown changes nothing', async ({ heroActions }) => {
+    await test.step('Click the dot of the first service', async () => {
+      await heroActions.showCard(first.card);
+    });
+
+    await test.step('The first card is still the only one in front', async () => {
+      await heroActions.checkFrontCard(first.card);
+      await heroActions.checkOneCardInFront();
+    });
   });
 });

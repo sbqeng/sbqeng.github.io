@@ -6,8 +6,11 @@ export class HeroComponent {
 
   get root(): Locator { return this.page.locator('#hero'); }
   get cards(): Locator { return this.page.locator('.hero-card'); }
+  get cardTitles(): Locator { return this.cards.locator('b'); }
   get dots(): Locator { return this.page.locator('.hero-dots button'); }
   get activeDot(): Locator { return this.page.locator('.hero-dots button.on'); }
+  /** The headlines of all cards. Only one is shown at a time. */
+  get allHeadlines(): Locator { return this.page.locator('.hero-heads h1'); }
   get headline(): Locator { return this.page.locator('.hero-heads h1.on'); }
   get frontCard(): Locator { return this.page.locator('.hero-card[data-pos="0"]'); }
   get frontCardTitle(): Locator { return this.frontCard.locator('b'); }
@@ -23,8 +26,9 @@ export class HeroComponent {
     await this.cardBehind(depth).locator('b').click();
   }
 
-  async showService(index: number): Promise<void> {
-    await this.dots.nth(index).click();
+  /** The dot that shows this card, found by the name a screen reader says. */
+  dot(cardTitle: string): Locator {
+    return this.root.getByRole('button', { name: `Show: ${cardTitle}`, exact: true });
   }
 
   /** Whether the text of the front card ends inside the card, and the card ends inside the banner. */
