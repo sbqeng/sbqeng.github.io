@@ -61,7 +61,7 @@ CHECK_EXTERNAL=1 npm run test:api # also checks that outside links answer
 ```
 
 CI (`.github/workflows/tests.yml`) runs all of this on every pull request, then its `report` job comments the result. Do not merge on red.
-`.github/workflows/code-review.yml` runs an automatic code review of every commit on a pull request and posts comments. It turns red when no comment about the commit was posted; then run the job again. It needs the `ANTHROPIC_API_KEY` or `CLAUDE_CODE_OAUTH_TOKEN` repository secret; without one it skips quietly. Fix or answer its findings before merging.
+`.github/workflows/code-review.yml` runs an automatic code review of every commit on a pull request and posts comments. It turns red when there is no comment about the newest code; then run the job again. It needs the `ANTHROPIC_API_KEY` or `CLAUDE_CODE_OAUTH_TOKEN` repository secret; without one it skips quietly. Fix or answer its findings before merging.
 
 ## Rules for the website content
 
