@@ -15,6 +15,10 @@ export class ProjectsComponent {
   get previousArrow(): Locator { return this.page.getByRole('button', { name: 'Previous project' }); }
   get record(): Locator { return this.root.locator('.proj-record dt'); }
 
+  textOf(name: string): Locator {
+    return this.root.getByRole('group', { name, exact: true });
+  }
+
   dot(name: string): Locator {
     return this.page.getByRole('button', { name: `Show ${name}`, exact: true });
   }

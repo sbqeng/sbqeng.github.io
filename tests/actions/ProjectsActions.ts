@@ -58,10 +58,11 @@ export class ProjectsActions {
     await expect(this.projects.frontTitle).toHaveText(name);
   }
 
+  /** In this order: the old text is still there for a moment while it fades out. */
   @step('Check that the only text under the posters is about')
   async checkText(name: string): Promise<void> {
+    await expect(this.projects.textOf(name)).toBeVisible();
     await expect(this.projects.visibleText).toHaveCount(1);
-    await expect(this.projects.visibleText).toHaveAttribute('aria-label', name);
   }
 
   /** `noopener` stops the new tab from controlling the page it came from. */
@@ -76,8 +77,8 @@ export class ProjectsActions {
 
   @step('Check that there is no button, only the note')
   async checkNoteWithoutButton(note: string): Promise<void> {
+    await expect(this.projects.visibleText.filter({ hasText: note })).toBeVisible();
     await expect(this.projects.button).toHaveCount(0);
-    await expect(this.projects.visibleText).toContainText(note);
   }
 
   @step('Check that the short record says')
