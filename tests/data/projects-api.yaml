@@ -6,7 +6,7 @@ specAddress: /api/openapi.yaml
 wrongAddresses:
   - /api/project.json
   - /api/projects.json/1
-  - /API/projects.json
+  - /api/projects
 
 # The address only reads.
 refusedMethods: [POST, PUT, PATCH, DELETE]
