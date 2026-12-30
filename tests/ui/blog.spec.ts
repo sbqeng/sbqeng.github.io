@@ -1,5 +1,6 @@
 /** The blog: the section on the home page, the list of posts, a post page, and the way between them. */
 import { test, expect, SECTION_IDS } from '../support/site';
+import { testEach, testEachFound } from '../support/test-each';
 import { newestPosts, readPosts, type Post } from '../support/posts';
 import { BLOG_ADDRESS, SAMPLE_POST_ADDRESS } from '../data/addresses';
 import { BLOG_TITLE, HOME_PAGE_POST_LIMIT, NOTE_COUNT, NOTES, PHONE, SAMPLE_POST, SIDEBAR_WINDOW_HEIGHTS } from '../data/site-facts';
@@ -13,14 +14,14 @@ test.describe('getting to the blog and back', () => {
     await expect(home.menu.highlightedLinks).toHaveText([BLOG_TITLE]);
   });
 
-  for (const id of SECTION_IDS.filter((section) => section !== 'blog')) {
+  testEach(SECTION_IDS.filter((section) => section !== 'blog'), (id) => {
     test(`"${id}" in the blog menu opens that section of the home page`, async ({ home, page }) => {
       await home.open(BLOG_ADDRESS);
       await home.menu.linkFromBlog(id).click();
       await expect(page).toHaveURL(new RegExp(`/${id}$`));
       await expect(home.menu.link(id)).toHaveClass(/active/);
     });
-  }
+  });
 
   test('the chosen theme stays the same on the blog', async ({ home }) => {
     await home.open();
@@ -29,14 +30,14 @@ test.describe('getting to the blog and back', () => {
     expect(await home.theme.isDark()).toBe(true);
   });
 
-  for (const height of SIDEBAR_WINDOW_HEIGHTS) {
+  testEach(SIDEBAR_WINDOW_HEIGHTS, (height) => {
     test(`the blog sidebar has no scrollbar when the window is ${height}px tall`, async ({ home, page }) => {
       await page.setViewportSize({ width: 1440, height });
       await home.open(BLOG_ADDRESS);
       const { scroll, client } = await home.menu.sidebar.evaluate((el) => ({ scroll: el.scrollHeight, client: el.clientHeight }));
       expect(scroll).toBeLessThanOrEqual(client);
     });
-  }
+  });
 });
 
 test.describe('the Blog section on the home page', () => {
@@ -47,12 +48,16 @@ test.describe('the Blog section on the home page', () => {
     await expect(home.blog.cardTitles).toHaveText(newest);
   });
 
-  test('every sticky note has a habit and a status', async ({ home }) => {
-    await home.open();
-    await expect(home.blog.notes).toHaveCount(NOTE_COUNT);
-    for (const { habit, status } of NOTES) {
-      await expect(home.blog.notes.filter({ hasText: habit })).toContainText(status);
-    }
+  /** The joke is in the status, so a note without it makes no sense. */
+  test('every sticky note has a habit and a status', async ({ siteActions, blogActions }) => {
+    await test.step('Open the home page', async () => {
+      await siteActions.openHomePage();
+    });
+
+    await test.step('All the notes are there, with the right status', async () => {
+      await blogActions.checkNoteCount(NOTE_COUNT);
+      await blogActions.checkNotes(NOTES);
+    });
   });
 });
 
@@ -60,7 +65,7 @@ const homePageAddresses = newestPosts(HOME_PAGE_POST_LIMIT).map((post) => post.a
 const isOnHomePage = (post: Post) => homePageAddresses.includes(post.address);
 
 /** Runs for every file in _posts, so a new post is covered as soon as it is added. */
-for (const post of readPosts()) {
+testEachFound(readPosts(), (post) => {
   test.describe(`the post "${post.title}"`, () => {
     test('is in the list with its picture, date and description, and opens from there', async ({ home, page }) => {
       await home.open(BLOG_ADDRESS);
@@ -91,7 +96,7 @@ for (const post of readPosts()) {
       });
     }
   });
-}
+});
 
 test.describe('posts', () => {
   test.skip(!!process.env.BASE_URL, 'the sample post is a draft, so the live site does not have it');
@@ -124,11 +129,15 @@ test.describe('posts', () => {
     await expect(page).toHaveURL(new RegExp(`${SAMPLE_POST_ADDRESS}$`));
   });
 
-  test('Markdown becomes real headings, lists, code, tables and pictures', async ({ home }) => {
-    await home.open(SAMPLE_POST_ADDRESS);
-    for (const [name, element] of Object.entries(home.blog.formattedParts)) {
-      await expect(element, name).toBeVisible();
-    }
+  /** A post is written as plain text, and must not look like it. */
+  test('Markdown becomes real headings, lists, code, tables and pictures', async ({ blogActions }) => {
+    await test.step('Open the sample post, which has all of them', async () => {
+      await blogActions.openPage(SAMPLE_POST_ADDRESS);
+    });
+
+    await test.step('Each one is shown', async () => {
+      await blogActions.checkFormattedParts();
+    });
   });
 
   test('a post does not scroll sideways on a phone', async ({ home, page }) => {

@@ -1,5 +1,6 @@
 /** The Projects section: which posters it has, how they turn and where they lead. (Timing is in carousels.spec.ts.) */
 import { test } from '../support/site';
+import { testEach } from '../support/test-each';
 import { PHONE } from '../data/site-facts';
 import { readTestData } from '../support/test-data';
 import type { ProjectsData } from '../data/types';
@@ -82,7 +83,7 @@ test('clicking a poster at the side brings it to the front', async ({ projectsAc
 });
 
 /** A poster is a promise, and the link keeps it. */
-for (const { name, address } of links) {
+testEach(links, ({ name, address }) => {
   test(`"${name}" leads to its project`, async ({ projectsActions }) => {
     await test.step('Bring the poster to the front', async () => {
       await projectsActions.clickDot(name);
@@ -93,7 +94,7 @@ for (const { name, address } of links) {
       await projectsActions.checkLinks(address);
     });
   });
-}
+});
 
 /** The whole way of a visitor: from the menu address to the project itself. */
 test('a click on the front poster opens the project in a new tab', async ({ siteActions, projectsActions }) => {

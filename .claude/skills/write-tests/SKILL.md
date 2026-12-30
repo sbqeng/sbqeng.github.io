@@ -46,7 +46,7 @@ cards:
 const { cards } = readTestData<ResumeData>('resume');
 
 /** The cards share one row, so opening one makes room by closing the others. */
-for (const card of cards) {
+testEach(cards, (card) => {
   test(`opening "${card}" leaves only that card open`, async ({ resumeActions }) => {
     await test.step(`Open the "${card}" card`, async () => {
       await resumeActions.openCard(card);
@@ -56,7 +56,7 @@ for (const card of cards) {
       await resumeActions.checkOnlyOpenCard(card);
     });
   });
-}
+});
 ```
 
 ```ts
@@ -84,7 +84,7 @@ It is open and every other card is closed
 
 Read the finished test aloud. If a person who does not write code would get lost, rename the step.
 
-Blog posts: `tests/support/posts.ts` reads `_posts/`, and the tests repeat for every file. Add a test only for a new *rule* about posts, inside the existing loop.
+Blog posts: `tests/support/posts.ts` reads `_posts/`, and the tests repeat for every file. Add a test only for a new *rule* about posts, inside the existing `testEachFound`.
 
 ## Run
 

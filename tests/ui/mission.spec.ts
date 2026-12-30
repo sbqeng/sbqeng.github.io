@@ -1,5 +1,6 @@
 /** The Mission section: the headline phrases, their achievements, and the paragraph that must stay as written. */
 import { test } from '../support/site';
+import { testEach } from '../support/test-each';
 import { readTestData } from '../support/test-data';
 import type { MissionData } from '../data/types';
 
@@ -50,7 +51,7 @@ test('each phrase has its own four achievements, and no achievement is used twic
 });
 
 /** Choosing must work from every position, also the last one and the one that is already shown. */
-for (const phrase of phrases) {
+testEach(phrases, (phrase) => {
   test(`choosing "${phrase}" changes the headline and marks only it as selected`, async ({ missionActions }) => {
     await test.step('Choose the phrase', async () => {
       await missionActions.choosePhrase(phrase);
@@ -64,7 +65,7 @@ for (const phrase of phrases) {
       await missionActions.checkOnlySelectedPhrase(phrase);
     });
   });
-}
+});
 
 /** The achievements are the proof of the phrase above them. */
 test('the achievements change together with the phrase', async ({ missionActions }) => {

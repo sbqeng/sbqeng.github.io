@@ -4,6 +4,7 @@
  * Time is controlled with a fake clock, so nothing here really waits.
  */
 import { test, expect } from '../support/site';
+import { testEach } from '../support/test-each';
 import { CAROUSEL_NAMES, carouselOf } from '../pages/carousels';
 import { HomePage } from '../pages/HomePage';
 
@@ -12,7 +13,7 @@ import { HomePage } from '../pages/HomePage';
 const MARGIN = 700;
 const A_LONG_TIME = 60_000;
 
-for (const name of CAROUSEL_NAMES) {
+testEach(CAROUSEL_NAMES, (name) => {
   test.describe(`${name}`, () => {
     test.beforeEach(async ({ page }) => { await page.clock.install(); });
 
@@ -67,4 +68,4 @@ for (const name of CAROUSEL_NAMES) {
       });
     });
   });
-}
+});
