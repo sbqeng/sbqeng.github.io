@@ -1,0 +1,12 @@
+# The address that gives the projects to other programs. What it answers is described in api/openapi.yaml.
+address: /api/projects.json
+specAddress: /api/openapi.yaml
+
+# Near misses: they must not answer with the list.
+wrongAddresses:
+  - /api/project.json
+  - /api/projects.json/1
+  - /API/projects.json
+
+# The address only reads.
+refusedMethods: [POST, PUT, PATCH, DELETE]

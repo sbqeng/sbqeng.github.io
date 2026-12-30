@@ -1,0 +1,76 @@
+openapi: 3.1.0
+info:
+  title: Projects API
+  version: 1.0.0
+  summary: The projects of Sviatoslav Bordovskyi, for programs instead of people.
+  description: >-
+    One address that only reads. It has the same projects as the posters on the website, in the same order,
+    and it needs no key.
+  contact:
+    name: Sviatoslav Bordovskyi
+    url: https://github.com/sbqeng
+servers:
+  - url: https://sbqeng.github.io
+security: []
+tags:
+  - name: Projects
+    description: What is on the posters.
+paths:
+  /api/projects.json:
+    get:
+      operationId: listProjects
+      summary: List all projects
+      description: Any website may ask for it from a browser.
+      tags: [Projects]
+      responses:
+        '200':
+          description: All projects, in the order of the website.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProjectList'
+              example:
+                projects:
+                  - name: Mosaic Market
+                    tagline: The shop that breaks on purpose
+                    description: An online tile shop where testers practise.
+                    link: https://mosaic-market.github.io/
+                  - name: A secret project
+                    tagline: Soon in a browser near you
+                    description: It has no public page yet.
+                    link: null
+        '405':
+          description: The address only reads, so POST, PUT, PATCH and DELETE are refused.
+components:
+  schemas:
+    ProjectList:
+      type: object
+      required: [projects]
+      additionalProperties: false
+      properties:
+        projects:
+          type: array
+          items:
+            $ref: '#/components/schemas/Project'
+    Project:
+      type: object
+      required: [name, tagline, description, link]
+      additionalProperties: false
+      properties:
+        name:
+          description: The title on the poster. No two projects have the same one.
+          type: string
+          minLength: 1
+        tagline:
+          description: The line above the title.
+          type: string
+          minLength: 1
+        description:
+          description: What the project does.
+          type: string
+          minLength: 1
+        link:
+          description: Where the project lives, or null while it has no public page.
+          type: [string, 'null']
+          format: uri
+          pattern: ^https://

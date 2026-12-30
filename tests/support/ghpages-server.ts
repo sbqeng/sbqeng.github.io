@@ -23,6 +23,8 @@ function sendNotFound(res: http.ServerResponse): void {
 }
 
 http.createServer((req, res) => {
+  // GitHub Pages only reads: it refuses POST, PUT and the like.
+  if (req.method !== 'GET' && req.method !== 'HEAD') { res.writeHead(405); res.end(); return; }
   const urlPath = safeDecode((req.url || '/').split('?')[0]);
   if (urlPath === null) { sendNotFound(res); return; }
   let file = path.join(ROOT, urlPath);

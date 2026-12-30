@@ -16,7 +16,10 @@
   },
   "devDependencies": {
     "@playwright/test": "1.63.0",
+    "@seriousme/openapi-schema-validator": "^2.12.0",
     "@types/node": "^22.0.0",
+    "ajv": "^8.21.0",
+    "ajv-formats": "^3.0.1",
     "allure": "^3.34.1",
     "allure-playwright": "^3.17.0",
     "allure-vitest": "^3.17.0",
