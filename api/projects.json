@@ -1,0 +1,15 @@
+---
+# Jekyll fills this in from _data/projects.yml. What it promises is written in openapi.yaml, and the tests compare the two.
+---
+{
+  "projects": [
+    {%- for project in site.data.projects %}
+    {
+      "name": {{ project.name | jsonify }},
+      "tagline": {{ project.tagline | jsonify }},
+      "description": {{ project.text | jsonify }},
+      "link": {{ project.link | jsonify }}
+    }{% unless forloop.last %},{% endunless %}
+    {%- endfor %}
+  ]
+}

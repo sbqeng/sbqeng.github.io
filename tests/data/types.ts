@@ -21,6 +21,14 @@ export interface ProjectsData {
   newSection: string;
 }
 
+/** projects-api.yaml */
+export interface ProjectsApiData {
+  address: string;
+  specAddress: string;
+  wrongAddresses: string[];
+  refusedMethods: string[];
+}
+
 /** resume.yaml */
 export interface ResumeData {
   title: string;

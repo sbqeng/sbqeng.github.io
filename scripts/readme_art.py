@@ -22,7 +22,7 @@ FONT = 'font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif"'
 AREAS = [("addresses and menu", ["ui/routing", "ui/navigation", "api/pages"], "#0969da"),
          ("page sections", ["ui/carousels", "ui/hero", "ui/mission", "ui/projects",
                             "ui/recommendations", "ui/resume", "api/projects"], "#2da44e"),
-         ("files and links", ["api/assets", "api/links", "api/search-engines"], "#e8590c"),
+         ("files and links", ["api/assets", "api/links", "api/search-engines", "api/projects-endpoint"], "#e8590c"),
          ("layout and theme", ["ui/layout", "ui/theme", "ui/top-button"], "#8250df"),
          ("content and accessibility", ["ui/content", "ui/accessibility"], "#0f9d9a"),
          ("blog", ["ui/blog", "api/blog"], "#bf3989"),

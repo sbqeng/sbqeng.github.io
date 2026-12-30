@@ -3,7 +3,7 @@
 [<img src="assets/readme/banner.svg" alt="Sviatoslav Bordovskyi: personal website and blog" width="880">](https://sbqeng.github.io/)
 
 [<img src="assets/readme/badge-live.svg" alt="live: sbqeng.github.io">](https://sbqeng.github.io/)
-[<img src="assets/readme/badge-tests.svg" alt="tests: 502 checks">](https://github.com/sbqeng/sbqeng.github.io/actions/workflows/tests.yml)
+[<img src="assets/readme/badge-tests.svg" alt="tests: 523 checks">](https://github.com/sbqeng/sbqeng.github.io/actions/workflows/tests.yml)
 [<img src="assets/readme/badge-review.svg" alt="code review: every pull request">](https://github.com/sbqeng/sbqeng.github.io/actions/workflows/code-review.yml)
 [<img src="assets/readme/badge-hosting.svg" alt="hosted on GitHub Pages">](https://pages.github.com/)
 
@@ -38,8 +38,8 @@
 
 <table>
 <tr>
-<td width="50%"><img src="assets/readme/test-pyramid.svg" alt="Test pyramid: 163 unit, 228 browser, 105 HTTP and 6 local-server tests, 502 in total" width="440"></td>
-<td width="50%"><img src="assets/readme/test-coverage.svg" alt="Coverage of the 333 browser and HTTP tests: 68 addresses and menu, 112 page sections, 57 files and links, 47 layout and theme, 10 content and accessibility, 33 blog, 6 visual look" width="440"></td>
+<td width="50%"><img src="assets/readme/test-pyramid.svg" alt="Test pyramid: 174 unit, 228 browser, 115 HTTP and 6 local-server tests, 523 in total" width="440"></td>
+<td width="50%"><img src="assets/readme/test-coverage.svg" alt="Coverage of the 343 browser and HTTP tests: 68 addresses and menu, 112 page sections, 67 files and links, 47 layout and theme, 10 content and accessibility, 33 blog, 6 visual look" width="440"></td>
 </tr>
 </table>
 
@@ -49,7 +49,7 @@
 | --- | --- | ---: | --- | --- |
 | 🟢 | Addresses and menu | 68 | Strong | Live-site run is by hand (`BASE_URL=...`), not in CI |
 | 🟢 | Page sections and carousels | 112 | Strong | Touch swipe, the typing animation |
-| 🟢 | Files, links and sitemap | 57 | Solid | Outside links answer only on demand (`CHECK_EXTERNAL=1`) |
+| 🟢 | Files, links, sitemap and API | 67 | Solid | Outside links answer only on demand (`CHECK_EXTERNAL=1`) |
 | 🟡 | Layout and theme | 47 | Good | Windows under 600 px tall, print layout |
 | 🟠 | Content and accessibility | 10 | Basic | A full audit (contrast, screen reader runs) |
 | 🟢 | Blog | 33 | Solid | Very long posts, the RSS feed in a real reader |
@@ -88,6 +88,7 @@ Also:
 
 - **Light and dark theme** (light by default, your choice is remembered).
 - **Clean section addresses** such as `/resume` that also work when opened directly in a new tab.
+- **Projects API**: [`/api/projects.json`](https://sbqeng.github.io/api/projects.json) gives the same projects to other programs, described in [`openapi.yaml`](https://sbqeng.github.io/api/openapi.yaml). It is free, needs no key and only reads.
 - **Responsive**: a side menu on desktop, a top bar on tablet and phone.
 - **Polite motion**: carousels pause on hover and keyboard focus, when the tab is hidden or the carousel is off-screen, and never move for visitors who prefer reduced motion.
 
@@ -213,6 +214,7 @@ flowchart LR
 ├── _includes/                  parts shared by pages: the side menu, the Blog and Projects sections of the home page
 ├── _data/known_issues.yml      the texts on the sticky notes
 ├── _data/projects.yml          the projects on the posters
+├── api/                        the projects as JSON, and the OpenAPI file that describes them
 ├── _config.yml, Gemfile        blog settings, and the Jekyll version for local builds
 ├── 404.html                    redirect page for /resume etc. and the "not found" page
 ├── static/
@@ -223,7 +225,7 @@ flowchart LR
 │   ├── images/                 photos, banners, recommender photos
 │   └── files/                  resume PDF
 ├── tests/
-│   ├── unit/                   Vitest: routing rules, carousel timer, post files, project list, top button, dev.to text, test report
+│   ├── unit/                   Vitest: routing rules, carousel timer, post files, project list, API specification, top button, dev.to text, test report
 │   ├── ui/                     Playwright: what a visitor sees and does
 │   ├── api/                    Playwright: HTTP answers, files, links
 │   ├── flask_server/           Python unittest: the local Flask helper
@@ -338,9 +340,9 @@ CHECK_EXTERNAL=1 npm run test:api  # also check that outside links answer
 
 | Kind | Tool | Count (Dec 2026) | What it proves |
 | --- | --- | --- | --- |
-| Unit | Vitest | 163 | Address rules, carousel timing, every post file, the list of projects, the top button, the dev.to text and the test report, including broken input |
+| Unit | Vitest | 174 | Address rules, carousel timing, every post file, the list of projects, the API specification, the top button, the dev.to text and the test report, including broken input |
 | UI | Playwright | 228 | What a visitor sees and does, in a real Chromium |
-| API | Playwright request client | 105 (1 gated by `CHECK_EXTERNAL=1`) | HTTP answers, files, link hygiene |
+| API | Playwright request client | 115 (1 gated by `CHECK_EXTERNAL=1`) | HTTP answers, files, link hygiene |
 | Local server | Python unittest | 6 | The Flask helper serves files and the 404 page like GitHub Pages |
 
 **Visual tests** compare each section and a blog post with their saved pictures in `tests/visual/pictures`: 24 pictures, four screens for each part. They use Playwright's own screenshot comparison, so there is no account and no cost.
@@ -381,6 +383,7 @@ There is no line-coverage percentage because the site is plain browser scripts. 
 | **Top banner** | Five cards, the toolboxes on the first two, no cut-off text at any width, dots, click to switch, 10 s rotation, pause on hover and off-screen, reduced motion, "Talk to me" target, square corners, height on wide screens | The look of banner cards two to five |
 | **Mission** | Paragraph word for word, five phrases with four different badges each, rotation and pause, keyboard use | Emoji rendering on every operating system |
 | **Projects** | The posters in order, arrows past both ends, keyboard, also from the button that hides, a click on a side poster, where each one leads, a real click that opens the project in a new tab, a swipe on a phone, a project without a link, 8 s rotation and pauses. What the server sends: every poster with all its words, equal links, light pictures. Mistakes in the project list | The moving pictures on the posters |
+| **Projects API** | The OpenAPI file is valid, and the real answer follows it field by field. Same projects as on the website, wrong addresses are not found, POST, PUT, PATCH and DELETE are refused | Speed under load |
 | **Recommendations** | 20 quotes, photos load, arrows centred and side by side on phones, dots, keyboard, wrap-around, 8 s rotation and pauses, reduced motion | Touch swipe, the stack of small photos in the header |
 | **Online Resume** | Three cards, one open at a time, the "6000 tests a night" line, keyboard, title and badges, buttons and their targets | The typed terminal animation text |
 | **Blog** | Newest posts on the home page in the same order as the list, sticky notes, list of posts, a post page, way back to every home section, theme kept, RSS feed, link preview tags. Every post by itself: file name, title, description, pictures, its place on the home page, in the list and in the feed. The text sent to dev.to | Very long posts, the feed in a real reader, dev.to itself |
