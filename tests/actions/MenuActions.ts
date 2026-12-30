@@ -16,6 +16,11 @@ export class MenuActions {
     for (const id of sectionIds) await this.menu.link(id).click();
   }
 
+  @step('Choose the menu item with the Enter key')
+  async chooseWithKeyboard(sectionId: string): Promise<void> {
+    await this.menu.link(sectionId).press('Enter');
+  }
+
   @step('Check that the only highlighted menu item is')
   async checkOnlyHighlightedItem(sectionId: string): Promise<void> {
     await expect(this.menu.link(sectionId)).toHaveClass(/active/);

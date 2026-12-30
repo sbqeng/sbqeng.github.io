@@ -1,33 +1,45 @@
 /** Basic accessibility rules that are cheap to check: names for images, buttons and links, and keyboard use. */
-import { test, expect } from '../support/site';
+import { test } from '../support/site';
 
-test.beforeEach(async ({ home }) => { await home.open(); });
-
-test('every image has an alt attribute', async ({ page }) => {
-  const missing = await page.locator('img:not([alt])').evaluateAll((images) => images.map((i) => i.getAttribute('src')));
-  expect(missing).toEqual([]);
+test.beforeEach(async ({ siteActions }) => {
+  await siteActions.openHomePage();
 });
 
-test('every button has a name a screen reader can read', async ({ page }) => {
-  const nameless = await page.locator('button').evaluateAll((buttons) =>
-    buttons.filter((b) => !(b.getAttribute('aria-label') || b.textContent?.trim() || b.getAttribute('title')))
-      .map((b) => b.outerHTML.slice(0, 80)));
-  expect(nameless).toEqual([]);
+/** Without it, a screen reader reads the name of the file aloud. */
+test('every image has an alt attribute', async ({ accessibilityActions }) => {
+  await test.step('Every image describes itself, or says that it is decoration', async () => {
+    await accessibilityActions.checkImages();
+  });
 });
 
-test('every link has a name a screen reader can read', async ({ page }) => {
-  const nameless = await page.locator('a[href]').evaluateAll((links) =>
-    links.filter((a) => !(a.getAttribute('aria-label') || a.textContent?.trim() || a.querySelector('img[alt]:not([alt=""])')))
-      .map((a) => a.outerHTML.slice(0, 80)));
-  expect(nameless).toEqual([]);
+/** Without a name, a visitor hears only "button". */
+test('every button has a name a screen reader can read', async ({ accessibilityActions }) => {
+  await test.step('Every button has a name', async () => {
+    await accessibilityActions.checkButtons();
+  });
 });
 
-test('the menu can be reached and used with the keyboard only', async ({ home, page }) => {
-  await home.menu.link('resume').focus();
-  await page.keyboard.press('Enter');
-  await expect(page).toHaveURL(/\/resume$/);
+/** Without a name, a visitor hears only "link" or a long address. */
+test('every link has a name a screen reader can read', async ({ accessibilityActions }) => {
+  await test.step('Every link has a name', async () => {
+    await accessibilityActions.checkLinks();
+  });
 });
 
-test('the page language is set', async ({ page }) => {
-  await expect(page.locator('html')).toHaveAttribute('lang', /.+/);
+/** Some visitors do not use a mouse. */
+test('the menu can be reached and used with the keyboard only', async ({ menuActions, siteActions }) => {
+  await test.step('Move to a menu item and press Enter', async () => {
+    await menuActions.chooseWithKeyboard('resume');
+  });
+
+  await test.step('The page goes to that section', async () => {
+    await siteActions.checkAddress('/resume');
+  });
+});
+
+/** A screen reader needs it to pronounce the words right. */
+test('the page language is set', async ({ accessibilityActions }) => {
+  await test.step('The page says its language', async () => {
+    await accessibilityActions.checkLanguage();
+  });
 });
