@@ -101,6 +101,14 @@ export class ProjectsActions {
     await this.expectSameColourUnderMouse(this.projects.codeButton);
   }
 
+  @step('Check that both buttons stand in one line, have the same size and this much space between them')
+  async checkButtonsMatch(space: number): Promise<void> {
+    const left = await this.projects.placeOf(this.projects.button);
+    const right = await this.projects.placeOf(this.projects.codeButton);
+    expect({ top: right.y, width: right.width, height: right.height }).toEqual({ top: left.y, width: left.width, height: left.height });
+    expect(right.x - (left.x + left.width)).toBeGreaterThanOrEqual(space);
+  }
+
   @step('Check that the button has the GitHub logo')
   async checkGithubLogo(): Promise<void> {
     await expect(this.projects.buttonLogo).toBeVisible();

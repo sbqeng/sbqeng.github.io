@@ -6,7 +6,7 @@ import { readTestData } from '../support/test-data';
 import type { ProjectsData } from '../data/types';
 
 const {
-  posters, links, githubButtons, withCode, unfinished, comingSoon, ribbon, swipe, oldAddress, newSection,
+  posters, links, githubButtons, withCode, buttonSpace, unfinished, ribbons, swipe, oldAddress, newSection,
 } = readTestData<ProjectsData>('projects');
 const [first, second] = posters;
 const last = posters[posters.length - 1];
@@ -148,30 +148,40 @@ test('the buttons stay readable under the mouse', async ({ projectsActions }) =>
   });
 });
 
-/** A button that leads nowhere looks broken. */
-testEach(unfinished, ({ name, note }) => {
-  test(`"${name}" has no link and says so instead of showing a button`, async ({ projectsActions }) => {
-    await test.step('Bring the poster to the front', async () => {
-      await projectsActions.clickDot(name);
-      await projectsActions.checkText(name);
-    });
+/** Two buttons of different sizes look like a mistake. */
+test('two buttons side by side have the same size and enough space', async ({ projectsActions }) => {
+  await test.step('Bring a project with two buttons to the front', async () => {
+    await projectsActions.clickDot(withCode.name);
+    await projectsActions.checkText(withCode.name);
+  });
 
-    await test.step('There is a note and no button', async () => {
-      await projectsActions.checkNoteWithoutButton(note);
-    });
+  await test.step('They match and do not crowd each other', async () => {
+    await projectsActions.checkButtonsMatch(buttonSpace.computer);
   });
 });
 
-/** Nobody should look for a project that is not ready yet. */
-testEach(comingSoon, (name) => {
-  test(`the poster of "${name}" says that it is not ready`, async ({ projectsActions }) => {
+/** A button that leads nowhere looks broken. */
+test('a project without a link says so instead of showing a button', async ({ projectsActions }) => {
+  await test.step('Bring the poster to the front', async () => {
+    await projectsActions.clickDot(unfinished.name);
+    await projectsActions.checkText(unfinished.name);
+  });
+
+  await test.step('There is a note and no button', async () => {
+    await projectsActions.checkNoteWithoutButton(unfinished.note);
+  });
+});
+
+/** Nobody should take a project that is not ready for a finished one. */
+testEach(ribbons, ({ name, words }) => {
+  test(`the poster of "${name}" says "${words}"`, async ({ projectsActions }) => {
     await test.step('Bring the poster to the front', async () => {
       await projectsActions.clickDot(name);
       await projectsActions.checkFrontPoster(name);
     });
 
     await test.step('It has a ribbon', async () => {
-      await projectsActions.checkRibbon(ribbon);
+      await projectsActions.checkRibbon(words);
     });
   });
 });
@@ -197,6 +207,17 @@ test.describe('on a phone', () => {
     await test.step('To the right comes the one before', async () => {
       await projectsActions.swipe(swipe);
       await projectsActions.checkFrontPoster(first);
+    });
+  });
+
+  test('two buttons still match on the small screen', async ({ projectsActions }) => {
+    await test.step('Bring a project with two buttons to the front', async () => {
+      await projectsActions.clickDot(withCode.name);
+      await projectsActions.checkText(withCode.name);
+    });
+
+    await test.step('They match and do not crowd each other', async () => {
+      await projectsActions.checkButtonsMatch(buttonSpace.phone);
     });
   });
 });
