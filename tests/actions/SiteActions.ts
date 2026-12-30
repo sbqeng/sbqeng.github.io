@@ -46,9 +46,10 @@ export class SiteActions {
     await expect.poll(() => this.home.scrolledDown()).toBe(0);
   }
 
+  /** Compares everything after the website's name, so a leftover "?s=resume" or "#resume" fails too. */
   @step('Check that the address is')
-  async checkAddress(path: string): Promise<void> {
-    await expect.poll(() => new URL(this.home.page.url()).pathname).toBe(path);
+  async checkAddress(address: string): Promise<void> {
+    await expect.poll(() => this.home.address()).toBe(address);
   }
 
   @step('Check that the content of the section starts near the top of the window. Section and most pixels allowed')

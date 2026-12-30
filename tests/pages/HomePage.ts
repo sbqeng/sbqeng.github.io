@@ -49,6 +49,12 @@ export class HomePage {
     await this.page.waitForLoadState('load');
   }
 
+  /** Everything in the address bar after the name of the website. */
+  address(): string {
+    const { pathname, search, hash } = new URL(this.page.url());
+    return pathname + search + hash;
+  }
+
   section(sectionId: string): Locator {
     return this.page.locator(`#${sectionId}`);
   }
