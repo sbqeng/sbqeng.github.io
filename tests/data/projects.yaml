@@ -1,0 +1,35 @@
+# The Projects section: the posters in page order, and what is written under them.
+# When _data/projects.yml changes, change it here too.
+
+posters:
+  - Tessella
+  - Mosaic Market
+  - The Four Agents
+  - Deeply Concerned Committee
+  - My Digital Showcase
+
+# Where the poster and its button lead.
+links:
+  - { name: Tessella, address: https://github.com/sbqeng/tessella }
+  - { name: Mosaic Market, address: https://mosaic-market.github.io/ }
+  - { name: The Four Agents, address: https://github.com/sbqeng/Typescript_AI_Agents_Tests_Automation }
+  - { name: My Digital Showcase, address: https://github.com/sbqeng/sbqeng.github.io }
+
+# A project without a link says why.
+unfinished: { name: Deeply Concerned Committee, note: English version on its way }
+
+# The section had another name before.
+oldAddress: accomplishments
+newSection: projects
+
+# Photos on the posters. The other posters are drawn inside the page.
+pictures:
+  - /static/images/projects/deeply-concerned-committee.jpg
+  - /static/images/projects/mosaic-market.jpg
+largestPicture: 100000 # bytes
+
+# The poster itself and the button under it.
+linksPerProject: 2
+
+# How far a finger moves in a swipe, in pixels.
+swipe: 120

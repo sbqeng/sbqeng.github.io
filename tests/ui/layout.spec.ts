@@ -1,5 +1,6 @@
 /** Page layout: sidebar (fits windows 600px tall and up), banner shape, and no sideways scrolling at common sizes. */
 import { test, expect } from '../support/site';
+import { testEach } from '../support/test-each';
 import { SECTION_IDS } from '../support/sections';
 import { SIDEBAR_WINDOW_HEIGHTS, BANNER_WINDOWS, SCREEN_WIDTHS, PHONE, TABLET } from '../data/site-facts';
 
@@ -9,14 +10,14 @@ const MIN_GAP_BETWEEN_SWITCH_AND_PHOTO = 8;
 const MIN_SPACE_BELOW_SECTION = 24;
 
 test.describe('sidebar', () => {
-  for (const height of SIDEBAR_WINDOW_HEIGHTS) {
+  testEach(SIDEBAR_WINDOW_HEIGHTS, (height) => {
     test(`has no scrollbar of its own when the window is ${height}px tall`, async ({ home, page }) => {
       await page.setViewportSize({ width: 1440, height });
       await home.open();
       const { scroll, client } = await home.menu.sidebar.evaluate((el) => ({ scroll: el.scrollHeight, client: el.clientHeight }));
       expect(scroll).toBeLessThanOrEqual(client);
     });
-  }
+  });
 
   test('keeps the theme switch clear of the photo', async ({ home, page }) => {
     await home.open();
@@ -39,7 +40,7 @@ test.describe('top banner shape', () => {
     expect(corners).toEqual(['0px', '0px', '0px', '0px']);
   });
 
-  for (const [width, height] of BANNER_WINDOWS) {
+  testEach(BANNER_WINDOWS, ([width, height]) => {
     test(`is tall enough, and not flat, in a ${width}x${height} window`, async ({ home, page }) => {
       await page.setViewportSize({ width, height });
       await home.open();
@@ -47,7 +48,7 @@ test.describe('top banner shape', () => {
       expect(box!.height).toBeGreaterThanOrEqual(MIN_BANNER_HEIGHT);
       expect(box!.width / box!.height).toBeLessThan(MAX_BANNER_WIDTH_TO_HEIGHT);
     });
-  }
+  });
 
   test('fills the full width of the content area', async ({ home, page }) => {
     await home.open();
@@ -57,24 +58,24 @@ test.describe('top banner shape', () => {
 });
 
 test.describe('no sideways scrolling', () => {
-  for (const width of SCREEN_WIDTHS) {
+  testEach(SCREEN_WIDTHS, (width) => {
     test(`at ${width}px wide`, async ({ home, page }) => {
       await page.setViewportSize({ width, height: 800 });
       await home.open();
       const overflows = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth);
       expect(overflows).toBe(false);
     });
-  }
+  });
 });
 
 test.describe('space under each section on a phone', () => {
-  for (const sectionId of SECTION_IDS) {
+  testEach(SECTION_IDS, (sectionId) => {
     test(`${sectionId} does not touch what comes after it`, async ({ home, page }) => {
       await page.setViewportSize(PHONE);
       await home.open();
       expect(await home.spaceBelowContent(sectionId)).toBeGreaterThanOrEqual(MIN_SPACE_BELOW_SECTION);
     });
-  }
+  });
 });
 
 test.describe('side menu or top bar', () => {

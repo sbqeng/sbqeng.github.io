@@ -1,9 +1,10 @@
 /** The Online Resume section: expandable cards, and the two buttons at the bottom. */
 import { test } from '../support/site';
+import { testEach } from '../support/test-each';
 import { readTestData } from '../support/test-data';
 import type { ResumeData } from '../data/types';
 
-const { title, roles, cards, pdfPath, forbiddenClaims } = readTestData<ResumeData>('resume');
+const { title, roles, fact, cards, pdfPath, forbiddenClaims } = readTestData<ResumeData>('resume');
 const [firstCard, secondCard, thirdCard] = cards;
 
 test.beforeEach(async ({ siteActions }) => {
@@ -22,7 +23,7 @@ test('has the agreed cards and only the first one is open at the start', async (
 });
 
 /** The cards share one row, so opening one makes room by closing the others. */
-for (const card of cards) {
+testEach(cards, (card) => {
   test(`opening "${card}" leaves only that card open`, async ({ resumeActions }) => {
     await test.step(`Open the "${card}" card`, async () => {
       await resumeActions.openCard(card);
@@ -32,7 +33,7 @@ for (const card of cards) {
       await resumeActions.checkOnlyOpenCard(card);
     });
   });
-}
+});
 
 /** A double click must not leave the visitor with everything closed. */
 test('clicking the open card again keeps it open', async ({ resumeActions }) => {
@@ -72,8 +73,15 @@ test('the title and role badges are the agreed ones', async ({ resumeActions }) 
   });
 });
 
-/** The same number in two sections looks like padding. */
-test('has no "11+ years" claim and no number repeated from Accomplishments', async ({ resumeActions }) => {
+/** It is the one number a recruiter remembers. */
+test('says how many tests run every night', async ({ resumeActions }) => {
+  await test.step('The line is the one the owner chose', async () => {
+    await resumeActions.checkFact(fact);
+  });
+});
+
+/** The owner wants the work to speak, not the years. */
+test('has no "11+ years" claim', async ({ resumeActions }) => {
   await test.step('None of the unwanted claims is in the section', async () => {
     await resumeActions.checkClaimsAreAbsent(forbiddenClaims);
   });

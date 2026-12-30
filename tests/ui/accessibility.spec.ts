@@ -27,9 +27,9 @@ test('every link has a name a screen reader can read', async ({ accessibilityAct
 });
 
 /** Some visitors do not use a mouse. */
-test('the menu can be reached and used with the keyboard only', async ({ siteActions }) => {
+test('the menu can be reached and used with the keyboard only', async ({ menuActions, siteActions }) => {
   await test.step('Move to a menu item and press Enter', async () => {
-    await siteActions.chooseInMenuWithKeyboard('resume');
+    await menuActions.chooseWithKeyboard('resume');
   });
 
   await test.step('The page goes to that section', async () => {

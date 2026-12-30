@@ -20,6 +20,60 @@ describe('wrapIndex', () => {
   });
 });
 
+describe('placeAround', () => {
+  it.each([
+    [0, 0, 5, 0], [1, 0, 5, 1], [2, 0, 5, 2], [3, 0, 5, -2], [4, 0, 5, -1],
+    [0, 4, 5, 1], [9, 0, 10, -1], [5, 0, 10, 5], [0, 0, 1, 0],
+  ])('item %i stands, with item %i in front of %i, at place %i', (index, current, count, expected) => {
+    expect(Rotator.placeAround(index, current, count)).toBe(expected);
+  });
+});
+
+/** Only the parts of a page element that the controls use. */
+function fakeArea() {
+  const listeners: Record<string, (event: unknown) => void> = {};
+  const area = { addEventListener: (name: string, fn: (event: unknown) => void) => { listeners[name] = fn; } };
+  return { area, listeners };
+}
+
+describe('connectControls', () => {
+  it.each([
+    ['to the left', 200, 100, 'next'], ['to the right', 100, 200, 'previous'],
+  ])('a swipe %s calls the right move', (_name, startX, endX, move) => {
+    const { area, listeners } = fakeArea();
+    const rotator = { next: vi.fn(), previous: vi.fn() };
+    Rotator.connectControls(area, rotator);
+    listeners.touchstart({ touches: [{ clientX: startX, clientY: 0 }], changedTouches: [{ clientX: startX, clientY: 0 }] });
+    listeners.touchend({ touches: [], changedTouches: [{ clientX: endX, clientY: 0 }] });
+    expect(rotator[move as 'next' | 'previous']).toHaveBeenCalledTimes(1);
+  });
+
+  it('a finger that scrolls the page down does not turn anything', () => {
+    const { area, listeners } = fakeArea();
+    const rotator = { next: vi.fn(), previous: vi.fn() };
+    Rotator.connectControls(area, rotator);
+    listeners.touchstart({ touches: [{ clientX: 100, clientY: 0 }], changedTouches: [{ clientX: 100, clientY: 0 }] });
+    listeners.touchend({ touches: [], changedTouches: [{ clientX: 40, clientY: 300 }] });
+    expect(rotator.next).not.toHaveBeenCalled();
+    expect(rotator.previous).not.toHaveBeenCalled();
+  });
+});
+
+describe('connectControls and the keyboard', () => {
+  it.each([
+    ['ArrowRight alone', {}, 1], ['Alt + ArrowRight (forward in the browser)', { altKey: true }, 0],
+    ['Cmd + ArrowRight', { metaKey: true }, 0],
+  ])('%s', (_name, modifiers, turns) => {
+    const { area, listeners } = fakeArea();
+    const rotator = { next: vi.fn(), previous: vi.fn() };
+    const preventDefault = vi.fn();
+    Rotator.connectControls(area, rotator);
+    listeners.keydown({ key: 'ArrowRight', preventDefault, ...modifiers });
+    expect(rotator.next).toHaveBeenCalledTimes(turns);
+    expect(preventDefault).toHaveBeenCalledTimes(turns);
+  });
+});
+
 describe('padTwo', () => {
   it.each([[0, '00'], [7, '07'], [9, '09'], [10, '10'], [20, '20']])('padTwo(%i) is %s', (n, text) => {
     expect(Rotator.padTwo(n)).toBe(text);

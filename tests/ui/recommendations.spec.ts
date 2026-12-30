@@ -1,5 +1,6 @@
 /** The Recommendations section: quotes with photos, arrows, dots and the keyboard. (Timing is in carousels.spec.ts.) */
 import { test, expect } from '../support/site';
+import { testEach } from '../support/test-each';
 import { RecommendationsComponent } from '../pages/RecommendationsComponent';
 import { RECOMMENDATION_COUNT as TOTAL, RECOMMENDERS_WITHOUT_PHOTO, ROTATION_DELAY, PHONE, PHONE_WIDTHS } from '../data/site-facts';
 
@@ -50,25 +51,31 @@ test.describe('arrows', () => {
     await expect(home.recommendations.counter).toHaveText(at(1));
   });
 
-  test('clicking next once for every quote comes back to the start', async ({ home }) => {
-    for (let click = 0; click < TOTAL; click++) await home.recommendations.nextArrow.click();
-    await expect(home.recommendations.counter).toHaveText(at(1));
+  /** A skipped quote would only show up after a whole round. */
+  test('clicking next once for every quote comes back to the start', async ({ recommendationsActions }) => {
+    await test.step('Go through all the quotes', async () => {
+      await recommendationsActions.clickNext(TOTAL);
+    });
+
+    await test.step('The first quote is shown again', async () => {
+      await recommendationsActions.checkCounter(1, TOTAL);
+    });
   });
 
-  for (const side of ['previousArrow', 'nextArrow'] as const) {
+  testEach(['previousArrow', 'nextArrow'] as const, (side) => {
     test(`the ${side} icon sits exactly in the middle of its circle`, async ({ home }) => {
       const [x, y] = await home.recommendations.arrowOffset(home.recommendations[side]);
       expect(Math.abs(x)).toBeLessThanOrEqual(0.5);
       expect(Math.abs(y)).toBeLessThanOrEqual(0.5);
     });
-  }
+  });
 
-  for (const width of PHONE_WIDTHS) {
+  testEach(PHONE_WIDTHS, (width) => {
     test(`the arrows stay side by side at ${width}px wide`, async ({ home, page }) => {
       await page.setViewportSize({ width, height: PHONE.height });
       expect(await home.recommendations.gapBetweenArrows()).toBeLessThanOrEqual(MAX_GAP_BETWEEN_ARROWS);
     });
-  }
+  });
 
   test('both arrows have a name for screen readers', async ({ home, page }) => {
     await expect(page.getByRole('button', { name: 'Previous recommendation' })).toBeVisible();
@@ -77,12 +84,12 @@ test.describe('arrows', () => {
 });
 
 // A dot must work from the first, a middle, and the last position.
-for (const position of [1, 10, TOTAL]) {
+testEach([1, 10, TOTAL], (position) => {
   test(`dot number ${position} jumps to that quote`, async ({ home }) => {
     await home.recommendations.dots.nth(position - 1).click();
     await expect(home.recommendations.counter).toHaveText(at(position));
   });
-}
+});
 
 test('the keyboard arrows move between quotes', async ({ home, page }) => {
   await home.recommendations.nextArrow.focus();

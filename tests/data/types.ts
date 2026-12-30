@@ -5,14 +5,27 @@ export interface ContentData {
   misspelledName: string;
   phoneNumber: string;
   shortestPageTitle: number;
-  accomplishmentPictures: number;
   contactLinks: string[];
+}
+
+/** projects.yaml */
+export interface ProjectsData {
+  posters: string[];
+  links: Array<{ name: string; address: string }>;
+  unfinished: { name: string; note: string };
+  pictures: string[];
+  largestPicture: number;
+  linksPerProject: number;
+  swipe: number;
+  oldAddress: string;
+  newSection: string;
 }
 
 /** resume.yaml */
 export interface ResumeData {
   title: string;
   roles: string[];
+  fact: string;
   cards: string[];
   pdfPath: string;
   forbiddenClaims: string[];

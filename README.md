@@ -3,7 +3,7 @@
 [<img src="assets/readme/banner.svg" alt="Sviatoslav Bordovskyi: personal website and blog" width="880">](https://sbqeng.github.io/)
 
 [<img src="assets/readme/badge-live.svg" alt="live: sbqeng.github.io">](https://sbqeng.github.io/)
-[<img src="assets/readme/badge-tests.svg" alt="tests: 420 checks">](https://github.com/sbqeng/sbqeng.github.io/actions/workflows/tests.yml)
+[<img src="assets/readme/badge-tests.svg" alt="tests: 502 checks">](https://github.com/sbqeng/sbqeng.github.io/actions/workflows/tests.yml)
 [<img src="assets/readme/badge-review.svg" alt="code review: every pull request">](https://github.com/sbqeng/sbqeng.github.io/actions/workflows/code-review.yml)
 [<img src="assets/readme/badge-hosting.svg" alt="hosted on GitHub Pages">](https://pages.github.com/)
 
@@ -38,8 +38,8 @@
 
 <table>
 <tr>
-<td width="50%"><img src="assets/readme/test-pyramid.svg" alt="Test pyramid: 112 unit, 205 browser, 87 HTTP and 6 local-server tests, 410 in total" width="440"></td>
-<td width="50%"><img src="assets/readme/test-coverage.svg" alt="Coverage of the 292 browser and HTTP tests: 68 addresses and menu, 78 page sections, 55 files and links, 47 layout and theme, 11 content and accessibility, 27 blog, 6 visual look" width="440"></td>
+<td width="50%"><img src="assets/readme/test-pyramid.svg" alt="Test pyramid: 163 unit, 228 browser, 105 HTTP and 6 local-server tests, 502 in total" width="440"></td>
+<td width="50%"><img src="assets/readme/test-coverage.svg" alt="Coverage of the 333 browser and HTTP tests: 68 addresses and menu, 112 page sections, 57 files and links, 47 layout and theme, 10 content and accessibility, 33 blog, 6 visual look" width="440"></td>
 </tr>
 </table>
 
@@ -48,11 +48,11 @@
 | | Area | Tests | Strength | Biggest gap |
 | --- | --- | ---: | --- | --- |
 | 🟢 | Addresses and menu | 68 | Strong | Live-site run is by hand (`BASE_URL=...`), not in CI |
-| 🟢 | Page sections and carousels | 78 | Strong | Touch swipe, the typing animation |
-| 🟢 | Files, links and sitemap | 55 | Solid | Outside links answer only on demand (`CHECK_EXTERNAL=1`) |
+| 🟢 | Page sections and carousels | 112 | Strong | Touch swipe, the typing animation |
+| 🟢 | Files, links and sitemap | 57 | Solid | Outside links answer only on demand (`CHECK_EXTERNAL=1`) |
 | 🟡 | Layout and theme | 47 | Good | Windows under 600 px tall, print layout |
-| 🟠 | Content and accessibility | 11 | Basic | A full audit (contrast, screen reader runs) |
-| 🟢 | Blog | 27 | Solid | Very long posts, the RSS feed in a real reader |
+| 🟠 | Content and accessibility | 10 | Basic | A full audit (contrast, screen reader runs) |
+| 🟢 | Blog | 33 | Solid | Very long posts, the RSS feed in a real reader |
 | 🟢 | Visual look | 6 | Solid | Dark theme on a desktop, the cards of real posts, emoji |
 | ⚪ | Other browsers | 0 | Not covered | Firefox, Safari, real phones (Chromium only today) |
 
@@ -68,7 +68,7 @@ The three kinds of visitors it is written for:
 | Visitor | What they look for | Where they find it |
 | --- | --- | --- |
 | Recruiters / HR | Role, stack, proof, a way to contact me | Top banner, Online Resume, "Talk to me" button, PDF download |
-| Engineering managers | Ownership, results, how colleagues describe working with me | Accomplishments, 20 LinkedIn recommendations |
+| Engineering managers | Ownership, results, how colleagues describe working with me | Projects, 20 LinkedIn recommendations |
 | Fellow engineers | Real tools and real depth | Services cards, Online Resume, this repository and its tests |
 
 ## ✨ What it does
@@ -80,7 +80,7 @@ One scrolling page with five sections and a side menu, plus the [blog](#️-writ
 | **Top banner** | Five rotating service cards ("What I can build for you"): test frameworks (UI, API, WebSocket, mobile), AI & LLM quality, high-load API testing, data and database testing, CI/CD. A "Talk to me" button opens my LinkedIn. |
 | **Mission** | "I make software *boringly reliable*" with five rotating phrases, each with its own four achievement badges, plus my mission paragraph. |
 | **Blog** | "Things I Can Do, and Write About": the newest post as a big card, up to three more beside it, and my habits as bug tickets on sticky notes. |
-| **A Few Accomplishments** | Light-hearted cards on mentoring, reliability and results. |
+| **Projects** | Five film posters in a half circle that turn by themselves. A click opens the project. |
 | **Online Resume** | Three expandable cards with a typed terminal "test run", then "View full resume" and "Download PDF". |
 | **Recommendations** | All 20 LinkedIn recommendations, one at a time, with photos, arrows, dots, keyboard and swipe. |
 
@@ -125,7 +125,7 @@ mindmap
       Home page
         Mission
         Blog
-        Accomplishments
+        Projects
         Resume
         Recommendations
       All posts
@@ -196,8 +196,8 @@ flowchart LR
 | `addons.js` | Opens the right section for an address such as `/resume` | Home page |
 | `main.js` | Side menu, smooth scrolling, phone menu | Every page except 404 |
 | `theme.js` | Light and dark switch, remembers the choice in the browser | Every page except 404 |
-| `rotator.js` | Timing and pausing for everything that rotates | Banner, Mission, Recommendations |
-| `mission.js`, `recommendations.js`, `resume.js` | One part of the home page each | Home page |
+| `rotator.js` | Timing and pausing for everything that rotates | Banner, Mission, Projects, Recommendations |
+| `mission.js`, `projects.js`, `recommendations.js`, `resume.js` | One part of the home page each | Home page |
 
 ## 🗂 Project structure
 
@@ -210,19 +210,20 @@ flowchart LR
 ├── _posts/                     blog posts, one Markdown file each
 ├── _drafts/                    unpublished posts, and the sample post
 ├── _layouts/, posts/           how a post and the list of posts look
-├── _includes/                  parts shared by pages: the side menu, the Blog section of the home page
+├── _includes/                  parts shared by pages: the side menu, the Blog and Projects sections of the home page
 ├── _data/known_issues.yml      the texts on the sticky notes
+├── _data/projects.yml          the projects on the posters
 ├── _config.yml, Gemfile        blog settings, and the Jekyll version for local builds
 ├── 404.html                    redirect page for /resume etc. and the "not found" page
 ├── static/
-│   ├── assets/css/             main.css (template), theme.css, mission.css, recommendations.css, resume.css, blog.css,
-│   │                           top-button.css
+│   ├── assets/css/             main.css (template), theme.css, mission.css, projects.css, recommendations.css,
+│   │                           resume.css, blog.css, top-button.css
 │   ├── assets/js/              routes.js, rotator.js, addons.js, main.js, theme.js,
-│   │                           mission.js, recommendations.js, resume.js, top-button.js
+│   │                           mission.js, projects.js, recommendations.js, resume.js, top-button.js
 │   ├── images/                 photos, banners, recommender photos
 │   └── files/                  resume PDF
 ├── tests/
-│   ├── unit/                   Vitest: routing rules, carousel timer, post files, top button, dev.to text, test report
+│   ├── unit/                   Vitest: routing rules, carousel timer, post files, project list, top button, dev.to text, test report
 │   ├── ui/                     Playwright: what a visitor sees and does
 │   ├── api/                    Playwright: HTTP answers, files, links
 │   ├── flask_server/           Python unittest: the local Flask helper
@@ -231,6 +232,7 @@ flowchart LR
 │   ├── data/                   what the tests expect and the values they try (YAML)
 │   ├── errors/                 our own error messages
 │   └── support/                shared test, HTML helpers, GitHub-Pages-like test server
+├── assets/email/               pictures of the test emails: the drawing (SVG) and the PNG that mail programs show
 ├── assets/readme/              pictures used by this README (made by scripts/readme_art.py)
 ├── scripts/readme_art.py       redraws those pictures from the real test counts
 ├── scripts/share-on-dev.ts     publishes a new post on dev.to
@@ -283,6 +285,7 @@ Plain `python3 -m http.server` also shows the page, but section addresses such a
 | Choose the picture in the list of posts | Add `image: /static/images/posts/name.jpg` at the top. LinkedIn and other link previews can use it too. Without it the list shows the icon on colour |
 | Save an unfinished post | Put it in `_drafts/` without a date in the name. It is not published on the website, but this repository is public, so people can still read it here |
 | Choose the picture on its home page card | Add `icon: bug` at the top: any free [Font Awesome 5](https://fontawesome.com/v5/search?o=r&m=free&s=solid) icon name. Without it the card shows a pen |
+| Add a project to the home page | Copy a block in [`_data/projects.yml`](_data/projects.yml), put its picture in `_includes/projects/` and add it to `tests/data/projects.yaml` |
 | Change a sticky note | Edit [`_data/known_issues.yml`](_data/known_issues.yml) |
 | Fix or remove a post | Edit or delete its file |
 | Check style, jokes and what must stay private | Read the [writing guide](.claude/skills/write-post/SKILL.md), or ask Claude Code to "write a post": it follows the same guide |
@@ -335,9 +338,9 @@ CHECK_EXTERNAL=1 npm run test:api  # also check that outside links answer
 
 | Kind | Tool | Count (Dec 2026) | What it proves |
 | --- | --- | --- | --- |
-| Unit | Vitest | 122 | Address rules, carousel timing, every post file, the top button, the dev.to text and the test report, including broken input |
-| UI | Playwright | 205 | What a visitor sees and does, in a real Chromium |
-| API | Playwright request client | 87 (1 gated by `CHECK_EXTERNAL=1`) | HTTP answers, files, link hygiene |
+| Unit | Vitest | 163 | Address rules, carousel timing, every post file, the list of projects, the top button, the dev.to text and the test report, including broken input |
+| UI | Playwright | 228 | What a visitor sees and does, in a real Chromium |
+| API | Playwright request client | 105 (1 gated by `CHECK_EXTERNAL=1`) | HTTP answers, files, link hygiene |
 | Local server | Python unittest | 6 | The Flask helper serves files and the 404 page like GitHub Pages |
 
 **Visual tests** compare each section and a blog post with their saved pictures in `tests/visual/pictures`: 24 pictures, four screens for each part. They use Playwright's own screenshot comparison, so there is no account and no cost.
@@ -356,7 +359,7 @@ The report is one HTML file, saved with the run on GitHub. Its link opens it in 
 | Where the link goes | When |
 | --- | --- |
 | Comment on the pull request, with the counts and the failed tests | Every run. The same comment is updated |
-| Email with the same text | Every failure, and green runs on `master` |
+| Email with the same text and a picture | Every failure, and green runs on `master` |
 
 The email needs two secrets, and without them the job skips it. [Make a Gmail app password](https://myaccount.google.com/apppasswords) (it needs 2-Step Verification), then [save here](https://github.com/sbqeng/sbqeng.github.io/settings/secrets/actions) the Gmail address as `MAIL_USERNAME` and the app password, without spaces, as `MAIL_PASSWORD`. The email goes from this address to itself.
 
@@ -373,12 +376,13 @@ There is no line-coverage percentage because the site is plain browser scripts. 
 
 | Area | Checked by tests | Not checked yet |
 | --- | --- | --- |
-| **Section addresses** | All five addresses open on the right section, trailing slash, capital letters, tracking parameters, old `#hash` links, broken or hostile parameters, unknown addresses show 404, reload keeps the section | Behaviour on the real GitHub Pages host (only a look-alike local server is tested) |
+| **Section addresses** | All five addresses open on the right section, trailing slash, capital letters, tracking parameters, old `#hash` links, the old name `/accomplishments`, broken or hostile parameters, unknown addresses show 404, reload keeps the section | Behaviour on the real GitHub Pages host (only a look-alike local server is tested) |
 | **Side menu** | Scroll target, one active item, clean address, double click, Resume buttons visible, phone menu opens and closes, heading not hidden under the top bar | Swipe gestures to open the phone menu |
 | **Top banner** | Five cards, the toolboxes on the first two, no cut-off text at any width, dots, click to switch, 10 s rotation, pause on hover and off-screen, reduced motion, "Talk to me" target, square corners, height on wide screens | The look of banner cards two to five |
 | **Mission** | Paragraph word for word, five phrases with four different badges each, rotation and pause, keyboard use | Emoji rendering on every operating system |
+| **Projects** | The posters in order, arrows past both ends, keyboard, also from the button that hides, a click on a side poster, where each one leads, a real click that opens the project in a new tab, a swipe on a phone, a project without a link, 8 s rotation and pauses. What the server sends: every poster with all its words, equal links, light pictures. Mistakes in the project list | The moving pictures on the posters |
 | **Recommendations** | 20 quotes, photos load, arrows centred and side by side on phones, dots, keyboard, wrap-around, 8 s rotation and pauses, reduced motion | Touch swipe, the stack of small photos in the header |
-| **Online Resume** | Three cards, one open at a time, keyboard, title and badges, buttons and their targets | The typed terminal animation text |
+| **Online Resume** | Three cards, one open at a time, the "6000 tests a night" line, keyboard, title and badges, buttons and their targets | The typed terminal animation text |
 | **Blog** | Newest posts on the home page in the same order as the list, sticky notes, list of posts, a post page, way back to every home section, theme kept, RSS feed, link preview tags. Every post by itself: file name, title, description, pictures, its place on the home page, in the list and in the feed. The text sent to dev.to | Very long posts, the feed in a real reader, dev.to itself |
 | **Back to top** | Hidden at the top, works from three sections, keyboard, phone, clear of the sidebar at every sidebar width | The scroll animation itself |
 | **Theme** | Light default even on a dark computer, remembered after reload, bad saved value, both switches, phone button | Colour contrast of every text and background pair |

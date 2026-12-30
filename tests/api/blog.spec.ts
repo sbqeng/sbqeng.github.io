@@ -1,9 +1,11 @@
 /** What the server answers for the blog: the list of posts, the RSS feed and the link preview tags. */
-import { test, expect } from '@playwright/test';
+import { expect } from '@playwright/test';
+import { test } from '../support/api';
 import { readable } from '../support/html';
-import { newestPosts, readPosts, type Post } from '../support/posts';
+import { newestPosts, picturesOf, readPosts, type Post } from '../support/posts';
 import { BLOG_ADDRESS, FEED_ADDRESS, SAMPLE_POST_ADDRESS } from '../data/addresses';
 import { HOME_PAGE_POST_LIMIT, OWNER, SAMPLE_POST } from '../data/site-facts';
+import { testEachFound } from '../support/test-each';
 
 test('the list of posts answers 200 as HTML', async ({ request }) => {
   const response = await request.get(BLOG_ADDRESS);
@@ -25,10 +27,11 @@ test('a post has its own page title and description for search engines and link 
 });
 
 const homePageAddresses = newestPosts(HOME_PAGE_POST_LIMIT).map((post) => post.address);
-const isOnHomePage = (post: Post) => homePageAddresses.includes(post.address);
+/** Every page that must link to the post. */
+const placesFor = (post: Post) => (homePageAddresses.includes(post.address) ? [BLOG_ADDRESS, FEED_ADDRESS, '/'] : [BLOG_ADDRESS, FEED_ADDRESS]);
 
 /** Runs for every file in _posts, so a new post is covered as soon as it is added. */
-for (const post of readPosts()) {
+testEachFound(readPosts(), (post) => {
   test.describe(`the post "${post.title}"`, () => {
     test('answers 200 with its title and description for link previews', async ({ request }) => {
       const response = await request.get(post.address);
@@ -39,19 +42,18 @@ for (const post of readPosts()) {
       if (post.image) expect(html).toMatch(new RegExp(`<meta property="og:image" content="[^"]*${post.image}"`));
     });
 
-    test('is linked from every place that should show it', async ({ request }) => {
-      const places = [BLOG_ADDRESS, FEED_ADDRESS, ...(isOnHomePage(post) ? ['/'] : [])];
-      for (const place of places) {
-        expect(await (await request.get(place)).text(), place).toContain(`${post.address}"`);
-      }
+    /** A post that nothing links to is never read. */
+    test('is linked from every place that should show it', async ({ siteApiActions }) => {
+      await test.step('Each page and the feed have the link', async () => {
+        await siteApiActions.checkLinkedFrom(post.address, placesFor(post));
+      });
     });
 
-    test('has pictures that answer as pictures', async ({ request }) => {
-      for (const picture of [...post.pictures, ...(post.image ? [post.image] : [])]) {
-        const response = await request.get(picture);
-        expect(response.status(), picture).toBe(200);
-        expect(response.headers()['content-type'], picture).toContain('image/');
-      }
+    /** A missing picture leaves a hole in the story. */
+    test('has pictures that answer as pictures', async ({ siteApiActions }) => {
+      await test.step('The server sends each of them', async () => {
+        await siteApiActions.checkPictures(picturesOf(post));
+      });
     });
   });
-}
+});

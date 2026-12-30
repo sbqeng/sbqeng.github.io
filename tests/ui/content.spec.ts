@@ -4,7 +4,7 @@ import { readTestData } from '../support/test-data';
 import { OWNER } from '../data/site-facts';
 import type { ContentData } from '../data/types';
 
-const { misspelledName, phoneNumber, shortestPageTitle, accomplishmentPictures, contactLinks } = readTestData<ContentData>('content');
+const { misspelledName, phoneNumber, shortestPageTitle, contactLinks } = readTestData<ContentData>('content');
 
 test.beforeEach(async ({ siteActions }) => {
   await siteActions.openHomePage();
@@ -39,13 +39,6 @@ test('the old stock-photo banner is gone', async ({ contentActions }) => {
 test('the page has a title', async ({ contentActions }) => {
   await test.step('The title is not empty or cut off', async () => {
     await contentActions.checkPageTitleLength(shortestPageTitle);
-  });
-});
-
-/** Each accomplishment has one picture. */
-test('Accomplishments shows its three pictures', async ({ contentActions }) => {
-  await test.step('Every picture is there', async () => {
-    await contentActions.checkAccomplishmentPictures(accomplishmentPictures);
   });
 });
 

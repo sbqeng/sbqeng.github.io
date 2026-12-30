@@ -7,6 +7,11 @@ describe('sectionFromPath', () => {
     expect(routes.sectionFromPath('/' + id)).toBe(id);
   });
 
+  it('sends the old name of a section to the new one', () => {
+    expect(routes.sectionFromPath('/accomplishments')).toBe('projects');
+    expect(routes.sectionFromPath('/Accomplishments/')).toBe('projects');
+  });
+
   it('ignores a trailing slash, repeated slashes and letter case', () => {
     expect(routes.sectionFromPath('/resume/')).toBe('resume');
     expect(routes.sectionFromPath('//resume//')).toBe('resume');

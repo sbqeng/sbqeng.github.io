@@ -16,9 +16,14 @@ export class SiteActions {
     await this.home.open(`/${sectionId}`);
   }
 
-  @step('Choose the menu item with the Enter key')
-  async chooseInMenuWithKeyboard(sectionId: string): Promise<void> {
-    await this.home.menu.link(sectionId).press('Enter');
+  @step('Follow a link on the open page to')
+  async followHash(name: string): Promise<void> {
+    await this.home.page.evaluate((hash) => { location.hash = hash; }, name);
+  }
+
+  @step('Check that the visitor sees the section')
+  async checkSectionOnScreen(sectionId: string): Promise<void> {
+    await expect(this.home.section(sectionId)).toBeInViewport({ ratio: 0.5 });
   }
 
   @step('Make the window this wide and this tall')

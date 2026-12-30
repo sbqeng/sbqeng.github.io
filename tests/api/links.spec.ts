@@ -1,5 +1,6 @@
 /** Links in the page: anchors point somewhere, outside links are safe, and old names are gone. */
-import { test, expect } from '@playwright/test';
+import { expect } from '@playwright/test';
+import { test } from '../support/api';
 import { SECTION_IDS } from '../support/sections';
 import { homeHtml, anchorTags, attributeOf, outsideAnchors } from '../support/html';
 
@@ -42,15 +43,11 @@ test.describe('outside links', () => {
 
   // Reaching other websites is slow and can fail for reasons we do not control, so it only runs when asked:
   //   CHECK_EXTERNAL=1 npm run test:api
-  test('every outside link answers (only with CHECK_EXTERNAL=1)', async ({ request }) => {
+  test('every outside link answers (only with CHECK_EXTERNAL=1)', async ({ siteApiActions }) => {
     test.skip(!process.env.CHECK_EXTERNAL, 'set CHECK_EXTERNAL=1 to check outside websites');
-    const urls = new Set((await external(request)).map((tag) => attributeOf(tag, 'href')!).filter((u) => u.startsWith('http')));
-    const failed: string[] = [];
-    for (const url of urls) {
-      const response = await request.get(url, { failOnStatusCode: false, timeout: 15_000 }).catch(() => null);
-      // LinkedIn answers 999 to automated visitors; that still means the address is alive.
-      if (!response || (response.status() >= 400 && response.status() !== 999)) failed.push(url);
-    }
-    expect(failed).toEqual([]);
+
+    await test.step('Ask each website', async () => {
+      await siteApiActions.checkOutsideLinksAnswer();
+    });
   });
 });

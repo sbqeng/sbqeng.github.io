@@ -1,5 +1,6 @@
 /** Light and dark theme: light by default, the choice is remembered, both switches work. */
 import { test } from '../support/site';
+import { testEach } from '../support/test-each';
 import { readTestData } from '../support/test-data';
 import { PHONE } from '../data/site-facts';
 import type { ThemeData } from '../data/types';
@@ -69,7 +70,7 @@ test('the right switch button shows as pressed', async ({ siteActions, themeActi
 });
 
 /** Other programs and old versions can leave anything in the storage. */
-for (const saved of brokenSavedValues) {
+testEach(brokenSavedValues, (saved) => {
   test(`a broken saved value ("${saved}") falls back to light`, async ({ siteActions, themeActions }) => {
     await test.step('The browser has a broken saved theme', async () => {
       await themeActions.saveInStorage(saved);
@@ -83,7 +84,7 @@ for (const saved of brokenSavedValues) {
       await themeActions.checkTheme('light');
     });
   });
-}
+});
 
 /** A switch that changes only its own look would be useless. */
 test('the page colours really change', async ({ siteActions, themeActions }) => {

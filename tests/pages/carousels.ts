@@ -1,7 +1,7 @@
 import type { HomePage } from './HomePage';
 import { ROTATION_DELAY, HERO_SERVICE_COUNT, RECOMMENDATION_COUNT } from '../data/site-facts';
 import { readTestData } from '../support/test-data';
-import type { MissionData } from '../data/types';
+import type { MissionData, ProjectsData } from '../data/types';
 
 /**
  * What every auto-rotating part of the page has in common.
@@ -27,7 +27,7 @@ export interface Carousel {
 
 /** Builds every carousel of the page, keyed by its name. */
 function buildCarousels(home: HomePage): Record<string, Carousel> {
-  const { hero, mission, recommendations } = home;
+  const { hero, mission, projects, recommendations } = home;
   return {
     'top banner': {
       name: 'top banner',
@@ -49,6 +49,16 @@ function buildCarousels(home: HomePage): Record<string, Carousel> {
       leaveScreen: async () => { await home.scrollTo(home.resume.root); await home.waitForVisibility('#mission-rot', false); },
       hover: () => mission.achievementGroup.hover(),
     },
+    projects: {
+      name: 'projects',
+      delay: ROTATION_DELAY.projects,
+      itemCount: readTestData<ProjectsData>('projects').posters.length,
+      watchedSelector: '.proj-show',
+      current: async () => (await projects.frontTitle.textContent()) ?? '',
+      bringOnScreen: async () => { await home.scrollTo(projects.dotRow); await home.waitForVisibility('.proj-show', true); },
+      leaveScreen: async () => { await home.page.evaluate(() => window.scrollTo(0, 0)); await home.waitForVisibility('.proj-show', false); },
+      hover: () => projects.dotRow.hover(),
+    },
     recommendations: {
       name: 'recommendations',
       delay: ROTATION_DELAY.recommendations,
@@ -63,7 +73,7 @@ function buildCarousels(home: HomePage): Record<string, Carousel> {
 }
 
 /** The names of all carousels, for tests that run the same checks on each. */
-export const CAROUSEL_NAMES = ['top banner', 'mission headline', 'recommendations'];
+export const CAROUSEL_NAMES = ['top banner', 'mission headline', 'projects', 'recommendations'];
 
 export function carouselOf(home: HomePage, name: string): Carousel {
   return buildCarousels(home)[name];

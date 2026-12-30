@@ -55,7 +55,6 @@ html[data-theme="dark"] #wrapper b { color: var(--t-head); }
 html[data-theme="dark"] #wrapper header.major h2 { color: #4acaa8; }
 html[data-theme="dark"] #main > section { border-top-color: var(--t-line); }
 html[data-theme="dark"] #wrapper hr { border-bottom-color: var(--t-line); }
-html[data-theme="dark"] .features article { border-top-color: var(--t-line); }
 html[data-theme="dark"] #footer { background: var(--t-bg-alt); color: #5d7084; }
 html[data-theme="dark"] #footer .copyright,
 html[data-theme="dark"] #footer .copyright li,

@@ -9,8 +9,13 @@
 import { test as base, expect } from '@playwright/test';
 import { HomePage } from '../pages/HomePage';
 import { AccessibilityActions } from '../actions/AccessibilityActions';
+import { BlogActions } from '../actions/BlogActions';
+import { HeroActions } from '../actions/HeroActions';
+import { MenuActions } from '../actions/MenuActions';
+import { RecommendationsActions } from '../actions/RecommendationsActions';
 import { ContentActions } from '../actions/ContentActions';
 import { MissionActions } from '../actions/MissionActions';
+import { ProjectsActions } from '../actions/ProjectsActions';
 import { ResumeActions } from '../actions/ResumeActions';
 import { SiteActions } from '../actions/SiteActions';
 import { ThemeActions } from '../actions/ThemeActions';
@@ -25,8 +30,13 @@ interface SiteFixtures {
   home: HomePage;
   siteActions: SiteActions;
   accessibilityActions: AccessibilityActions;
+  blogActions: BlogActions;
+  heroActions: HeroActions;
+  menuActions: MenuActions;
+  recommendationsActions: RecommendationsActions;
   contentActions: ContentActions;
   missionActions: MissionActions;
+  projectsActions: ProjectsActions;
   resumeActions: ResumeActions;
   themeActions: ThemeActions;
   topButtonActions: TopButtonActions;
@@ -39,8 +49,13 @@ export const test = base.extend<SiteFixtures>({
   },
   siteActions: async ({ home }, use) => { await use(new SiteActions(home)); },
   accessibilityActions: async ({ home }, use) => { await use(new AccessibilityActions(home)); },
+  blogActions: async ({ home }, use) => { await use(new BlogActions(home)); },
+  heroActions: async ({ home }, use) => { await use(new HeroActions(home)); },
+  menuActions: async ({ home }, use) => { await use(new MenuActions(home)); },
+  recommendationsActions: async ({ home }, use) => { await use(new RecommendationsActions(home)); },
   contentActions: async ({ home }, use) => { await use(new ContentActions(home)); },
   missionActions: async ({ home }, use) => { await use(new MissionActions(home)); },
+  projectsActions: async ({ home }, use) => { await use(new ProjectsActions(home)); },
   resumeActions: async ({ home }, use) => { await use(new ResumeActions(home)); },
   themeActions: async ({ home }, use) => { await use(new ThemeActions(home)); },
   topButtonActions: async ({ home }, use) => { await use(new TopButtonActions(home)); },
