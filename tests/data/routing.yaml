@@ -1,0 +1,28 @@
+# Addresses that people open directly, and what the website must make of them.
+
+# Different ways to write the address of Online Resume. Each one must become a clean /resume.
+spellings:
+  - { name: a trailing slash, address: /resume/ }
+  - { name: capital letters, address: /RESUME }
+  - { name: mixed case, address: /ReSuMe }
+  - { name: tracking parameters, address: "/resume?utm_source=mail" }
+  - { name: "an old #hash", address: "/#resume" }
+
+# Broken or hostile values. The visitor must stay at the top of the home page.
+brokenQueries:
+  - "?s=%"
+  - "?s=%E0%A4%A"
+  - "?s=evil"
+  - "?s="
+  - "?s=<script>alert(1)</script>"
+
+# Two sections at once: the first one, resume, must win.
+twoSections: "/?s=resume&s=blog"
+
+unknownAddress: /does-not-exist
+
+# Not a section, so the website must not change it.
+unknownHash: "/#nope"
+
+# The page reads its address a moment after it opens. Wait longer than that before checking that nothing happened.
+timeToReact: 1000   # milliseconds, on a fake clock

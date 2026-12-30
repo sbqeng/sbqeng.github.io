@@ -18,8 +18,5 @@ export const ODD_ADDRESSES = ['/static/missing.css', '/posts/no-such-post/', '/a
  */
 export const BROKEN_ENCODING_ADDRESSES = ['/%00', '/%', '/%E0%A4%A'];
 
-/** Broken or hostile `?s=` values. The page must stay on the home page, at the top, without errors. */
-export const BROKEN_SECTION_QUERIES = ['?s=%', '?s=%E0%A4%A', '?s=evil', '?s=', '?s=<script>alert(1)</script>'];
-
 /** Files that GitHub Pages never publishes. */
 export const PRIVATE_ADDRESSES = ['/.git/config', '/.git/HEAD', '/../etc/passwd', '/%2e%2e/%2e%2e/etc/passwd'];
