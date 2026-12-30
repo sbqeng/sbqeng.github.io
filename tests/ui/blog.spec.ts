@@ -1,6 +1,6 @@
 /** The blog: the section on the home page, the list of posts, a post page, and the way between them. */
 import { test, expect, SECTION_IDS } from '../support/site';
-import { testEach } from '../support/test-each';
+import { testEach, testEachFound } from '../support/test-each';
 import { newestPosts, readPosts, type Post } from '../support/posts';
 import { BLOG_ADDRESS, SAMPLE_POST_ADDRESS } from '../data/addresses';
 import { BLOG_TITLE, HOME_PAGE_POST_LIMIT, NOTE_COUNT, NOTES, PHONE, SAMPLE_POST, SIDEBAR_WINDOW_HEIGHTS } from '../data/site-facts';
@@ -65,7 +65,7 @@ const homePageAddresses = newestPosts(HOME_PAGE_POST_LIMIT).map((post) => post.a
 const isOnHomePage = (post: Post) => homePageAddresses.includes(post.address);
 
 /** Runs for every file in _posts, so a new post is covered as soon as it is added. */
-testEach(readPosts(), (post) => {
+testEachFound(readPosts(), (post) => {
   test.describe(`the post "${post.title}"`, () => {
     test('is in the list with its picture, date and description, and opens from there', async ({ home, page }) => {
       await home.open(BLOG_ADDRESS);

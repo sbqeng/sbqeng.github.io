@@ -127,7 +127,7 @@ Older test files do not follow all of this yet. Write new tests this way, and mo
 **Parameters**
 
 - One YAML file per part of the page, with plain names and short comments. Add its shape to `tests/data/types.ts`.
-- To repeat a test, wrap it in `testEach(cards, (card) => { ... })` from `tests/support/test-each.ts`, with a list from YAML and the value in the title. Never write a `for` loop in a test file, and never put one `testEach` in another.
+- To repeat a test, wrap it in `testEach(cards, (card) => { ... })` from `tests/support/test-each.ts`, with a list from YAML and the value in the title. Use `testEachFound` for a list read from the website itself (posts, projects), which may be empty. Never write a `for` loop in a test file, and never put one `testEach` in another.
 - A choice that the code itself names, such as `'dark'` in `checkTheme('dark')`, may stand in a test. Everything the owner could reword, and every number, goes to YAML.
 - A value in the list is one word, or a few named fields (`name`, `address`). If it needs options or flags, write a second test.
 - Python tests read the same kind of YAML file and repeat with `subTest`.

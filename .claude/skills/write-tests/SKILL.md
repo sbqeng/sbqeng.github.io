@@ -84,7 +84,7 @@ It is open and every other card is closed
 
 Read the finished test aloud. If a person who does not write code would get lost, rename the step.
 
-Blog posts: `tests/support/posts.ts` reads `_posts/`, and the tests repeat for every file. Add a test only for a new *rule* about posts, inside the existing `testEach`.
+Blog posts: `tests/support/posts.ts` reads `_posts/`, and the tests repeat for every file. Add a test only for a new *rule* about posts, inside the existing `testEachFound`.
 
 ## Run
 
