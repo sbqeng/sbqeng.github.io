@@ -1,7 +1,7 @@
 import type { HomePage } from './HomePage';
-import { ROTATION_DELAY, HERO_SERVICE_COUNT, RECOMMENDATION_COUNT } from '../data/site-facts';
+import { ROTATION_DELAY, RECOMMENDATION_COUNT } from '../data/site-facts';
 import { readTestData } from '../support/test-data';
-import type { MissionData, ProjectsData } from '../data/types';
+import type { HeroData, MissionData, ProjectsData } from '../data/types';
 
 /**
  * What every auto-rotating part of the page has in common.
@@ -32,7 +32,7 @@ function buildCarousels(home: HomePage): Record<string, Carousel> {
     'top banner': {
       name: 'top banner',
       delay: ROTATION_DELAY.hero,
-      itemCount: HERO_SERVICE_COUNT,
+      itemCount: readTestData<HeroData>('hero').services.length,
       watchedSelector: '#hero',
       current: async () => (await hero.frontCardTitle.textContent()) ?? '',
       bringOnScreen: async () => { await home.page.evaluate(() => window.scrollTo(0, 0)); await home.waitForVisibility('#hero', true); },
