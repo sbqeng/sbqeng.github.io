@@ -40,6 +40,7 @@ describe('parseProjects', () => {
 
   it.each([
     ['the link is not https', GOOD_TEXT.replace('https:', 'http:'), /must start with https/],
+    ['the address of the code is not https', `${GOOD_TEXT}  code: http://example.com/code`, /"code:" must start with https/],
     ['the button has no text', GOOD_TEXT.replace('Open it', ''), /needs a "button:" line/],
     ['there is no link and no note', GOOD_TEXT.replace(/ +link:.*\n/, ''), /needs a "note:" line/],
   ])('says what to change when %s', (_label, text, message) => {

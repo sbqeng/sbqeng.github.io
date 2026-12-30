@@ -5,6 +5,8 @@
 # text     what the project does, shown under the poster
 # art      the picture: a file in _includes/projects/ without ".html"
 # link     where the button and the poster lead, and "button" is its text. Without a link, the text of "note" is shown instead.
+# code     only when "link" is not GitHub: where the source code is, for a second button
+# ribbon   only for a project that is not ready: a few words across the corner of the poster
 - name: Tessella
   tagline: Every failed test hides a story
   credit: Starring one stubborn bug
@@ -19,6 +21,7 @@
   art: crack
   link: https://mosaic-market.github.io/
   button: Open the shop
+  code: https://github.com/sbqeng/mosaic-market
 - name: The Four Agents
   tagline: You give the goal. They write the test.
   credit: No humans were replaced
@@ -39,3 +42,17 @@
   art: spider
   link: https://github.com/sbqeng/sbqeng.github.io
   button: See how it is built
+- name: GeoCode
+  tagline: You name the town. It finds the spot.
+  credit: Filmed on location
+  text: You type a city or a ZIP code, and it answers with the exact point on the map. It is still being built, so please do not cancel your GPS yet.
+  art: map
+  note: Work in progress
+  ribbon: Coming soon
+- name: HypeScore
+  tagline: They promised. We kept the receipts.
+  credit: Out next year. Probably.
+  text: Tech leaders love big promises. HypeScore will put each one next to what really happened, with a date, a source and a score.
+  art: balloon
+  note: Work in progress
+  ribbon: Coming soon

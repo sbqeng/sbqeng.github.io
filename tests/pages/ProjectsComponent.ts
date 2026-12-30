@@ -9,7 +9,12 @@ export class ProjectsComponent {
   get frontPoster(): Locator { return this.root.locator('.proj-poster.is-front'); }
   get frontTitle(): Locator { return this.frontPoster.locator('strong'); }
   get visibleText(): Locator { return this.root.locator('.proj-text').filter({ visible: true }); }
-  get button(): Locator { return this.visibleText.getByRole('link'); }
+  get buttons(): Locator { return this.visibleText.getByRole('link'); }
+  /** The button that leads to the same place as the poster. */
+  get button(): Locator { return this.buttons.first(); }
+  get buttonLogo(): Locator { return this.button.locator('.proj-github'); }
+  get codeButton(): Locator { return this.visibleText.getByRole('link', { name: 'See the code' }); }
+  get frontRibbon(): Locator { return this.frontPoster.locator('.proj-ribbon'); }
   get dotRow(): Locator { return this.root.locator('.proj-dots'); }
   get nextArrow(): Locator { return this.page.getByRole('button', { name: 'Next project' }); }
   get previousArrow(): Locator { return this.page.getByRole('button', { name: 'Previous project' }); }

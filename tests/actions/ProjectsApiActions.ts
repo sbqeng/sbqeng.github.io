@@ -15,9 +15,9 @@ export class ProjectsApiActions {
   }
 
   @step('Check that the home page has all the words of the project')
-  async checkWords({ tagline, credit, text, button, note }: Project): Promise<void> {
+  async checkWords({ tagline, credit, text, button, note, ribbon }: Project): Promise<void> {
     const html = readable(await homeHtml(this.request));
-    for (const words of [tagline, credit, text, button, note]) {
+    for (const words of [tagline, credit, text, button, note, ribbon]) {
       if (words) expect(html).toContain(`>${readable(words)}<`);
     }
   }
