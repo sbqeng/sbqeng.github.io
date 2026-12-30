@@ -50,4 +50,25 @@ export class SiteActions {
   async checkAddress(path: string): Promise<void> {
     await expect.poll(() => new URL(this.home.page.url()).pathname).toBe(path);
   }
+
+  @step('Check that the content of the section starts near the top of the window. Section and most pixels allowed')
+  async checkStartsNearTop(sectionId: string, mostPixels: number): Promise<void> {
+    await expect.poll(() => this.home.contentTop(sectionId)).toBeLessThan(mostPixels);
+    await expect.poll(() => this.home.contentTop(sectionId)).toBeGreaterThanOrEqual(0);
+  }
+
+  @step('Check that the page is scrolled down by more than this many pixels')
+  async checkScrolledPast(pixels: number): Promise<void> {
+    await expect.poll(() => this.home.scrolledDown()).toBeGreaterThan(pixels);
+  }
+
+  @step('Check that the visitor sees the heading of')
+  async checkHeadingOnScreen(sectionId: string): Promise<void> {
+    await expect(this.home.heading(sectionId)).toBeInViewport();
+  }
+
+  @step('Check that the sections of the page come in this order')
+  async checkSectionOrder(sectionIds: readonly string[]): Promise<void> {
+    expect(await this.home.sectionOrder()).toEqual(sectionIds);
+  }
 }

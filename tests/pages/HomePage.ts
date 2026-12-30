@@ -53,6 +53,15 @@ export class HomePage {
     return this.page.locator(`#${sectionId}`);
   }
 
+  heading(sectionId: string): Locator {
+    return this.section(sectionId).locator('h2');
+  }
+
+  /** The names of all sections, from the top of the page to the bottom. */
+  async sectionOrder(): Promise<string[]> {
+    return this.page.locator('#main > section[id]').evaluateAll((sections) => sections.map((section) => section.id));
+  }
+
   /** The stock photo that was at the top of the page before the banner with the service cards. */
   get oldBanner(): Locator {
     return this.page.locator('img[src$="banner.png"], #mission .image.main');
