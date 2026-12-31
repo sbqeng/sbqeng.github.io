@@ -21,6 +21,11 @@ export class BlogComponent {
   /** Every picture inside a post. */
   get pictures(): Locator { return this.text.locator('img'); }
 
+  /** How many pictures inside a post did not load. */
+  async brokenPictureCount(): Promise<number> {
+    return this.pictures.evaluateAll((all) => all.filter((picture) => !(picture as HTMLImageElement).naturalWidth).length);
+  }
+
   /** The post cards in the home page section, newest first. */
   get cards(): Locator { return this.page.locator('#blog .blog-card'); }
   get cardTitles(): Locator { return this.page.locator('#blog .blog-card strong'); }

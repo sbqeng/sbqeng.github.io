@@ -16,6 +16,16 @@ export class MenuActions {
     await this.menu.link(sectionId).click();
   }
 
+  @step('Choose the menu item on a blog page')
+  async chooseItemOnBlog(sectionId: string): Promise<void> {
+    await this.menu.linkFromBlog(sectionId).click();
+  }
+
+  @step('Check that the only highlighted menu item is called')
+  async checkHighlightedName(name: string): Promise<void> {
+    await expect(this.menu.highlightedLinks).toHaveText([name]);
+  }
+
   @step('Open the menu on the phone')
   async openOnPhone(): Promise<void> {
     await this.menu.phoneToggle.click();

@@ -1,7 +1,6 @@
 /** Web addresses used by both the browser tests and the HTTP tests, so the two never disagree. */
 
 export const BLOG_ADDRESS = '/posts/';
-export const SAMPLE_POST_ADDRESS = '/posts/sample-post/';
 export const FEED_ADDRESS = '/feed.xml';
 export const SITEMAP_ADDRESS = '/sitemap.xml';
 export const ROBOTS_ADDRESS = '/robots.txt';
