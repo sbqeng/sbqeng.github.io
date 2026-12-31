@@ -10,6 +10,7 @@ import { test as base, expect } from '@playwright/test';
 import { HomePage } from '../pages/HomePage';
 import { AccessibilityActions } from '../actions/AccessibilityActions';
 import { BlogActions } from '../actions/BlogActions';
+import { CarouselActions } from '../actions/CarouselActions';
 import { HeroActions } from '../actions/HeroActions';
 import { MenuActions } from '../actions/MenuActions';
 import { RecommendationsActions } from '../actions/RecommendationsActions';
@@ -32,6 +33,7 @@ interface SiteFixtures {
   siteActions: SiteActions;
   accessibilityActions: AccessibilityActions;
   blogActions: BlogActions;
+  carouselActions: CarouselActions;
   heroActions: HeroActions;
   menuActions: MenuActions;
   recommendationsActions: RecommendationsActions;
@@ -52,6 +54,7 @@ export const test = base.extend<SiteFixtures>({
   siteActions: async ({ home }, use) => { await use(new SiteActions(home)); },
   accessibilityActions: async ({ home }, use) => { await use(new AccessibilityActions(home)); },
   blogActions: async ({ home }, use) => { await use(new BlogActions(home)); },
+  carouselActions: async ({ home }, use) => { await use(new CarouselActions(home)); },
   heroActions: async ({ home }, use) => { await use(new HeroActions(home)); },
   menuActions: async ({ home }, use) => { await use(new MenuActions(home)); },
   recommendationsActions: async ({ home }, use) => { await use(new RecommendationsActions(home)); },

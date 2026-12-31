@@ -16,6 +16,7 @@ export class ProjectsComponent {
   get codeButton(): Locator { return this.visibleText.getByRole('link', { name: 'See the code' }); }
   get frontRibbon(): Locator { return this.frontPoster.locator('.proj-ribbon'); }
   get dotRow(): Locator { return this.root.locator('.proj-dots'); }
+  get dots(): Locator { return this.dotRow.locator('button'); }
   get nextArrow(): Locator { return this.page.getByRole('button', { name: 'Next project' }); }
   get previousArrow(): Locator { return this.page.getByRole('button', { name: 'Previous project' }); }
 

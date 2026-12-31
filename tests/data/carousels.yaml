@@ -1,0 +1,14 @@
+# The parts of the page that move on by themselves. All times are milliseconds, on a fake clock.
+
+# How long each one waits before it moves on. The names are the ones in tests/pages/carousels.ts.
+delays:
+  top banner: 10000
+  mission headline: 8000
+  projects: 8000
+  recommendations: 8000
+
+# How long before and after the exact delay the checks look.
+margin: 700
+
+# A stopped carousel is watched for this many delays.
+turnsWithoutMoving: 7
