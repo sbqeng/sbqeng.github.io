@@ -15,6 +15,7 @@ import { MenuActions } from '../actions/MenuActions';
 import { RecommendationsActions } from '../actions/RecommendationsActions';
 import { ContentActions } from '../actions/ContentActions';
 import { MissionActions } from '../actions/MissionActions';
+import { NotFoundActions } from '../actions/NotFoundActions';
 import { ProjectsActions } from '../actions/ProjectsActions';
 import { ResumeActions } from '../actions/ResumeActions';
 import { SiteActions } from '../actions/SiteActions';
@@ -36,6 +37,7 @@ interface SiteFixtures {
   recommendationsActions: RecommendationsActions;
   contentActions: ContentActions;
   missionActions: MissionActions;
+  notFoundActions: NotFoundActions;
   projectsActions: ProjectsActions;
   resumeActions: ResumeActions;
   themeActions: ThemeActions;
@@ -55,6 +57,7 @@ export const test = base.extend<SiteFixtures>({
   recommendationsActions: async ({ home }, use) => { await use(new RecommendationsActions(home)); },
   contentActions: async ({ home }, use) => { await use(new ContentActions(home)); },
   missionActions: async ({ home }, use) => { await use(new MissionActions(home)); },
+  notFoundActions: async ({ home }, use) => { await use(new NotFoundActions(home)); },
   projectsActions: async ({ home }, use) => { await use(new ProjectsActions(home)); },
   resumeActions: async ({ home }, use) => { await use(new ResumeActions(home)); },
   themeActions: async ({ home }, use) => { await use(new ThemeActions(home)); },

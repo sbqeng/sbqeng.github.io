@@ -58,6 +58,11 @@ export class ResumeActions {
     await expect(this.resume.primaryButton).toBeInViewport();
   }
 
+  @step('Check that the visitor sees the "Download PDF" button')
+  async checkDownloadButtonOnScreen(): Promise<void> {
+    await expect(this.resume.downloadButton).toBeInViewport();
+  }
+
   @step('Check that "Download PDF" leads to')
   async checkDownloadLink(pdfPath: string): Promise<void> {
     await expect(this.resume.downloadButton).toHaveAttribute('href', pdfPath);

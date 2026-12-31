@@ -22,6 +22,16 @@ export interface MenuData {
   pastTheBanner: number;
 }
 
+/** routing.yaml */
+export interface RoutingData {
+  spellings: Array<{ name: string; address: string }>;
+  brokenQueries: string[];
+  twoSections: string;
+  unknownAddress: string;
+  unknownHash: string;
+  timeToReact: number;
+}
+
 /** projects.yaml */
 export interface ProjectsData {
   posters: string[];

@@ -11,6 +11,24 @@ export class SiteActions {
     await this.home.open();
   }
 
+  @step('Open the address')
+  async openAddress(address: string): Promise<void> {
+    await this.home.open(address);
+  }
+
+  /** The page reads its address a moment after it opens. A check before that moment would always pass. */
+  @step('Open the address, and give the page time to react. Address and milliseconds')
+  async openAddressAndLetItReact(address: string, milliseconds: number): Promise<void> {
+    await this.home.page.clock.install();
+    await this.home.open(address);
+    await this.home.page.clock.runFor(milliseconds);
+  }
+
+  @step('Check that this is the home page')
+  async checkHomePage(): Promise<void> {
+    await expect(this.home.mission.root).toBeVisible();
+  }
+
   @step('Open the address of the section')
   async openSection(sectionId: string): Promise<void> {
     await this.home.open(`/${sectionId}`);
