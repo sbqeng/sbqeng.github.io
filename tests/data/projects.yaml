@@ -4,7 +4,7 @@
 posters:
   - Tessella
   - Mosaic Market
-  - The Four Agents
+  - The Five Agents
   - Deeply Concerned Committee
   - My Digital Showcase
   - Mapoleo
@@ -14,13 +14,13 @@ posters:
 links:
   - { name: Tessella, address: https://github.com/sbqeng/tessella }
   - { name: Mosaic Market, address: https://mosaic-market.github.io/ }
-  - { name: The Four Agents, address: https://github.com/sbqeng/Typescript_AI_Agents_Tests_Automation }
+  - { name: The Five Agents, address: https://github.com/sbqeng/Typescript_AI_Agents_Tests_Automation }
   - { name: Deeply Concerned Committee, address: https://github.com/sbqeng/Deeply_Concerned_Committee }
   - { name: My Digital Showcase, address: https://github.com/sbqeng/sbqeng.github.io }
   - { name: Mapoleo, address: https://mapoleo.pages.dev/ }
 
 # The button to GitHub shows its logo.
-githubButtons: [Tessella, The Four Agents, Deeply Concerned Committee, My Digital Showcase]
+githubButtons: [Tessella, The Five Agents, Deeply Concerned Committee, My Digital Showcase]
 
 # The buttons of these projects do not lead to GitHub, so they have a second one for the code.
 withCode:
@@ -44,6 +44,8 @@ newSection: projects
 
 # The poster with the spider, and how many legs it moves.
 spider: { name: My Digital Showcase, legs: 6 }
+# The poster whose picture is drawn by a script, and how many screen frames to wait to see that it does not move.
+agents: { name: The Five Agents, framesToWatch: 30 }
 
 # Photos on the posters. The other posters are drawn inside the page.
 pictures:

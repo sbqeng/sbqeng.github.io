@@ -129,6 +129,22 @@ export class ProjectsActions {
     await expect.poll(() => this.projects.movingLegs()).toBe(count);
   }
 
+  @step('Check that the picture of the agents moves')
+  async checkAgentsMove(): Promise<void> {
+    await this.projects.agentsCanvas.scrollIntoViewIfNeeded();
+    const before = await this.projects.agentsPicture();
+    await expect.poll(() => this.projects.agentsPicture()).not.toBe(before);
+  }
+
+  @step('Check that the picture of the agents stands still for this many frames')
+  async checkAgentsStandStill(frames: number): Promise<void> {
+    await this.projects.agentsCanvas.scrollIntoViewIfNeeded();
+    await this.projects.waitForFrames(frames); // time to come to rest
+    const before = await this.projects.agentsPicture();
+    await this.projects.waitForFrames(frames);
+    expect(await this.projects.agentsPicture()).toBe(before);
+  }
+
   @step('Check that there is no button, only the note')
   async checkNoteWithoutButton(note: string): Promise<void> {
     await expect(this.projects.visibleText.filter({ hasText: note })).toBeVisible();
