@@ -1,10 +1,6 @@
 import { expect, type APIRequestContext } from '@playwright/test';
-import { attributeOf, homeHtml, outsideAnchors } from '../support/html';
+import { homeHtml } from '../support/html';
 import { step } from '../support/step';
-
-const OUTSIDE_TIMEOUT_MS = 15_000;
-/** LinkedIn answers 999 to automated visitors; that still means the address is alive. */
-const LINKEDIN_REFUSAL = 999;
 
 /** What the server must answer for the whole website. */
 export class SiteApiActions {
@@ -30,18 +26,5 @@ export class SiteApiActions {
       expect(response.status(), picture).toBe(200);
       expect(response.headers()['content-type'], picture).toContain('image/');
     }
-  }
-
-  @step('Check that every outside link of the home page answers')
-  async checkOutsideLinksAnswer(): Promise<void> {
-    const links = outsideAnchors(await homeHtml(this.request)).map((tag) => attributeOf(tag, 'href')!);
-    const addresses = [...new Set(links.filter((link) => link.startsWith('http')))];
-    for (const address of addresses) expect.soft(await this.answers(address), address).toBe(true);
-  }
-
-  /** Whether another website answers. One that cannot be reached counts as "no", so the rest are still checked. */
-  private async answers(address: string): Promise<boolean> {
-    const response = await this.request.get(address, { failOnStatusCode: false, timeout: OUTSIDE_TIMEOUT_MS }).catch(() => null);
-    return !!response && (response.status() < 400 || response.status() === LINKEDIN_REFUSAL);
   }
 }

@@ -124,6 +124,11 @@ export interface SharedScript {
   neededBy: string[];
 }
 
+/** links.yaml */
+export interface LinksData {
+  oldAddresses: string[];
+}
+
 /** resume.yaml */
 export interface ResumeData {
   title: string;
