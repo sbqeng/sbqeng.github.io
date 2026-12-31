@@ -49,6 +49,11 @@ export class SiteActions {
     await this.home.page.setViewportSize({ width, height });
   }
 
+  @step('Move the mouse to the corner of the window')
+  async moveMouseAway(): Promise<void> {
+    await this.home.page.mouse.move(0, 0);
+  }
+
   @step('Reload the page')
   async reloadPage(): Promise<void> {
     await this.home.page.reload();

@@ -1,121 +1,188 @@
 /** The Recommendations section: quotes with photos, arrows, dots and the keyboard. (Timing is in carousels.spec.ts.) */
-import { test, expect } from '../support/site';
+import { test } from '../support/site';
 import { testEach } from '../support/test-each';
 import { readTestData } from '../support/test-data';
-import type { CarouselsData } from '../data/types';
-import { RecommendationsComponent } from '../pages/RecommendationsComponent';
-import { RECOMMENDATION_COUNT as TOTAL, RECOMMENDERS_WITHOUT_PHOTO, PHONE, PHONE_WIDTHS } from '../data/site-facts';
+import { PHONE } from '../data/site-facts';
+import type { CarouselsData, RecommendationsData } from '../data/types';
 
-const DELAY = readTestData<CarouselsData>('carousels').delays.recommendations;
-const MAX_GAP_BETWEEN_ARROWS = 24;
+const {
+  total, withoutPhoto, arrows, quotesToOpen, phoneWidths, largestGapBetweenArrows, largestIconOffset,
+} = readTestData<RecommendationsData>('recommendations');
+const { delays, margin } = readTestData<CarouselsData>('carousels');
 
-const at = (position: number) => RecommendationsComponent.counterText(position, TOTAL);
-
-test.beforeEach(async ({ home }) => { await home.open(); });
-
-test('shows every recommendation, starting at the first', async ({ home }) => {
-  await expect(home.recommendations.slides).toHaveCount(TOTAL);
-  await expect(home.recommendations.dots).toHaveCount(TOTAL);
-  await expect(home.recommendations.counter).toHaveText(at(1));
+test.beforeEach(async ({ siteActions }) => {
+  await siteActions.openHomePage();
 });
 
-test('every recommender has a photo, except the ones LinkedIn has none for', async ({ home }) => {
-  expect(await home.recommendations.recommendersWithoutPhoto()).toEqual(RECOMMENDERS_WITHOUT_PHOTO);
+/** Every colleague who wrote something must be there. */
+test('shows every recommendation, starting at the first', async ({ recommendationsActions }) => {
+  await test.step('Every recommendation has a quote and a dot', async () => {
+    await recommendationsActions.checkQuotesAndDots(total);
+  });
+
+  await test.step('The first one is shown', async () => {
+    await recommendationsActions.checkCounter(1, total);
+  });
 });
 
-test('every photo file loads (not a broken image)', async ({ home }) => {
-  expect(await home.recommendations.brokenImages()).toEqual([]);
+/** A face makes a quote believable. */
+test('every recommender has a photo, except the ones LinkedIn has none for', async ({ recommendationsActions }) => {
+  await test.step('Nobody else is without a photo', async () => {
+    await recommendationsActions.checkPeopleWithoutPhoto(withoutPhoto);
+  });
 });
 
-test('every quote has a name, a role line and text', async ({ home }) => {
-  expect(await home.recommendations.incompleteSlideCount()).toBe(0);
+/** A wrong file name shows an empty frame instead of a face. */
+test('every photo file loads (not a broken image)', async ({ recommendationsActions }) => {
+  await test.step('Every photo is there', async () => {
+    await recommendationsActions.checkPhotosLoad();
+  });
 });
 
-test('quotes use no quote-mark decoration (the accent bar is enough)', async ({ home }) => {
-  await expect(home.recommendations.quotesWithDecoration).toHaveCount(0);
+/** Praise from nobody in particular convinces nobody. */
+test('every quote has a name, a role line and text', async ({ recommendationsActions }) => {
+  await test.step('Nothing is missing', async () => {
+    await recommendationsActions.checkQuotesAreComplete();
+  });
+});
+
+/** The owner chose the calmer look. */
+test('quotes use no quote-mark decoration (the accent bar is enough)', async ({ recommendationsActions }) => {
+  await test.step('There are no big quote marks', async () => {
+    await recommendationsActions.checkNoDecoration();
+  });
 });
 
 test.describe('arrows', () => {
-  test('next moves one quote forward and previous moves one back', async ({ home }) => {
-    await home.recommendations.nextArrow.click();
-    await expect(home.recommendations.counter).toHaveText(at(2));
-    await home.recommendations.previousArrow.click();
-    await expect(home.recommendations.counter).toHaveText(at(1));
+  /** A visitor goes back to read a quote again. */
+  test('next moves one quote forward and previous moves one back', async ({ recommendationsActions }) => {
+    await test.step('Next shows the second quote', async () => {
+      await recommendationsActions.goToNext();
+      await recommendationsActions.checkCounter(2, total);
+    });
+
+    await test.step('Previous shows the first one again', async () => {
+      await recommendationsActions.goToPrevious();
+      await recommendationsActions.checkCounter(1, total);
+    });
   });
 
-  test('previous on the first quote wraps to the last', async ({ home }) => {
-    await home.recommendations.previousArrow.click();
-    await expect(home.recommendations.counter).toHaveText(at(TOTAL));
+  /** The quotes form a circle, so no arrow ever stops working. */
+  test('previous on the first quote wraps to the last', async ({ recommendationsActions }) => {
+    await test.step('Go back from the first quote', async () => {
+      await recommendationsActions.goToPrevious();
+    });
+
+    await test.step('The last quote is shown', async () => {
+      await recommendationsActions.checkCounter(total, total);
+    });
   });
 
-  test('next on the last quote wraps to the first', async ({ home }) => {
-    await home.recommendations.dots.nth(TOTAL - 1).click();
-    await home.recommendations.nextArrow.click();
-    await expect(home.recommendations.counter).toHaveText(at(1));
+  /** The same circle in the other direction. */
+  test('next on the last quote wraps to the first', async ({ recommendationsActions }) => {
+    await test.step('Go forward from the last quote', async () => {
+      await recommendationsActions.openQuote(total);
+      await recommendationsActions.goToNext();
+    });
+
+    await test.step('The first quote is shown', async () => {
+      await recommendationsActions.checkCounter(1, total);
+    });
   });
 
   /** A skipped quote would only show up after a whole round. */
   test('clicking next once for every quote comes back to the start', async ({ recommendationsActions }) => {
     await test.step('Go through all the quotes', async () => {
-      await recommendationsActions.clickNext(TOTAL);
+      await recommendationsActions.clickNext(total);
     });
 
     await test.step('The first quote is shown again', async () => {
-      await recommendationsActions.checkCounter(1, TOTAL);
+      await recommendationsActions.checkCounter(1, total);
     });
   });
 
-  testEach(['previousArrow', 'nextArrow'] as const, (side) => {
-    test(`the ${side} icon sits exactly in the middle of its circle`, async ({ home }) => {
-      const [x, y] = await home.recommendations.arrowOffset(home.recommendations[side]);
-      expect(Math.abs(x)).toBeLessThanOrEqual(0.5);
-      expect(Math.abs(y)).toBeLessThanOrEqual(0.5);
+  /** An icon that is a little off looks careless. */
+  testEach(arrows, (arrow) => {
+    test(`the "${arrow}" icon sits exactly in the middle of its circle`, async ({ recommendationsActions }) => {
+      await test.step('The icon is in the middle', async () => {
+        await recommendationsActions.checkIconIsCentred(arrow, largestIconOffset);
+      });
     });
   });
 
-  testEach(PHONE_WIDTHS, (width) => {
-    test(`the arrows stay side by side at ${width}px wide`, async ({ home, page }) => {
-      await page.setViewportSize({ width, height: PHONE.height });
-      expect(await home.recommendations.gapBetweenArrows()).toBeLessThanOrEqual(MAX_GAP_BETWEEN_ARROWS);
+  /** On a narrow screen the arrows once moved to the two far ends. */
+  testEach(phoneWidths, (width) => {
+    test(`the arrows stay side by side at ${width}px wide`, async ({ siteActions, recommendationsActions }) => {
+      await test.step('Make the window this wide', async () => {
+        await siteActions.resizeWindow(width, PHONE.height);
+      });
+
+      await test.step('The arrows are next to each other', async () => {
+        await recommendationsActions.checkArrowsSideBySide(largestGapBetweenArrows);
+      });
     });
   });
 
-  test('both arrows have a name for screen readers', async ({ home, page }) => {
-    await expect(page.getByRole('button', { name: 'Previous recommendation' })).toBeVisible();
-    await expect(page.getByRole('button', { name: 'Next recommendation' })).toBeVisible();
+  /** The arrows are pictures, so without a name a blind visitor hears only "button". */
+  test('both arrows have a name for screen readers', async ({ recommendationsActions }) => {
+    await test.step('Each arrow can be found by its name', async () => {
+      await recommendationsActions.checkArrowNames(arrows);
+    });
   });
 });
 
-// A dot must work from the first, a middle, and the last position.
-testEach([1, 10, TOTAL], (position) => {
-  test(`dot number ${position} jumps to that quote`, async ({ home }) => {
-    await home.recommendations.dots.nth(position - 1).click();
-    await expect(home.recommendations.counter).toHaveText(at(position));
+/** A dot must work from the first, a middle, and the last position. */
+testEach(quotesToOpen, (position) => {
+  test(`dot number ${position} jumps to that quote`, async ({ recommendationsActions }) => {
+    await test.step('Click the dot', async () => {
+      await recommendationsActions.openQuote(position);
+    });
+
+    await test.step('Its quote is shown', async () => {
+      await recommendationsActions.checkCounter(position, total);
+    });
   });
 });
 
-test('the keyboard arrows move between quotes', async ({ home, page }) => {
-  await home.recommendations.nextArrow.focus();
-  await page.keyboard.press('ArrowRight');
-  await expect(home.recommendations.counter).toHaveText(at(2));
-  await page.keyboard.press('ArrowLeft');
-  await expect(home.recommendations.counter).toHaveText(at(1));
+/** Some people cannot use a mouse. */
+test('the keyboard arrows move between quotes', async ({ recommendationsActions }) => {
+  await test.step('The right arrow key shows the second quote', async () => {
+    await recommendationsActions.pressKey('ArrowRight');
+    await recommendationsActions.checkCounter(2, total);
+  });
+
+  await test.step('The left arrow key goes back to the first', async () => {
+    await recommendationsActions.pressKey('ArrowLeft');
+    await recommendationsActions.checkCounter(1, total);
+  });
 });
 
-test('only one quote is visible to screen readers at a time', async ({ home }) => {
-  await expect(home.recommendations.slidesVisibleToScreenReaders).toHaveCount(1);
+/** Otherwise a blind visitor hears all the quotes in a row. */
+test('only one quote is visible to screen readers at a time', async ({ recommendationsActions }) => {
+  await test.step('The other quotes are hidden from them', async () => {
+    await recommendationsActions.checkOneQuoteForScreenReaders();
+  });
 });
 
-test('a manual click restarts the waiting time before the next automatic move', async ({ home, page }) => {
-  // This test needs its own fake clock, installed before the page starts.
-  await page.clock.install();
-  await home.open();
-  await home.scrollTo(home.recommendations.card);
-  await home.waitForVisibility('#recommendations', true);
-  await home.freezeClock();
-  await page.clock.runFor(DELAY - 1000);
-  await home.recommendations.nextArrow.click();
-  await page.mouse.move(0, 0);
-  await page.clock.runFor(DELAY - 1000);
-  await expect(home.recommendations.counter).toHaveText(at(2)); // not yet 3: the click restarted the wait
+/** A visitor who has just clicked needs the full time to read the new quote. */
+test('a manual click restarts the waiting time before the next automatic move', async ({ siteActions, carouselActions, recommendationsActions }) => {
+  await test.step('Wait until the quote is about to change by itself', async () => {
+    await carouselActions.openOnScreen('recommendations');
+    await carouselActions.waitUntilJustBefore(delays.recommendations, margin);
+  });
+
+  await test.step('Click to the second quote and move the mouse away', async () => {
+    await recommendationsActions.goToNext();
+    await siteActions.moveMouseAway();
+  });
+
+  await test.step('It stays for almost the full time', async () => {
+    await carouselActions.waitUntilJustBefore(delays.recommendations, margin);
+    await recommendationsActions.checkCounter(2, total);
+  });
+
+  await test.step('Then the third quote comes by itself', async () => {
+    await carouselActions.waitUntilJustAfter(margin);
+    await recommendationsActions.checkCounter(3, total);
+  });
 });

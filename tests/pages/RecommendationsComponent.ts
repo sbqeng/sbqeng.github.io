@@ -14,6 +14,11 @@ export class RecommendationsComponent {
   get quotesWithDecoration(): Locator { return this.root.locator('.rec-quote .q'); }
   get slidesVisibleToScreenReaders(): Locator { return this.root.locator('.rec-slide[aria-hidden="false"]'); }
 
+  /** An arrow, found by the name a screen reader says. */
+  arrow(name: string): Locator {
+    return this.root.getByRole('button', { name, exact: true });
+  }
+
   /** The counter text for a position, for example `counterText(2, 20)` is "02 / 20". */
   static counterText(position: number, total: number): string {
     return `${String(position).padStart(2, '0')} / ${total}`;

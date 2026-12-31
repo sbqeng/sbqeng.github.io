@@ -1,0 +1,22 @@
+# The Recommendations section: how many quotes it has, and what the tests try.
+# When the owner adds a recommendation, change the total here too.
+
+total: 20
+
+# People whose LinkedIn profile has no photo at all. Everyone else must show a real photo.
+withoutPhoto:
+  - Felipe Lima
+
+# What a screen reader calls the two arrows.
+arrows:
+  - Previous recommendation
+  - Next recommendation
+
+# The first, a middle and the last quote.
+quotesToOpen: [1, 10, 20]
+
+# The narrowest phone, a common one, and the widest window that still gets the phone layout.
+phoneWidths: [320, 390, 736]
+
+largestGapBetweenArrows: 24   # pixels
+largestIconOffset: 0.5        # pixels from the middle of the circle
