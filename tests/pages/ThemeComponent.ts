@@ -45,4 +45,13 @@ export class ThemeComponent {
   async backgroundColour(): Promise<string> {
     return this.page.evaluate(() => getComputedStyle(document.querySelector('#wrapper')!).backgroundColor);
   }
+
+  /** Empty space between the pill and the photo below it, in pixels. */
+  async gapAbovePhoto(): Promise<number> {
+    return this.page.evaluate(() => {
+      const pill = document.querySelector('#header .theme-switch')!.getBoundingClientRect();
+      const photo = document.querySelector('#header .avatar img')!.getBoundingClientRect();
+      return photo.top - pill.bottom;
+    });
+  }
 }

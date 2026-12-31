@@ -90,4 +90,14 @@ export class SiteActions {
   async checkSectionOrder(sectionIds: readonly string[]): Promise<void> {
     expect(await this.home.sectionOrder()).toEqual(sectionIds);
   }
+
+  @step('Check that nothing sticks out of the window sideways')
+  async checkNoSidewaysScrolling(): Promise<void> {
+    expect(await this.home.sidewaysOverflow()).toBeLessThanOrEqual(0);
+  }
+
+  @step('Check the empty space below the content of the section. Section and least pixels')
+  async checkSpaceBelow(sectionId: string, leastPixels: number): Promise<void> {
+    expect(await this.home.spaceBelowContent(sectionId)).toBeGreaterThanOrEqual(leastPixels);
+  }
 }

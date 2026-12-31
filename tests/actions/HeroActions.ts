@@ -7,7 +7,7 @@ import { step } from '../support/step';
 export class HeroActions {
   private readonly hero: HeroComponent;
 
-  constructor(home: HomePage) {
+  constructor(private readonly home: HomePage) {
     this.hero = home.hero;
   }
 
@@ -90,5 +90,25 @@ export class HeroActions {
   async checkTalkToMeOpensNewTab(): Promise<void> {
     await expect(this.hero.talkToMe).toHaveAttribute('target', '_blank');
     await expect(this.hero.talkToMe).toHaveAttribute('rel', /noopener/);
+  }
+
+  @step('Check that all four corners are square')
+  async checkSquareCorners(): Promise<void> {
+    expect(await this.hero.corners()).toEqual(['0px', '0px', '0px', '0px']);
+  }
+
+  @step('Check that the height is at least')
+  async checkHeight(pixels: number): Promise<void> {
+    expect(await this.hero.height()).toBeGreaterThanOrEqual(pixels);
+  }
+
+  @step('Check that the width divided by the height is less than')
+  async checkNotFlat(widthToHeight: number): Promise<void> {
+    expect((await this.hero.width()) / (await this.hero.height())).toBeLessThan(widthToHeight);
+  }
+
+  @step('Check that the banner is as wide as the content area')
+  async checkFullWidth(): Promise<void> {
+    expect(Math.round(await this.hero.width())).toBe(Math.round(await this.home.contentWidth()));
   }
 }

@@ -59,4 +59,9 @@ export class MenuComponent {
   async topBarBottom(): Promise<number> {
     return this.topBar.evaluate((bar) => bar.getBoundingClientRect().bottom);
   }
+
+  /** How much of the sidebar does not fit in the window, in pixels. More than 0 means that it scrolls. */
+  async sidebarOverflow(): Promise<number> {
+    return this.sidebar.evaluate((sidebar) => sidebar.scrollHeight - sidebar.clientHeight);
+  }
 }

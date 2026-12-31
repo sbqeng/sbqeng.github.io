@@ -46,4 +46,16 @@ export class HeroComponent {
   async text(): Promise<string> {
     return this.root.evaluate((el) => el.textContent ?? '');
   }
+
+  async width(): Promise<number> {
+    return (await this.root.boundingBox())!.width;
+  }
+
+  /** How round each corner is. "0px" is a square corner. */
+  async corners(): Promise<string[]> {
+    return this.root.evaluate((banner) => {
+      const style = getComputedStyle(banner);
+      return [style.borderTopLeftRadius, style.borderTopRightRadius, style.borderBottomLeftRadius, style.borderBottomRightRadius];
+    });
+  }
 }

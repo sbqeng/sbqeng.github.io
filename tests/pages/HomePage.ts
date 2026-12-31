@@ -87,6 +87,19 @@ export class HomePage {
     });
   }
 
+  /** The width of everything beside the sidebar, in pixels. */
+  async contentWidth(): Promise<number> {
+    return (await this.page.locator('#main').boundingBox())!.width;
+  }
+
+  /**
+   * How much wider the content is than the window, in pixels.
+   * Phones and tablets cut off what is too wide instead of scrolling, and only the width of the body shows that.
+   */
+  async sidewaysOverflow(): Promise<number> {
+    return this.page.evaluate(() => Math.max(document.documentElement.scrollWidth, document.body.scrollWidth) - window.innerWidth);
+  }
+
   /** Opens an address the way a visitor with this screen sees it, and waits until everything is drawn. */
   async openOn(screen: Screen, address = '/'): Promise<void> {
     await this.page.setViewportSize({ width: screen.width, height: screen.height });
