@@ -1,0 +1,27 @@
+# The files that the pages are built from: styles, scripts, photos and the resume PDF. All sizes are bytes.
+
+# Where each kind of file is, and the type the server must name when it sends one.
+stylesheets: { folder: static/assets/css, extension: .css, type: text/css }
+scripts: { folder: static/assets/js, extension: .js, type: javascript }
+photos: { folder: static/images/recommenders, extension: .jpg, type: image/jpeg }
+
+# The resume. Its address is in resume.yaml. Every real PDF starts with the marker.
+pdf: { type: pdf, marker: '%PDF-' }
+
+# A style or script file that is not larger than this is broken.
+emptyFile: 50
+
+# A photo must stay below this, so that it loads fast on a phone.
+largestPhoto: 60000
+
+# There are 20 recommenders, and one has no photo on LinkedIn.
+photoCount: 19
+
+# The home page uses more files than this. A smaller number means that the search for them is broken.
+leastLocalFiles: 25
+
+# Scripts that others are built on. Each one must be loaded before the ones that need it.
+sharedScripts:
+  - { name: routes.js, neededBy: [addons.js] }
+  - { name: rotator.js, neededBy: [recommendations.js, mission.js, projects.js] }
+  - { name: jquery.min.js, neededBy: [main.js] }

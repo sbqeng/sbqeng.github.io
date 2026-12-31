@@ -1,16 +1,19 @@
 /** The shared `test` for HTTP tests that are written with actions. It opens no browser. */
 import { test as base } from '@playwright/test';
+import { AssetsApiActions } from '../actions/AssetsApiActions';
 import { ProjectsApiActions } from '../actions/ProjectsApiActions';
 import { ProjectsEndpointActions } from '../actions/ProjectsEndpointActions';
 import { SiteApiActions } from '../actions/SiteApiActions';
 
 interface ApiFixtures {
+  assetsApiActions: AssetsApiActions;
   projectsApiActions: ProjectsApiActions;
   projectsEndpointActions: ProjectsEndpointActions;
   siteApiActions: SiteApiActions;
 }
 
 export const test = base.extend<ApiFixtures>({
+  assetsApiActions: async ({ request }, use) => { await use(new AssetsApiActions(request)); },
   projectsApiActions: async ({ request }, use) => { await use(new ProjectsApiActions(request)); },
   projectsEndpointActions: async ({ request }, use) => { await use(new ProjectsEndpointActions(request)); },
   siteApiActions: async ({ request }, use) => { await use(new SiteApiActions(request)); },
