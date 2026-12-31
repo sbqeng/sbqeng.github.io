@@ -37,7 +37,7 @@ export const HOME_PAGE_FOR_GOOGLE = {
 };
 
 /** How long each carousel waits before moving on, in milliseconds. */
-export const ROTATION_DELAY = { hero: 10_000, mission: 8_000, projects: 8_000, recommendations: 8_000 };
+export const ROTATION_DELAY = { hero: 10_000, mission: 8_000, projects: 12_000, recommendations: 8_000 };
 
 /** Window sizes used by the layout tests. */
 export const SIDEBAR_WINDOW_HEIGHTS = [600, 720, 780, 900];

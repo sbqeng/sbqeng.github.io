@@ -9,7 +9,7 @@
 
 	var brush = canvas.getContext('2d');
 	var WIDTH = canvas.width, HEIGHT = canvas.height;
-	var LOOP_SECONDS = 10;
+	var LOOP_SECONDS = 12; // as long as a poster stays in front (see projects.js)
 	var STILL_SECOND = 3; // the moment shown when nothing moves: the bug and the whole team
 	var INK = '#1b0b26';
 	var TURNS = [3.3, 4.45, 5.6, 6.75]; // the second at which each agent starts
@@ -535,7 +535,7 @@
 		drawConfetti(time);
 		brush.restore();
 
-		var dark = Math.max(progress(time, 9.75, 10), 1 - progress(time, 0, 0.2)); // hides the jump back to the start
+		var dark = Math.max(progress(time, LOOP_SECONDS - 0.25, LOOP_SECONDS), 1 - progress(time, 0, 0.2)); // hides the jump back to the start
 		if (dark > 0) box(0, 0, WIDTH, HEIGHT, 0, 'rgba(20,6,30,' + dark + ')');
 	}
 
