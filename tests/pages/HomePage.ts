@@ -129,6 +129,14 @@ export class HomePage {
     await locator.scrollIntoViewIfNeeded();
   }
 
+  /** Puts a fake clock on the page that stands still from the first moment. Only works before the page is opened. */
+  async openWithStoppedClock(): Promise<void> {
+    const now = Date.now();
+    await this.page.clock.install({ time: now });
+    await this.page.clock.pauseAt(now + 1);
+    await this.open();
+  }
+
   /**
    * Stops the fake clock, so from here on only `page.clock.runFor` moves time.
    * Needed for exact timing checks: otherwise real seconds pass too (slow on a live site) and add to the fake ones.

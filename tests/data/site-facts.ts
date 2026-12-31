@@ -36,9 +36,6 @@ export const HOME_PAGE_FOR_GOOGLE = {
   ownerCode: 'QdkQHQuk3U5LYS8hKgcpKN3AucAUJxQ_fcKr776s-0I',
 };
 
-/** How long each carousel waits before moving on, in milliseconds. */
-export const ROTATION_DELAY = { hero: 10_000, mission: 8_000, projects: 12_000, recommendations: 8_000 };
-
 /** Window sizes used by the layout tests. */
 export const SIDEBAR_WINDOW_HEIGHTS = [600, 720, 780, 900];
 export const SCREEN_WIDTHS = [360, 390, 768, 820, 1024, 1025, 1280, 1440, 1920];

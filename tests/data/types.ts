@@ -43,6 +43,13 @@ export interface LayoutData {
   smallestSpaceBelowSection: number;
 }
 
+/** carousels.yaml */
+export interface CarouselsData {
+  delays: Record<string, number>;
+  margin: number;
+  turnsWithoutMoving: number;
+}
+
 /** projects.yaml */
 export interface ProjectsData {
   posters: string[];
