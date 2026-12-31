@@ -19,6 +19,13 @@ export class ProjectsComponent {
   get nextArrow(): Locator { return this.page.getByRole('button', { name: 'Next project' }); }
   get previousArrow(): Locator { return this.page.getByRole('button', { name: 'Previous project' }); }
 
+  get spiderLegs(): Locator { return this.frontPoster.locator('.proj-leg'); }
+
+  /** How many legs of the spider on the front poster are moving now. */
+  async movingLegs(): Promise<number> {
+    return this.spiderLegs.evaluateAll((legs) => legs.filter((leg) => leg.getAnimations().length > 0).length);
+  }
+
   textOf(name: string): Locator {
     return this.root.getByRole('group', { name, exact: true });
   }

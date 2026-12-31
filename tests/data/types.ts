@@ -44,6 +44,7 @@ export interface ProjectsData {
   pictures: string[];
   largestPicture: number;
   linksPerProject: number;
+  spider: { name: string; legs: number };
   swipe: number;
   oldAddress: string;
   newSection: string;

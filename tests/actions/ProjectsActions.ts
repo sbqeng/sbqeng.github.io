@@ -124,6 +124,11 @@ export class ProjectsActions {
     await expect(this.projects.frontRibbon).toHaveCount(0);
   }
 
+  @step('Check how many legs of the spider are moving')
+  async checkMovingLegs(count: number): Promise<void> {
+    await expect.poll(() => this.projects.movingLegs()).toBe(count);
+  }
+
   @step('Check that there is no button, only the note')
   async checkNoteWithoutButton(note: string): Promise<void> {
     await expect(this.projects.visibleText.filter({ hasText: note })).toBeVisible();

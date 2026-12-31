@@ -6,7 +6,7 @@ import { readTestData } from '../support/test-data';
 import type { ProjectsData } from '../data/types';
 
 const {
-  posters, links, githubButtons, withCode, buttonSpace, unfinished, ribbons, swipe, oldAddress, newSection,
+  posters, links, githubButtons, withCode, buttonSpace, unfinished, ribbons, swipe, oldAddress, newSection, spider,
 } = readTestData<ProjectsData>('projects');
 const [first, second] = posters;
 const last = posters[posters.length - 1];
@@ -196,6 +196,18 @@ test('a finished project has no ribbon', async ({ projectsActions }) => {
   await test.step('Look at the first poster', async () => {
     await projectsActions.checkFrontPoster(first);
     await projectsActions.checkNoRibbon();
+  });
+});
+
+/** A spider that slides down with stiff legs looks like a sticker. */
+test('the spider moves its legs', async ({ projectsActions }) => {
+  await test.step('Bring the spider to the front', async () => {
+    await projectsActions.clickDot(spider.name);
+    await projectsActions.checkFrontPoster(spider.name);
+  });
+
+  await test.step('All its legs move', async () => {
+    await projectsActions.checkMovingLegs(spider.legs);
   });
 });
 

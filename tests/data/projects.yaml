@@ -42,6 +42,9 @@ ribbons:
 oldAddress: accomplishments
 newSection: projects
 
+# The poster with the spider, and how many legs it moves.
+spider: { name: My Digital Showcase, legs: 6 }
+
 # Photos on the posters. The other posters are drawn inside the page.
 pictures:
   - /static/images/projects/deeply-concerned-committee.jpg
