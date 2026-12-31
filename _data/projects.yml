@@ -59,3 +59,10 @@
   art: arcade
   note: Work in progress
   ribbon: Q1 2027
+- name: AI Quality Engineering Hub
+  tagline: One place for all of it
+  credit: Some assembly required
+  text: The ways AI can help to test software, collected in one place with working examples. Less guessing, more checking.
+  art: puzzle
+  note: Work in progress
+  ribbon: Q1 2027

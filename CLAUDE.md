@@ -22,7 +22,7 @@ Sections, in page order: `mission`, `blog`, `projects`, `resume`, `recommendatio
 | `static/assets/css/` | `main.css` (template, do not edit), `theme.css` (light/dark, sidebar), `mission.css` (hero, Mission), `projects.css`, `recommendations.css`, `resume.css`, `blog.css`, `top-button.css` |
 | `static/assets/js/routes.js` | The list of sections and the address rules (shared by site, 404 page and tests) |
 | `static/assets/js/rotator.js` | The one auto-rotation helper used by every carousel, with the arrow keys and swipe |
-| `static/assets/js/` others | `main.js` (template + menu scrolling), `poster-story.js` (plays a drawn picture while its poster is in front), `five-agents.js` and `arcade.js` (the pictures on the Five Agents and HypeScore posters), `addons.js` (address handling), `theme.js`, `mission.js`, `projects.js`, `recommendations.js`, `resume.js`, `top-button.js` ("Back to top") |
+| `static/assets/js/` others | `main.js` (template + menu scrolling), `poster-story.js` (plays a drawn picture while its poster is in front), `five-agents.js`, `arcade.js` and `puzzle.js` (the drawn pictures on three posters), `addons.js` (address handling), `theme.js`, `mission.js`, `projects.js`, `recommendations.js`, `resume.js`, `top-button.js` ("Back to top") |
 | `tests/unit`, `tests/ui`, `tests/api`, `tests/flask_server` | Vitest unit tests, Playwright browser tests, Playwright HTTP tests, Python tests for `server.py` |
 | `tests/visual/`, `.github/workflows/new-pictures.yml` | Visual tests with their saved pictures, and the workflow that takes new ones |
 | `tests/pages/` | Page objects: `HomePage` plus one small component per part of the page (menu, hero, mission, ...) and the shared `carousels.ts` |
