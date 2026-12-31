@@ -11,6 +11,7 @@ const {
 const [first, second] = posters;
 const last = posters[posters.length - 1];
 const [firstLink] = links;
+const [twoButtons] = withCode;
 
 test.beforeEach(async ({ siteActions }) => {
   await siteActions.openHomePage();
@@ -125,22 +126,24 @@ testEach(githubButtons, (name) => {
 });
 
 /** Some visitors want to use the project, and others want to read its code. */
-test('a project that lives outside GitHub also has a button to its code', async ({ projectsActions }) => {
-  await test.step('Bring the poster to the front', async () => {
-    await projectsActions.clickDot(withCode.name);
-    await projectsActions.checkText(withCode.name);
-  });
+testEach(withCode, ({ name, address }) => {
+  test(`"${name}" also has a button to its code`, async ({ projectsActions }) => {
+    await test.step('Bring the poster to the front', async () => {
+      await projectsActions.clickDot(name);
+      await projectsActions.checkText(name);
+    });
 
-  await test.step('The second button leads to the code', async () => {
-    await projectsActions.checkCodeButton(withCode.address);
+    await test.step('The second button leads to the code', async () => {
+      await projectsActions.checkCodeButton(address);
+    });
   });
 });
 
 /** The words must not fade just before the click. */
 test('the buttons stay readable under the mouse', async ({ projectsActions }) => {
   await test.step('Bring a project with two buttons to the front', async () => {
-    await projectsActions.clickDot(withCode.name);
-    await projectsActions.checkText(withCode.name);
+    await projectsActions.clickDot(twoButtons.name);
+    await projectsActions.checkText(twoButtons.name);
   });
 
   await test.step('Move the mouse over them', async () => {
@@ -149,14 +152,16 @@ test('the buttons stay readable under the mouse', async ({ projectsActions }) =>
 });
 
 /** Two buttons of different sizes look like a mistake. */
-test('two buttons side by side have the same size and enough space', async ({ projectsActions }) => {
-  await test.step('Bring a project with two buttons to the front', async () => {
-    await projectsActions.clickDot(withCode.name);
-    await projectsActions.checkText(withCode.name);
-  });
+testEach(withCode, ({ name }) => {
+  test(`the two buttons of "${name}" have the same size and enough space`, async ({ projectsActions }) => {
+    await test.step('Bring a project with two buttons to the front', async () => {
+      await projectsActions.clickDot(name);
+      await projectsActions.checkText(name);
+    });
 
-  await test.step('They match and do not crowd each other', async () => {
-    await projectsActions.checkButtonsMatch(buttonSpace.computer);
+    await test.step('They match and do not crowd each other', async () => {
+      await projectsActions.checkButtonsMatch(buttonSpace.computer);
+    });
   });
 });
 
@@ -212,8 +217,8 @@ test.describe('on a phone', () => {
 
   test('two buttons still match on the small screen', async ({ projectsActions }) => {
     await test.step('Bring a project with two buttons to the front', async () => {
-      await projectsActions.clickDot(withCode.name);
-      await projectsActions.checkText(withCode.name);
+      await projectsActions.clickDot(twoButtons.name);
+      await projectsActions.checkText(twoButtons.name);
     });
 
     await test.step('They match and do not crowd each other', async () => {
