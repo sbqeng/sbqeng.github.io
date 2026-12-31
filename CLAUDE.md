@@ -138,7 +138,7 @@ Older test files do not follow all of this yet. Write new tests this way, and mo
 - Every bug fix gets a test that fails without the fix. Name the test after the behaviour, not the code.
 - Test good cases, bad cases (broken input, unknown addresses) and edge cases (first and last item, wrap-around, empty values).
 - Unit tests (`tests/unit`) cover pure logic; UI tests cover what a visitor sees; API tests cover HTTP answers and files. A unit test calls one function and checks the answer, so it uses `expect` directly and needs no actions.
-- Rules that are the same for every carousel go in `tests/ui/carousels.spec.ts`; add the new carousel to `tests/pages/carousels.ts`.
+- Rules that are the same for every carousel go in `tests/ui/carousels.spec.ts`; add the new carousel to `tests/pages/carousels.ts` and its delay to `tests/data/carousels.yaml`.
 - Every file in `_posts/` is tested by itself (`tests/support/posts.ts` reads the folder): a new post needs no new test. `tests/support/projects.ts` does the same for `_data/projects.yml`; only the UI tests need the new project in `tests/data/projects.yaml`.
 
 **Always**

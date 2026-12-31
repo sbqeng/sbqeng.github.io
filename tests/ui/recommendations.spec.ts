@@ -1,9 +1,12 @@
 /** The Recommendations section: quotes with photos, arrows, dots and the keyboard. (Timing is in carousels.spec.ts.) */
 import { test, expect } from '../support/site';
 import { testEach } from '../support/test-each';
+import { readTestData } from '../support/test-data';
+import type { CarouselsData } from '../data/types';
 import { RecommendationsComponent } from '../pages/RecommendationsComponent';
-import { RECOMMENDATION_COUNT as TOTAL, RECOMMENDERS_WITHOUT_PHOTO, ROTATION_DELAY, PHONE, PHONE_WIDTHS } from '../data/site-facts';
+import { RECOMMENDATION_COUNT as TOTAL, RECOMMENDERS_WITHOUT_PHOTO, PHONE, PHONE_WIDTHS } from '../data/site-facts';
 
+const DELAY = readTestData<CarouselsData>('carousels').delays.recommendations;
 const MAX_GAP_BETWEEN_ARROWS = 24;
 
 const at = (position: number) => RecommendationsComponent.counterText(position, TOTAL);
@@ -110,9 +113,9 @@ test('a manual click restarts the waiting time before the next automatic move', 
   await home.scrollTo(home.recommendations.card);
   await home.waitForVisibility('#recommendations', true);
   await home.freezeClock();
-  await page.clock.runFor(ROTATION_DELAY.recommendations - 1000);
+  await page.clock.runFor(DELAY - 1000);
   await home.recommendations.nextArrow.click();
   await page.mouse.move(0, 0);
-  await page.clock.runFor(ROTATION_DELAY.recommendations - 1000);
+  await page.clock.runFor(DELAY - 1000);
   await expect(home.recommendations.counter).toHaveText(at(2)); // not yet 3: the click restarted the wait
 });
