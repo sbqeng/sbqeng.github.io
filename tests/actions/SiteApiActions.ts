@@ -16,15 +16,6 @@ export class SiteApiActions {
     for (const id of sectionIds) expect(html, id).toContain(`<section id="${id}"`);
   }
 
-  /** The least number of files guards against a search that suddenly finds nothing. */
-  @step('Check that every local file of the home page is served, and that there are more files than')
-  async checkLocalFiles(leastFiles: number): Promise<void> {
-    const html = await homeHtml(this.request);
-    const files = [...new Set([...html.matchAll(/(?:src|href)="\/?(static\/[^"#?]+)"/g)].map((match) => match[1]))];
-    expect(files.length).toBeGreaterThan(leastFiles);
-    for (const file of files) await expect.soft(await this.request.get(`/${file}`), file).toBeOK();
-  }
-
   @step('Check that this address is linked from each of these pages')
   async checkLinkedFrom(address: string, pages: string[]): Promise<void> {
     for (const page of pages) {

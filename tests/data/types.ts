@@ -98,6 +98,32 @@ export interface ProjectsApiData {
   refusedMethods: string[];
 }
 
+/** assets.yaml */
+export interface AssetsData {
+  stylesheets: FileKind;
+  scripts: FileKind;
+  photos: FileKind;
+  pdf: { type: string; marker: string };
+  emptyFile: number;
+  largestPhoto: number;
+  photoCount: number;
+  leastLocalFiles: number;
+  sharedScripts: SharedScript[];
+}
+
+/** Files of one kind: the folder they are in, how their names end, and the type the server sends them with. */
+export interface FileKind {
+  folder: string;
+  extension: string;
+  type: string;
+}
+
+/** A script that other scripts are built on. */
+export interface SharedScript {
+  name: string;
+  neededBy: string[];
+}
+
 /** resume.yaml */
 export interface ResumeData {
   title: string;
