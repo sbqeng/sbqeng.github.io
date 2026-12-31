@@ -27,11 +27,11 @@ export class ProjectsComponent {
     return this.spiderLegs.evaluateAll((legs) => legs.filter((leg) => leg.getAnimations().length > 0).length);
   }
 
-  get agentsCanvas(): Locator { return this.root.locator('.proj-agents'); }
+  storyCanvas(picture: string): Locator { return this.root.locator(`.proj-${picture}`); }
 
-  /** What the picture of the agents shows now. */
-  async agentsPicture(): Promise<string> {
-    return this.agentsCanvas.evaluate((canvas: HTMLCanvasElement) => canvas.toDataURL());
+  /** What a drawn picture shows now. */
+  async storyPicture(picture: string): Promise<string> {
+    return this.storyCanvas(picture).evaluate((canvas: HTMLCanvasElement) => canvas.toDataURL());
   }
 
   /** Lets the screen draw this many times. */

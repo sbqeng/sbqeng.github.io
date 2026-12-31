@@ -63,7 +63,8 @@ export interface ProjectsData {
   largestPicture: number;
   linksPerProject: number;
   spider: { name: string; legs: number };
-  agents: { name: string; framesToWatch: number };
+  stories: Array<{ name: string; picture: string }>;
+  framesToWatch: number;
   swipe: number;
   oldAddress: string;
   newSection: string;

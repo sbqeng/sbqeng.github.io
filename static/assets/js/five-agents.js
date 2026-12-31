@@ -539,39 +539,5 @@
 		if (dark > 0) box(0, 0, WIDTH, HEIGHT, 0, 'rgba(20,6,30,' + dark + ')');
 	}
 
-	/* ---------- when it moves ---------- */
-
-	var poster = canvas.closest('.proj-poster');
-	var lessMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-	var onScreen = false;
-	var nextFrame = null; // null while the picture stands still
-	var startedAt = null;
-
-	function frame(now) {
-		if (startedAt === null) startedAt = now;
-		draw(((now - startedAt) / 1000) % LOOP_SECONDS);
-		nextFrame = window.requestAnimationFrame(frame);
-	}
-
-	/** Plays the story from its start while the poster is in front; otherwise shows one still moment. */
-	function playOrRest() {
-		var shouldPlay = onScreen && poster.classList.contains('is-front') && !lessMotion.matches;
-		if (shouldPlay === (nextFrame !== null)) return;
-		if (shouldPlay) {
-			startedAt = null;
-			nextFrame = window.requestAnimationFrame(frame);
-		} else {
-			window.cancelAnimationFrame(nextFrame);
-			nextFrame = null;
-			draw(STILL_SECOND);
-		}
-	}
-
-	draw(STILL_SECOND);
-	new IntersectionObserver(function (entries) {
-		onScreen = entries[0].isIntersecting;
-		playOrRest();
-	}).observe(canvas);
-	new MutationObserver(playOrRest).observe(poster, { attributes: true, attributeFilter: ['class'] });
-	lessMotion.addEventListener('change', playOrRest);
+	playPosterStory(canvas, { seconds: LOOP_SECONDS, still: STILL_SECOND, draw: draw });
 })();

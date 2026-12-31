@@ -6,7 +6,7 @@ import { readTestData } from '../support/test-data';
 import type { ProjectsData } from '../data/types';
 
 const {
-  posters, links, githubButtons, withCode, buttonSpace, unfinished, ribbons, swipe, oldAddress, newSection, spider, agents,
+  posters, links, githubButtons, withCode, buttonSpace, unfinished, ribbons, swipe, oldAddress, newSection, spider, stories, framesToWatch,
 } = readTestData<ProjectsData>('projects');
 const [first, second] = posters;
 const last = posters[posters.length - 1];
@@ -211,16 +211,18 @@ test('the spider moves its legs', async ({ projectsActions }) => {
   });
 });
 
-/** The story of the bug is only worth watching on the poster in front. */
-test('the agents move only while their poster is in front', async ({ projectsActions }) => {
-  await test.step('At the side they stand still', async () => {
-    await projectsActions.checkAgentsStandStill(agents.framesToWatch);
-  });
+/** A story is only worth watching on the poster in front. */
+testEach(stories, ({ name, picture }) => {
+  test(`the picture of "${name}" moves only while its poster is in front`, async ({ projectsActions }) => {
+    await test.step('At the side it stands still', async () => {
+      await projectsActions.checkStoryStandsStill(picture, framesToWatch);
+    });
 
-  await test.step('In front they move', async () => {
-    await projectsActions.clickDot(agents.name);
-    await projectsActions.checkFrontPoster(agents.name);
-    await projectsActions.checkAgentsMove();
+    await test.step('In front it moves', async () => {
+      await projectsActions.clickDot(name);
+      await projectsActions.checkFrontPoster(name);
+      await projectsActions.checkStoryMoves(picture);
+    });
   });
 });
 
@@ -228,14 +230,16 @@ test('the agents move only while their poster is in front', async ({ projectsAct
 test.describe('with less motion', () => {
   test.use({ contextOptions: { reducedMotion: 'reduce' } });
 
-  test('the agents stand still, also in front', async ({ projectsActions }) => {
-    await test.step('Bring the agents to the front', async () => {
-      await projectsActions.clickDot(agents.name);
-      await projectsActions.checkFrontPoster(agents.name);
-    });
+  testEach(stories, ({ name, picture }) => {
+    test(`the picture of "${name}" stands still, also in front`, async ({ projectsActions }) => {
+      await test.step('Bring the poster to the front', async () => {
+        await projectsActions.clickDot(name);
+        await projectsActions.checkFrontPoster(name);
+      });
 
-    await test.step('Nothing moves', async () => {
-      await projectsActions.checkAgentsStandStill(agents.framesToWatch);
+      await test.step('Nothing moves', async () => {
+        await projectsActions.checkStoryStandsStill(picture, framesToWatch);
+      });
     });
   });
 });
