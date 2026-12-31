@@ -3,9 +3,13 @@ import { expect } from '@playwright/test';
 import { test } from '../support/api';
 import { readable } from '../support/html';
 import { newestPosts, picturesOf, readPosts, type Post } from '../support/posts';
-import { BLOG_ADDRESS, FEED_ADDRESS, SAMPLE_POST_ADDRESS } from '../data/addresses';
-import { HOME_PAGE_POST_LIMIT, OWNER, SAMPLE_POST } from '../data/site-facts';
+import { readTestData } from '../support/test-data';
+import { BLOG_ADDRESS, FEED_ADDRESS } from '../data/addresses';
+import { OWNER } from '../data/site-facts';
+import type { BlogData } from '../data/types';
 import { testEachFound } from '../support/test-each';
+
+const { postsOnHomePage, samplePost } = readTestData<BlogData>('blog');
 
 test('the list of posts answers 200 as HTML', async ({ request }) => {
   const response = await request.get(BLOG_ADDRESS);
@@ -21,12 +25,12 @@ test('the RSS feed exists and names the owner', async ({ request }) => {
 
 test('a post has its own page title and description for search engines and link previews', async ({ request }) => {
   test.skip(!!process.env.BASE_URL, 'the sample post is a draft, so the live site does not have it');
-  const html = await (await request.get(SAMPLE_POST_ADDRESS)).text();
-  expect(html).toContain(`<title>${SAMPLE_POST.title} | ${OWNER.displayName}</title>`);
-  expect(html).toContain(`<meta property="og:description" content="${SAMPLE_POST.summary}`);
+  const html = await (await request.get(samplePost.address)).text();
+  expect(html).toContain(`<title>${samplePost.title} | ${OWNER.displayName}</title>`);
+  expect(html).toContain(`<meta property="og:description" content="${samplePost.summary}`);
 });
 
-const homePageAddresses = newestPosts(HOME_PAGE_POST_LIMIT).map((post) => post.address);
+const homePageAddresses = newestPosts(postsOnHomePage).map((post) => post.address);
 /** Every page that must link to the post. */
 const placesFor = (post: Post) => (homePageAddresses.includes(post.address) ? [BLOG_ADDRESS, FEED_ADDRESS, '/'] : [BLOG_ADDRESS, FEED_ADDRESS]);
 

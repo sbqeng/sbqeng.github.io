@@ -7,21 +7,6 @@ export const OWNER = {
   displayName: 'Sviatoslav Bordovskyi',
 };
 
-/** The name of the blog in the menu and at the top of the list of posts. */
-export const BLOG_TITLE = 'Blog';
-
-/** The home page shows only the newest posts; the list at /posts/ shows them all. */
-export const HOME_PAGE_POST_LIMIT = 4;
-/** A few of the sticky notes on the home page, with the status written on each. */
-export const NOTE_COUNT = 8;
-export const NOTES = [
-  { habit: 'Walk all day with my son and daughter', status: 'Top priority' },
-  { habit: 'Turn a 5-minute task into a framework', status: "Won't fix" },
-];
-
-/** The draft in _drafts/sample-post.md. Its far-away date keeps it the newest post, so real posts never push it off the home page. Test builds show drafts; the live site never does. */
-export const SAMPLE_POST = { title: 'Sample post', icon: 'users', date: '31 December 2099', summary: 'A page that shows how every kind of text looks.' };
-
 /** The public address, which stays the same in the sitemap of a local build. */
 export const SITE_URL = 'https://sbqeng.github.io';
 

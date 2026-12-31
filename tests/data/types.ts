@@ -61,6 +61,15 @@ export interface RecommendationsData {
   largestIconOffset: number;
 }
 
+/** blog.yaml */
+export interface BlogData {
+  title: string;
+  postsOnHomePage: number;
+  noteCount: number;
+  notes: Array<{ name: string; status: string }>;
+  samplePost: { title: string; address: string; icon: string; date: string; summary: string };
+}
+
 /** projects.yaml */
 export interface ProjectsData {
   posters: string[];
