@@ -43,13 +43,14 @@
   art: spider
   link: https://github.com/sbqeng/sbqeng.github.io
   button: See how it is built
-- name: GeoCode
+- name: Mapoleo
   tagline: You name the town. It finds the spot.
   credit: Filmed on location
-  text: You type a city or a ZIP code, and it answers with the exact point on the map. It is still being built, so please do not cancel your GPS yet.
+  text: You type a city, a route or a whole list, and it shows every spot on a spinning globe. It can even work without internet, so nobody can blame the signal.
   art: map
-  link: https://github.com/sbqeng/geolocation_program
-  button: See it on GitHub
+  link: https://mapoleo.pages.dev/
+  button: Open the map
+  code: https://github.com/sbqeng/Mapoleo
   ribbon: Early access
 - name: HypeScore
   tagline: They promised. We kept the receipts.

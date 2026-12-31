@@ -7,7 +7,7 @@ posters:
   - The Four Agents
   - Deeply Concerned Committee
   - My Digital Showcase
-  - GeoCode
+  - Mapoleo
   - HypeScore
 
 # Where the poster and its button lead.
@@ -17,13 +17,15 @@ links:
   - { name: The Four Agents, address: https://github.com/sbqeng/Typescript_AI_Agents_Tests_Automation }
   - { name: Deeply Concerned Committee, address: https://github.com/sbqeng/Deeply_Concerned_Committee }
   - { name: My Digital Showcase, address: https://github.com/sbqeng/sbqeng.github.io }
-  - { name: GeoCode, address: https://github.com/sbqeng/geolocation_program }
+  - { name: Mapoleo, address: https://mapoleo.pages.dev/ }
 
 # The button to GitHub shows its logo.
-githubButtons: [Tessella, The Four Agents, Deeply Concerned Committee, My Digital Showcase, GeoCode]
+githubButtons: [Tessella, The Four Agents, Deeply Concerned Committee, My Digital Showcase]
 
-# The button of this project does not lead to GitHub, so it has a second one for the code.
-withCode: { name: Mosaic Market, address: https://github.com/sbqeng/mosaic-market }
+# The buttons of these projects do not lead to GitHub, so they have a second one for the code.
+withCode:
+  - { name: Mosaic Market, address: https://github.com/sbqeng/mosaic-market }
+  - { name: Mapoleo, address: https://github.com/sbqeng/Mapoleo }
 
 # The smallest space between two buttons, in pixels.
 buttonSpace: { computer: 20, phone: 14 }
@@ -33,7 +35,7 @@ unfinished: { name: HypeScore, note: Work in progress }
 
 # These have a ribbon across the corner of the poster.
 ribbons:
-  - { name: GeoCode, words: Early access }
+  - { name: Mapoleo, words: Early access }
   - { name: HypeScore, words: Q1 2027 }
 
 # The section had another name before.
