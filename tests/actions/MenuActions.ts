@@ -57,4 +57,21 @@ export class MenuActions {
     await expect(this.menu.link(sectionId)).toHaveClass(/active/);
     await expect(this.menu.highlightedLinks).toHaveCount(1);
   }
+
+  @step('Check that the whole sidebar fits, without a scrollbar of its own')
+  async checkSidebarFits(): Promise<void> {
+    expect(await this.menu.sidebarOverflow()).toBeLessThanOrEqual(0);
+  }
+
+  @step('Check that the sidebar is on screen, and the top bar is not')
+  async checkSidebarInsteadOfTopBar(): Promise<void> {
+    await expect(this.menu.sidebar).toBeInViewport();
+    await expect(this.menu.topBar).toBeHidden();
+  }
+
+  @step('Check that the top bar is on screen, and the sidebar is not')
+  async checkTopBarInsteadOfSidebar(): Promise<void> {
+    await expect(this.menu.topBar).toBeVisible();
+    await expect(this.menu.sidebar).not.toBeInViewport();
+  }
 }

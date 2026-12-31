@@ -45,4 +45,9 @@ export class ThemeActions {
     await this.theme.choose(theme);
     await expect.poll(() => this.theme.backgroundColour()).not.toBe(colourBefore);
   }
+
+  @step('Check that the space between the switch and the photo is at least')
+  async checkGapAbovePhoto(pixels: number): Promise<void> {
+    expect(await this.theme.gapAbovePhoto()).toBeGreaterThanOrEqual(pixels);
+  }
 }

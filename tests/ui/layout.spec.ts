@@ -1,94 +1,133 @@
 /** Page layout: sidebar (fits windows 600px tall and up), banner shape, and no sideways scrolling at common sizes. */
-import { test, expect } from '../support/site';
+import { test, SECTION_IDS } from '../support/site';
 import { testEach } from '../support/test-each';
-import { SECTION_IDS } from '../support/sections';
-import { SIDEBAR_WINDOW_HEIGHTS, BANNER_WINDOWS, SCREEN_WIDTHS, PHONE, TABLET } from '../data/site-facts';
+import { readTestData } from '../support/test-data';
+import { SIDEBAR_WINDOW_HEIGHTS, SCREEN_WIDTHS, PHONE } from '../data/site-facts';
+import type { LayoutData } from '../data/types';
 
-const MIN_BANNER_HEIGHT = 430;
-const MAX_BANNER_WIDTH_TO_HEIGHT = 2.6; // wider than this looks flat
-const MIN_GAP_BETWEEN_SWITCH_AND_PHOTO = 8;
-const MIN_SPACE_BELOW_SECTION = 24;
+const {
+  desktopWidth, tablet, bannerWindows, lowestBanner, flattestBanner, smallestGapAbovePhoto, smallestSpaceBelowSection,
+} = readTestData<LayoutData>('layout');
 
 test.describe('sidebar', () => {
+  /** Two scrollbars next to each other look broken, and hide the contact icons at the bottom. */
   testEach(SIDEBAR_WINDOW_HEIGHTS, (height) => {
-    test(`has no scrollbar of its own when the window is ${height}px tall`, async ({ home, page }) => {
-      await page.setViewportSize({ width: 1440, height });
-      await home.open();
-      const { scroll, client } = await home.menu.sidebar.evaluate((el) => ({ scroll: el.scrollHeight, client: el.clientHeight }));
-      expect(scroll).toBeLessThanOrEqual(client);
+    test(`has no scrollbar of its own when the window is ${height}px tall`, async ({ siteActions, menuActions }) => {
+      await test.step('Open the home page in a window of this height', async () => {
+        await siteActions.resizeWindow(desktopWidth, height);
+        await siteActions.openHomePage();
+      });
+
+      await test.step('The whole sidebar fits', async () => {
+        await menuActions.checkSidebarFits();
+      });
     });
   });
 
-  test('keeps the theme switch clear of the photo', async ({ home, page }) => {
-    await home.open();
-    const gap = await page.evaluate(() => {
-      const pill = document.querySelector('#header .theme-switch')!.getBoundingClientRect();
-      const photo = document.querySelector('#header .avatar img')!.getBoundingClientRect();
-      return photo.top - pill.bottom;
+  /** The switch sits right above the photo and once covered part of it. */
+  test('keeps the theme switch clear of the photo', async ({ siteActions, themeActions }) => {
+    await test.step('Open the home page', async () => {
+      await siteActions.openHomePage();
     });
-    expect(gap).toBeGreaterThanOrEqual(MIN_GAP_BETWEEN_SWITCH_AND_PHOTO);
+
+    await test.step('There is space between the switch and the photo', async () => {
+      await themeActions.checkGapAbovePhoto(smallestGapAbovePhoto);
+    });
   });
 });
 
 test.describe('top banner shape', () => {
-  test('has square corners', async ({ home }) => {
-    await home.open();
-    const corners = await home.hero.root.evaluate((el) => {
-      const style = getComputedStyle(el);
-      return [style.borderTopLeftRadius, style.borderTopRightRadius, style.borderBottomLeftRadius, style.borderBottomRightRadius];
+  /** The banner touches the edges of the page, where round corners would leave gaps. */
+  test('has square corners', async ({ siteActions, heroActions }) => {
+    await test.step('Open the home page', async () => {
+      await siteActions.openHomePage();
     });
-    expect(corners).toEqual(['0px', '0px', '0px', '0px']);
-  });
 
-  testEach(BANNER_WINDOWS, ([width, height]) => {
-    test(`is tall enough, and not flat, in a ${width}x${height} window`, async ({ home, page }) => {
-      await page.setViewportSize({ width, height });
-      await home.open();
-      const box = await home.hero.root.boundingBox();
-      expect(box!.height).toBeGreaterThanOrEqual(MIN_BANNER_HEIGHT);
-      expect(box!.width / box!.height).toBeLessThan(MAX_BANNER_WIDTH_TO_HEIGHT);
+    await test.step('No corner is round', async () => {
+      await heroActions.checkSquareCorners();
     });
   });
 
-  test('fills the full width of the content area', async ({ home, page }) => {
-    await home.open();
-    const [hero, main] = await Promise.all([home.hero.root.boundingBox(), page.locator('#main').boundingBox()]);
-    expect(Math.round(hero!.width)).toBe(Math.round(main!.width));
+  /** The banner is the first thing a visitor sees, so it needs room for the cards. */
+  testEach(bannerWindows, ({ width, height }) => {
+    test(`is tall enough, and not flat, in a ${width}x${height} window`, async ({ siteActions, heroActions }) => {
+      await test.step('Open the home page in a window of this size', async () => {
+        await siteActions.resizeWindow(width, height);
+        await siteActions.openHomePage();
+      });
+
+      await test.step('The banner has a good shape', async () => {
+        await heroActions.checkHeight(lowestBanner);
+        await heroActions.checkNotFlat(flattestBanner);
+      });
+    });
+  });
+
+  /** An empty strip beside the banner would look like a mistake. */
+  test('fills the full width of the content area', async ({ siteActions, heroActions }) => {
+    await test.step('Open the home page', async () => {
+      await siteActions.openHomePage();
+    });
+
+    await test.step('The banner goes from edge to edge', async () => {
+      await heroActions.checkFullWidth();
+    });
   });
 });
 
 test.describe('no sideways scrolling', () => {
+  /** What is too wide makes the page slide left and right on a desktop, and is cut off on a phone. */
   testEach(SCREEN_WIDTHS, (width) => {
-    test(`at ${width}px wide`, async ({ home, page }) => {
-      await page.setViewportSize({ width, height: 800 });
-      await home.open();
-      const overflows = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth);
-      expect(overflows).toBe(false);
+    test(`at ${width}px wide`, async ({ siteActions }) => {
+      await test.step('Open the home page in a window of this width', async () => {
+        await siteActions.resizeWindow(width, PHONE.height);
+        await siteActions.openHomePage();
+      });
+
+      await test.step('Nothing is wider than the window', async () => {
+        await siteActions.checkNoSidewaysScrolling();
+      });
     });
   });
 });
 
 test.describe('space under each section on a phone', () => {
+  /** Without the space, a visitor cannot see where one section ends and the next one starts. */
   testEach(SECTION_IDS, (sectionId) => {
-    test(`${sectionId} does not touch what comes after it`, async ({ home, page }) => {
-      await page.setViewportSize(PHONE);
-      await home.open();
-      expect(await home.spaceBelowContent(sectionId)).toBeGreaterThanOrEqual(MIN_SPACE_BELOW_SECTION);
+    test(`${sectionId} does not touch what comes after it`, async ({ siteActions }) => {
+      await test.step('Open the home page on a phone', async () => {
+        await siteActions.resizeWindow(PHONE.width, PHONE.height);
+        await siteActions.openHomePage();
+      });
+
+      await test.step('There is empty space below the section', async () => {
+        await siteActions.checkSpaceBelow(sectionId, smallestSpaceBelowSection);
+      });
     });
   });
 });
 
 test.describe('side menu or top bar', () => {
-  test('desktop shows the sidebar and hides the top bar', async ({ home }) => {
-    await home.open();
-    await expect(home.menu.sidebar).toBeInViewport();
-    await expect(home.menu.topBar).toBeHidden();
+  /** A visitor always needs one menu, and never two. */
+  test('desktop shows the sidebar and hides the top bar', async ({ siteActions, menuActions }) => {
+    await test.step('Open the home page on a desktop', async () => {
+      await siteActions.openHomePage();
+    });
+
+    await test.step('The menu is in the sidebar', async () => {
+      await menuActions.checkSidebarInsteadOfTopBar();
+    });
   });
 
-  test('tablet shows the top bar and hides the sidebar', async ({ home, page }) => {
-    await page.setViewportSize(TABLET);
-    await home.open();
-    await expect(home.menu.topBar).toBeVisible();
-    await expect(home.menu.sidebar).not.toBeInViewport();
+  /** The sidebar would take too much of a small screen. */
+  test('tablet shows the top bar and hides the sidebar', async ({ siteActions, menuActions }) => {
+    await test.step('Open the home page on a tablet', async () => {
+      await siteActions.resizeWindow(tablet.width, tablet.height);
+      await siteActions.openHomePage();
+    });
+
+    await test.step('The menu is in the top bar', async () => {
+      await menuActions.checkTopBarInsteadOfSidebar();
+    });
   });
 });

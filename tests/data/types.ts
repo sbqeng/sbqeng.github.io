@@ -32,6 +32,17 @@ export interface RoutingData {
   timeToReact: number;
 }
 
+/** layout.yaml */
+export interface LayoutData {
+  desktopWidth: number;
+  tablet: { width: number; height: number };
+  bannerWindows: Array<{ width: number; height: number }>;
+  lowestBanner: number;
+  flattestBanner: number;
+  smallestGapAbovePhoto: number;
+  smallestSpaceBelowSection: number;
+}
+
 /** projects.yaml */
 export interface ProjectsData {
   posters: string[];
