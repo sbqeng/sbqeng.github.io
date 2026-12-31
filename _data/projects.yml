@@ -59,6 +59,13 @@
   art: arcade
   note: Work in progress
   ribbon: Q1 2027
+- name: AI Mobile Automation
+  tagline: The button moved. The test followed.
+  credit: WebdriverIO and TypeScript
+  text: Automated tests for phone apps, written with WebdriverIO and TypeScript. When a button changes, AI helps the test find it again.
+  art: self-fixing
+  note: Work in progress
+  ribbon: Q1 2027
 - name: AI Quality Engineering Hub
   tagline: One place for all of it
   credit: Some assembly required

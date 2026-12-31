@@ -9,6 +9,7 @@ posters:
   - My Digital Showcase
   - Mapoleo
   - HypeScore
+  - AI Mobile Automation
   - AI Quality Engineering Hub
 
 # Where the poster and its button lead.
@@ -38,6 +39,7 @@ unfinished: { name: HypeScore, note: Work in progress }
 ribbons:
   - { name: Mapoleo, words: Early access }
   - { name: HypeScore, words: Q1 2027 }
+  - { name: AI Mobile Automation, words: Q1 2027 }
   - { name: AI Quality Engineering Hub, words: Q1 2027 }
 
 # The section had another name before.
@@ -50,6 +52,7 @@ spider: { name: My Digital Showcase, legs: 6 }
 stories:
   - { name: The Five Agents, picture: agents }
   - { name: HypeScore, picture: arcade }
+  - { name: AI Mobile Automation, picture: self-fixing }
   - { name: AI Quality Engineering Hub, picture: puzzle }
 framesToWatch: 30
 
