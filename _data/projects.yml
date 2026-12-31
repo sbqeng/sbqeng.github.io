@@ -22,11 +22,11 @@
   link: https://mosaic-market.github.io/
   button: Open the shop
   code: https://github.com/sbqeng/mosaic-market
-- name: The Four Agents
+- name: The Five Agents
   tagline: You give the goal. They write the test.
   credit: No humans were replaced
-  text: Four AI agents plan, write, debug and check a test. They only make suggestions. Ordinary code makes the decisions.
-  art: robots
+  text: Four AI agents plan, write, debug and check a test. The fifth, the boss, is ordinary code. It makes all the decisions.
+  art: agents
   link: https://github.com/sbqeng/Typescript_AI_Agents_Tests_Automation
   button: See it on GitHub
 - name: Deeply Concerned Committee

@@ -19,6 +19,28 @@ export class ProjectsComponent {
   get nextArrow(): Locator { return this.page.getByRole('button', { name: 'Next project' }); }
   get previousArrow(): Locator { return this.page.getByRole('button', { name: 'Previous project' }); }
 
+  get spiderLegs(): Locator { return this.frontPoster.locator('.proj-leg'); }
+
+  /** How many legs of the spider on the front poster are moving now. */
+  async movingLegs(): Promise<number> {
+    return this.spiderLegs.evaluateAll((legs) => legs.filter((leg) => leg.getAnimations().length > 0).length);
+  }
+
+  get agentsCanvas(): Locator { return this.root.locator('.proj-agents'); }
+
+  /** What the picture of the agents shows now. */
+  async agentsPicture(): Promise<string> {
+    return this.agentsCanvas.evaluate((canvas: HTMLCanvasElement) => canvas.toDataURL());
+  }
+
+  /** Lets the screen draw this many times. */
+  async waitForFrames(count: number): Promise<void> {
+    await this.page.evaluate((frames) => new Promise<void>((done) => {
+      const next = (left: number): number => requestAnimationFrame(() => (left > 1 ? next(left - 1) : done()));
+      next(frames);
+    }), count);
+  }
+
   textOf(name: string): Locator {
     return this.root.getByRole('group', { name, exact: true });
   }
