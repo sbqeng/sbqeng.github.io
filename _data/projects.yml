@@ -48,7 +48,7 @@
   credit: Filmed on location
   text: You type a city or a ZIP code, and it answers with the exact point on the map. It is still being built, so please do not cancel your GPS yet.
   art: map
-  link: https://github.com/sbqeng/geolocation_program
+  link: https://github.com/sbqeng/Geocode
   button: See it on GitHub
   ribbon: Early access
 - name: HypeScore
