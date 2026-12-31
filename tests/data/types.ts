@@ -50,6 +50,17 @@ export interface CarouselsData {
   turnsWithoutMoving: number;
 }
 
+/** recommendations.yaml */
+export interface RecommendationsData {
+  total: number;
+  withoutPhoto: string[];
+  arrows: string[];
+  quotesToOpen: number[];
+  phoneWidths: number[];
+  largestGapBetweenArrows: number;
+  largestIconOffset: number;
+}
+
 /** projects.yaml */
 export interface ProjectsData {
   posters: string[];

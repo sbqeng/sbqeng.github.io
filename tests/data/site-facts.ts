@@ -7,10 +7,6 @@ export const OWNER = {
   displayName: 'Sviatoslav Bordovskyi',
 };
 
-export const RECOMMENDATION_COUNT = 20;
-/** People whose LinkedIn profile has no photo at all. Everyone else must show a real photo. */
-export const RECOMMENDERS_WITHOUT_PHOTO = ['Felipe Lima'];
-
 /** The name of the blog in the menu and at the top of the list of posts. */
 export const BLOG_TITLE = 'Blog';
 
@@ -39,6 +35,4 @@ export const HOME_PAGE_FOR_GOOGLE = {
 /** Window sizes used by the layout tests. */
 export const SIDEBAR_WINDOW_HEIGHTS = [600, 720, 780, 900];
 export const SCREEN_WIDTHS = [360, 390, 768, 820, 1024, 1025, 1280, 1440, 1920];
-/** The narrowest phone, a common one, and the widest window that still gets the phone layout. */
-export const PHONE_WIDTHS = [320, 390, 736];
 export const PHONE = { width: 390, height: 800 };
