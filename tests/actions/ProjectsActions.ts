@@ -129,20 +129,20 @@ export class ProjectsActions {
     await expect.poll(() => this.projects.movingLegs()).toBe(count);
   }
 
-  @step('Check that the picture of the agents moves')
-  async checkAgentsMove(): Promise<void> {
-    await this.projects.agentsCanvas.scrollIntoViewIfNeeded();
-    const before = await this.projects.agentsPicture();
-    await expect.poll(() => this.projects.agentsPicture()).not.toBe(before);
+  @step('Check that the drawn picture moves')
+  async checkStoryMoves(picture: string): Promise<void> {
+    await this.projects.storyCanvas(picture).scrollIntoViewIfNeeded();
+    const before = await this.projects.storyPicture(picture);
+    await expect.poll(() => this.projects.storyPicture(picture)).not.toBe(before);
   }
 
-  @step('Check that the picture of the agents stands still for this many frames')
-  async checkAgentsStandStill(frames: number): Promise<void> {
-    await this.projects.agentsCanvas.scrollIntoViewIfNeeded();
+  @step('Check that the drawn picture stands still for this many frames')
+  async checkStoryStandsStill(picture: string, frames: number): Promise<void> {
+    await this.projects.storyCanvas(picture).scrollIntoViewIfNeeded();
     await this.projects.waitForFrames(frames); // time to come to rest
-    const before = await this.projects.agentsPicture();
+    const before = await this.projects.storyPicture(picture);
     await this.projects.waitForFrames(frames);
-    expect(await this.projects.agentsPicture()).toBe(before);
+    expect(await this.projects.storyPicture(picture)).toBe(before);
   }
 
   @step('Check that there is no button, only the note')

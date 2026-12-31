@@ -9,6 +9,8 @@ posters:
   - My Digital Showcase
   - Mapoleo
   - HypeScore
+  - AI Mobile Automation
+  - AI Quality Engineering Hub
 
 # Where the poster and its button lead.
 links:
@@ -37,6 +39,8 @@ unfinished: { name: HypeScore, note: Work in progress }
 ribbons:
   - { name: Mapoleo, words: Early access }
   - { name: HypeScore, words: Q1 2027 }
+  - { name: AI Mobile Automation, words: Q1 2027 }
+  - { name: AI Quality Engineering Hub, words: Q1 2027 }
 
 # The section had another name before.
 oldAddress: accomplishments
@@ -44,8 +48,13 @@ newSection: projects
 
 # The poster with the spider, and how many legs it moves.
 spider: { name: My Digital Showcase, legs: 6 }
-# The poster whose picture is drawn by a script, and how many screen frames to wait to see that it does not move.
-agents: { name: The Five Agents, framesToWatch: 30 }
+# The posters whose pictures are drawn by a script, and how many screen frames to wait to see that one does not move.
+stories:
+  - { name: The Five Agents, picture: agents }
+  - { name: HypeScore, picture: arcade }
+  - { name: AI Mobile Automation, picture: self-fixing }
+  - { name: AI Quality Engineering Hub, picture: puzzle }
+framesToWatch: 30
 
 # Photos on the posters. The other posters are drawn inside the page.
 pictures:

@@ -4,7 +4,7 @@
 delays:
   top banner: 10000
   mission headline: 8000
-  projects: 8000
+  projects: 12000
   recommendations: 8000
 
 # How long before and after the exact delay the checks look.

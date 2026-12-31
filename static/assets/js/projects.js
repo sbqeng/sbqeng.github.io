@@ -6,7 +6,7 @@
 	var show = document.querySelector('.proj-show');
 	if (!show) return;
 
-	var DELAY_MS = 8000;
+	var DELAY_MS = 12000; // long enough for the ten-second story on the Five Agents poster
 	var posters = show.querySelectorAll('.proj-poster');
 	var texts = show.querySelectorAll('.proj-text');
 	var dots = show.querySelectorAll('.proj-dots button');

@@ -18,8 +18,8 @@
 /* One poster. Its sizes are shares of its own width (cqw), so it looks the same at every size. The colours are the same in both themes. */
 .proj-art { position: absolute; inset: 3cqw 3cqw 24cqw; overflow: hidden; -webkit-mask: linear-gradient(#000 60%, transparent 94%); mask: linear-gradient(#000 60%, transparent 94%); }
 .proj-art svg, .proj-art img, .proj-art canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; }
-/* The agents stand low in their picture, so it fades later. */
-.proj-art:has(.proj-agents) { -webkit-mask: linear-gradient(#000 85%, transparent 99%); mask: linear-gradient(#000 85%, transparent 99%); }
+/* The agents and the ship stand low in their pictures, so these fade later. */
+.proj-art:has(canvas) { -webkit-mask: linear-gradient(#000 85%, transparent 99%); mask: linear-gradient(#000 85%, transparent 99%); }
 .proj-words { position: absolute; right: 4cqw; bottom: 6.5cqw; left: 4cqw; line-height: 1.25; text-align: center; }
 .proj-tagline { display: block; color: #ffd08a; font-size: 5cqw; }
 #wrapper .proj-words strong { display: block; margin: 2cqw 0 2.4cqw; color: #fff; font: 600 13cqw/1.05 Fraunces, Georgia, serif; }
@@ -71,9 +71,6 @@
 .is-front .proj-ping { animation: proj-ping 2.4s ease-out infinite; }
 .proj-route { stroke-dasharray: 1; }
 .is-front .proj-route { animation: proj-route 5s ease-in-out infinite; }
-.proj-balloon { transform-origin: 136px 210px; }
-.is-front .proj-balloon { animation: proj-inflate 3s ease-in-out infinite alternate; }
-.is-front .proj-needle { animation: proj-poke 3s ease-in-out infinite alternate; }
 .is-front .proj-leg { animation: proj-leg 0.3s ease-in-out infinite alternate; }
 .is-front .proj-bug { animation: proj-wriggle 0.45s ease-in-out infinite alternate; }
 
@@ -89,8 +86,6 @@
 @keyframes proj-bounce-pin { to { transform: translateY(-22px); } }
 @keyframes proj-ping { from { transform: scale(0.1); opacity: 1; } to { transform: scale(1.3); opacity: 0; } }
 @keyframes proj-route { 0% { stroke-dashoffset: 1; } 45%, 100% { stroke-dashoffset: 0; } }
-@keyframes proj-inflate { from { transform: scale(0.8); } to { transform: scale(1); } }
-@keyframes proj-poke { from { transform: translateX(24px); } to { transform: translateX(-4px); } }
 @keyframes proj-wriggle { from { transform: rotate(-9deg); } to { transform: rotate(9deg); } }
 
 @media screen and (max-width: 736px) {

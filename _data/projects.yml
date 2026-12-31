@@ -56,6 +56,20 @@
   tagline: They promised. We kept the receipts.
   credit: Out soon. Probably.
   text: Tech leaders love big promises. HypeScore will put each one next to what really happened, with a date, a source and a score.
-  art: balloon
+  art: arcade
+  note: Work in progress
+  ribbon: Q1 2027
+- name: AI Mobile Automation
+  tagline: The button moved. The test followed.
+  credit: WebdriverIO and TypeScript
+  text: Automated tests for phone apps, written with WebdriverIO and TypeScript. When a button changes, AI helps the test find it again.
+  art: self-fixing
+  note: Work in progress
+  ribbon: Q1 2027
+- name: AI Quality Engineering Hub
+  tagline: One place for all of it
+  credit: Some assembly required
+  text: The ways AI can help to test software, collected in one place with working examples. Less guessing, more checking.
+  art: puzzle
   note: Work in progress
   ribbon: Q1 2027
