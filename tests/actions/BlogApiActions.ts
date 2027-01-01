@@ -2,6 +2,9 @@ import { expect, type APIRequestContext, type APIResponse } from '@playwright/te
 import { readable } from '../support/html';
 import { step } from '../support/step';
 
+/** The text as a pattern that finds exactly that text. */
+const literally = (text: string) => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+
 /** What the server must answer for the blog: its pages, the RSS feed and what a shared link shows. */
 export class BlogApiActions {
   constructor(private readonly request: APIRequestContext) {}
@@ -18,20 +21,20 @@ export class BlogApiActions {
 
   /** Search engines and social networks show this title. */
   @step('Check that the page has the title')
-  async checkPageTitle(address: string, title: string): Promise<void> {
-    const sent = /<title>([^<]*)<\/title>/.exec(await this.textOf(address))?.[1] ?? '';
-    expect(sent).toBe(readable(title));
+  async checkPageTitle(address: string, title: string, siteName: string): Promise<void> {
+    const sent = await this.firstMatch(address, /<title>([^<]*)<\/title>/);
+    expect(sent).toBe(readable(`${title} | ${siteName}`));
   }
 
   /** The start is enough: Jekyll cuts a very long description. */
   @step('Check that a shared link to the page shows a description that starts with')
   async checkPreviewDescription(address: string, description: string): Promise<void> {
-    expect(await this.previewNote(address, 'og:description')).toContain(readable(description));
+    expect(await this.previewNote(address, 'og:description')).toMatch(new RegExp(`^${literally(readable(description))}`));
   }
 
   @step('Check that a shared link to the page shows the picture')
   async checkPreviewPicture(address: string, picture: string): Promise<void> {
-    expect(await this.previewNote(address, 'og:image')).toContain(picture);
+    expect(await this.previewNote(address, 'og:image')).toMatch(new RegExp(`${literally(picture)}$`));
   }
 
   @step('Check that this address is linked from each of these pages')
@@ -57,11 +60,16 @@ export class BlogApiActions {
   }
 
   private async textOf(address: string): Promise<string> {
-    return readable(await (await this.found(address)).text());
+    return (await this.found(address)).text();
+  }
+
+  /** What the first group of the pattern finds. It is decoded only afterwards, so a quote mark in it cannot cut it short. */
+  private async firstMatch(address: string, pattern: RegExp): Promise<string> {
+    return readable(pattern.exec(await this.textOf(address))?.[1] ?? '');
   }
 
   /** A `<meta>` text that a shared link is built from, or nothing when the page does not have it. */
   private async previewNote(address: string, name: string): Promise<string> {
-    return new RegExp(`<meta property="${name}" content="([^"]*)"`).exec(await this.textOf(address))?.[1] ?? '';
+    return this.firstMatch(address, new RegExp(`<meta property="${name}" content="([^"]*)"`));
   }
 }

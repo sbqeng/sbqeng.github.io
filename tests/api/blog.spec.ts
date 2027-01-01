@@ -14,7 +14,6 @@ const postsWithPicture = posts.filter((post): post is Post & { image: string } =
 const homePageAddresses = newestPosts(postsOnHomePage).map((post) => post.address);
 /** Every page that must link to the post. */
 const placesFor = (post: Post) => (homePageAddresses.includes(post.address) ? [BLOG_ADDRESS, feedAddress, '/'] : [BLOG_ADDRESS, feedAddress]);
-const titleOf = (title: string) => `${title} | ${OWNER.displayName}`;
 
 /** The menu and shared links lead here. */
 test('the list of posts answers 200 as HTML', async ({ blogApiActions }) => {
@@ -35,7 +34,7 @@ test('a post has its own page title and description for search engines and link 
   test.skip(!!process.env.BASE_URL, 'the sample post is a draft, so the live site does not have it');
 
   await test.step('The page has its own texts', async () => {
-    await blogApiActions.checkPageTitle(samplePost.address, titleOf(samplePost.title));
+    await blogApiActions.checkPageTitle(samplePost.address, samplePost.title, OWNER.displayName);
     await blogApiActions.checkPreviewDescription(samplePost.address, samplePost.summary);
   });
 });
@@ -46,7 +45,7 @@ testEachFound(posts, (post) => {
     /** These texts are what people see when the post is shared. */
     test('answers 200 with its title and description for link previews', async ({ blogApiActions }) => {
       await test.step('The page has its own texts', async () => {
-        await blogApiActions.checkPageTitle(post.address, titleOf(post.title));
+        await blogApiActions.checkPageTitle(post.address, post.title, OWNER.displayName);
         await blogApiActions.checkPreviewDescription(post.address, post.description);
       });
     });
