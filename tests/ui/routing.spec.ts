@@ -6,9 +6,9 @@
 import { test, SECTION_IDS } from '../support/site';
 import { testEach } from '../support/test-each';
 import { readTestData } from '../support/test-data';
-import { NOT_SECTION_ADDRESSES } from '../data/addresses';
-import type { MenuData, RoutingData } from '../data/types';
+import type { AddressesData, MenuData, RoutingData } from '../data/types';
 
+const { notSections } = readTestData<AddressesData>('addresses');
 const { furthestHeading } = readTestData<MenuData>('menu');
 const { spellings, brokenQueries, twoSections, unknownAddress, unknownHash, timeToReact } = readTestData<RoutingData>('routing');
 
@@ -60,7 +60,7 @@ test.describe('opening a section address directly', () => {
 
 test.describe('addresses that are not sections', () => {
   /** A visitor with a wrong link must not get stuck. */
-  testEach(NOT_SECTION_ADDRESSES, (address) => {
+  testEach(notSections, (address) => {
     test(`${address} shows the 404 page with a way home`, async ({ notFoundActions }) => {
       await test.step(`Open ${address}`, async () => {
         await notFoundActions.openUnknownAddress(address);

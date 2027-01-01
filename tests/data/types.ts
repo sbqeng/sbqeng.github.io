@@ -187,3 +187,24 @@ export interface Screen {
   height: number;
   theme: 'light' | 'dark';
 }
+
+/** addresses.yaml */
+export interface AddressesData {
+  notSections: string[];
+}
+
+/** pages.yaml */
+export interface PagesData {
+  homeAddresses: string[];
+  homePage: { address: string; contentType: string; text: string };
+  redirectScript: string;
+  addressWithQuery: string;
+  oddAddresses: string[];
+  notFoundText: string;
+  unknownAddress: string;
+  notFoundHeading: string;
+  brokenAddresses: string[];
+  brokenStatuses: number[];
+  privateAddresses: string[];
+  secrets: string[];
+}
