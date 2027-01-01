@@ -3,7 +3,7 @@
 [<img src="assets/readme/banner.svg" alt="Sviatoslav Bordovskyi: personal website and blog" width="880">](https://sbqeng.github.io/)
 
 [<img src="assets/readme/badge-live.svg" alt="live: sbqeng.github.io">](https://sbqeng.github.io/)
-[<img src="assets/readme/badge-tests.svg" alt="tests: 567 checks">](https://github.com/sbqeng/sbqeng.github.io/actions/workflows/tests.yml)
+[<img src="assets/readme/badge-tests.svg" alt="tests: 568 checks">](https://github.com/sbqeng/sbqeng.github.io/actions/workflows/tests.yml)
 [<img src="assets/readme/badge-review.svg" alt="code review: every pull request">](https://github.com/sbqeng/sbqeng.github.io/actions/workflows/code-review.yml)
 [<img src="assets/readme/badge-hosting.svg" alt="hosted on GitHub Pages">](https://pages.github.com/)
 
@@ -38,8 +38,8 @@
 
 <table>
 <tr>
-<td width="50%"><img src="assets/readme/test-pyramid.svg" alt="Test pyramid: 179 unit, 256 browser, 126 HTTP and 6 local-server tests, 567 in total" width="440"></td>
-<td width="50%"><img src="assets/readme/test-coverage.svg" alt="Coverage of the 382 browser and HTTP tests: 68 addresses and menu, 144 page sections, 72 files and links, 47 layout and theme, 10 content and accessibility, 35 blog, 6 visual look" width="440"></td>
+<td width="50%"><img src="assets/readme/test-pyramid.svg" alt="Test pyramid: 179 unit, 256 browser, 127 HTTP and 6 local-server tests, 568 in total" width="440"></td>
+<td width="50%"><img src="assets/readme/test-coverage.svg" alt="Coverage of the 383 browser and HTTP tests: 68 addresses and menu, 144 page sections, 73 files and links, 47 layout and theme, 10 content and accessibility, 35 blog, 6 visual look" width="440"></td>
 </tr>
 </table>
 
@@ -49,7 +49,7 @@
 | --- | --- | ---: | --- | --- |
 | 🟢 | Addresses and menu | 68 | Strong | Live-site run is by hand (`BASE_URL=...`), not in CI |
 | 🟢 | Page sections and carousels | 144 | Strong | Touch swipe, the typing animation |
-| 🟢 | Files, links, sitemap and API | 72 | Solid | Outside links answer only on demand (`CHECK_EXTERNAL=1`) |
+| 🟢 | Files, links, sitemap and API | 73 | Solid | Outside links answer only on demand (`CHECK_EXTERNAL=1`) |
 | 🟡 | Layout and theme | 47 | Good | Windows under 600 px tall, print layout |
 | 🟠 | Content and accessibility | 10 | Basic | A full audit (contrast, screen reader runs) |
 | 🟢 | Blog | 35 | Solid | Very long posts, the RSS feed in a real reader |
@@ -342,7 +342,7 @@ CHECK_EXTERNAL=1 npm run test:api  # also check that outside links answer
 | --- | --- | --- | --- |
 | Unit | Vitest | 179 | Address rules, carousel timing, every post file, the list of projects, the API specification, the top button, the dev.to text and the test report, including broken input |
 | UI | Playwright | 256 | What a visitor sees and does, in a real Chromium |
-| API | Playwright request client | 126 (1 gated by `CHECK_EXTERNAL=1`) | HTTP answers, files, link hygiene |
+| API | Playwright request client | 127 (1 gated by `CHECK_EXTERNAL=1`) | HTTP answers, files, link hygiene |
 | Local server | Python unittest | 6 | The Flask helper serves files and the 404 page like GitHub Pages |
 
 **Visual tests** compare each section and a blog post with their saved pictures in `tests/visual/pictures`: 24 pictures, four screens for each part. They use Playwright's own screenshot comparison, so there is no account and no cost.
