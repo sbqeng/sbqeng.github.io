@@ -2,8 +2,6 @@
 
 export const BLOG_ADDRESS = '/posts/';
 export const FEED_ADDRESS = '/feed.xml';
-export const SITEMAP_ADDRESS = '/sitemap.xml';
-export const ROBOTS_ADDRESS = '/robots.txt';
 
 /** Addresses that look like sections but are not: they must show the 404 page. */
 export const NOT_SECTION_ADDRESSES = ['/does-not-exist', '/resume/extra', '/resume.html', '/static/nothing.png', '/mission/mission'];

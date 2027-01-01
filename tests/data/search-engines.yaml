@@ -1,0 +1,14 @@
+# What search engines read about the website.
+
+# The public address. It stays the same in the sitemap of a local build.
+website: https://sbqeng.github.io
+
+# The list of all pages, and the file that tells search engines where that list is.
+sitemapAddress: /sitemap.xml
+robotsAddress: /robots.txt
+
+# What Google reads about the home page. Google cuts longer texts, and stops trusting the owner when the code goes missing.
+homePage:
+  title: Sviatoslav Bordovskyi | Your bugs already know my name
+  description: Leading quality engineering as a hands-on SDET. I build tests that teams can trust. Your bugs have started a support group.
+  ownerCode: QdkQHQuk3U5LYS8hKgcpKN3AucAUJxQ_fcKr776s-0I

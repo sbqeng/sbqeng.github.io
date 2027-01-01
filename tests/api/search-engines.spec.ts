@@ -1,30 +1,43 @@
 /** What search engines read: the texts of the home page, the sitemap with every page, and robots.txt that tells them where it is. */
-import { test, expect } from '@playwright/test';
-import { draftAddresses, readPosts } from '../support/posts';
-import { BLOG_ADDRESS, ROBOTS_ADDRESS, SITEMAP_ADDRESS } from '../data/addresses';
-import { HOME_PAGE_FOR_GOOGLE, SITE_URL } from '../data/site-facts';
+import { test } from '../support/api';
+import { readPosts } from '../support/posts';
+import { readTestData } from '../support/test-data';
+import { BLOG_ADDRESS } from '../data/addresses';
+import type { SearchEnginesData } from '../data/types';
 
-test('the sitemap lists the home page, the list of posts and every post, and nothing else', async ({ request }) => {
-  const response = await request.get(SITEMAP_ADDRESS);
-  expect(response.status()).toBe(200);
-  const listed = [...(await response.text()).matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]);
-  const expected = ['/', BLOG_ADDRESS, ...readPosts().map((post) => post.address)].map((address) => SITE_URL + address);
-  // The local build also has the sample drafts, the live site does not.
-  const drafts = draftAddresses().map((address) => SITE_URL + address);
-  expect(listed.filter((address) => !drafts.includes(address)).sort()).toEqual(expected.sort());
+const { website, sitemapAddress, robotsAddress, homePage } = readTestData<SearchEnginesData>('search-engines');
+const pages = ['/', BLOG_ADDRESS, ...readPosts().map((post) => post.address)];
+
+/** A page that is not in the sitemap may never show up in a search. */
+test('the sitemap lists the home page, the list of posts and every post, and nothing else', async ({ searchEngineActions }) => {
+  await test.step('Every page is listed once', async () => {
+    await searchEngineActions.checkSitemapPages(sitemapAddress, pages);
+  });
+
+  await test.step('The links lead to the public website', async () => {
+    await searchEngineActions.checkSitemapWebsite(sitemapAddress, website);
+  });
 });
 
-test('robots.txt leads search engines to the sitemap and blocks nothing', async ({ request }) => {
-  const response = await request.get(ROBOTS_ADDRESS);
-  expect(response.status()).toBe(200);
-  const text = await response.text();
-  expect(text).toContain(`Sitemap: ${SITE_URL}${SITEMAP_ADDRESS}`);
-  expect(text).not.toMatch(/^Disallow:\s*\/\s*$/m);
+/** One wrong line in this file hides the whole website from Google. */
+test('robots.txt leads search engines to the sitemap and blocks nothing', async ({ searchEngineActions }) => {
+  await test.step('It says where the sitemap is', async () => {
+    await searchEngineActions.checkRobotsNamesSitemap(robotsAddress, website, sitemapAddress);
+  });
+
+  await test.step('Search engines may read everything', async () => {
+    await searchEngineActions.checkRobotsBlocksNothing(robotsAddress);
+  });
 });
 
-test('the home page has a title, a description and the owner code for Google', async ({ request }) => {
-  const html = await (await request.get('/')).text();
-  expect(html).toContain(`<title>${HOME_PAGE_FOR_GOOGLE.title}</title>`);
-  expect(html).toContain(`<meta name="description" content="${HOME_PAGE_FOR_GOOGLE.description}"`);
-  expect(html).toContain(`<meta name="google-site-verification" content="${HOME_PAGE_FOR_GOOGLE.ownerCode}"`);
+/** The title and the description are what people see in the search results. */
+test('the home page has a title, a description and the owner code for Google', async ({ searchEngineActions }) => {
+  await test.step('The search result has its texts', async () => {
+    await searchEngineActions.checkTitle(homePage.title);
+    await searchEngineActions.checkDescription(homePage.description);
+  });
+
+  await test.step('Google can see who owns the website', async () => {
+    await searchEngineActions.checkOwnerCode(homePage.ownerCode);
+  });
 });
