@@ -66,9 +66,7 @@ testEach(Object.entries(delays), ([name, delay]) => {
 
       /** Movement makes some people feel sick, so they switch it off in their computer. */
       test('never moves on its own', async ({ carouselActions }) => {
-        await test.step('It does not move for a long time', async () => {
-          await carouselActions.checkStaysStill(name, delay, turnsWithoutMoving);
-        });
+        await carouselActions.checkStaysStill(name, delay, turnsWithoutMoving);
       });
     });
   });

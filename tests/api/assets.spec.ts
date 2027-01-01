@@ -52,9 +52,7 @@ test.describe('recommender photos', () => {
 
   /** A recommendation is easier to believe with a face next to it. */
   test(`there are ${photoCount} photos (20 recommenders, one has no photo on LinkedIn)`, async ({ assetsApiActions }) => {
-    await test.step('Every photo is in its folder', async () => {
-      await assetsApiActions.checkCount(websiteFiles(photos), photoCount);
-    });
+    await assetsApiActions.checkCount(websiteFiles(photos), photoCount);
   });
 });
 
@@ -71,14 +69,10 @@ test('resume PDF is served as a PDF and starts with the PDF marker', async ({ as
 
 /** A wrong file name shows up as a hole in the page. */
 test('every local file the page points to exists', async ({ assetsApiActions }) => {
-  await test.step('The server sends each of them', async () => {
-    await assetsApiActions.checkLocalFiles(leastLocalFiles);
-  });
+  await assetsApiActions.checkLocalFiles(leastLocalFiles);
 });
 
 /** A script that starts before the one it needs stops with an error. */
 test('scripts are loaded in an order that works (shared helpers before the code that uses them)', async ({ assetsApiActions }) => {
-  await test.step('Shared scripts come first', async () => {
-    await assetsApiActions.checkLoadedFirst(sharedScripts);
-  });
+  await assetsApiActions.checkLoadedFirst(sharedScripts);
 });

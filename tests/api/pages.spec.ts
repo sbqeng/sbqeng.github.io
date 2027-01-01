@@ -17,9 +17,7 @@ test.describe('pages that exist', () => {
 
   /** A section can disappear when its file is not included. */
   test('the page contains every section', async ({ siteApiActions }) => {
-    await test.step('All sections are in the page', async () => {
-      await siteApiActions.checkSections(SECTION_IDS);
-    });
+    await siteApiActions.checkSections(SECTION_IDS);
   });
 });
 

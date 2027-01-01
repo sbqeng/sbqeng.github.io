@@ -21,32 +21,24 @@ test('the answer is what the specification promises', async ({ projectsEndpointA
 
 /** People and programs must hear the same story. */
 test('the answer has the same projects as the website', async ({ projectsEndpointActions }) => {
-  await test.step('Compare it with the list that makes the posters', async () => {
-    await projectsEndpointActions.checkProjects(address, projects);
-  });
+  await projectsEndpointActions.checkProjects(address, projects);
 });
 
 /** Nobody can follow a specification they cannot find. */
 test('the specification is published next to the address', async ({ projectsEndpointActions }) => {
-  await test.step('It is the same file as in the repository', async () => {
-    await projectsEndpointActions.checkSpecIsPublished(specAddress);
-  });
+  await projectsEndpointActions.checkSpecIsPublished(specAddress);
 });
 
 /** A typing mistake must give a clear "not found", not half an answer. */
 testEach(wrongAddresses, (wrongAddress) => {
   test(`${wrongAddress} is not found`, async ({ projectsEndpointActions }) => {
-    await test.step('Ask for it', async () => {
-      await projectsEndpointActions.checkNotFound(wrongAddress);
-    });
+    await projectsEndpointActions.checkNotFound(wrongAddress);
   });
 });
 
 /** The address only reads, so nobody can change the projects through it. */
 testEach(refusedMethods, (method) => {
   test(`${method} is refused`, async ({ projectsEndpointActions }) => {
-    await test.step('Try it', async () => {
-      await projectsEndpointActions.checkMethodIsRefused(address, method);
-    });
+    await projectsEndpointActions.checkMethodIsRefused(address, method);
   });
 });

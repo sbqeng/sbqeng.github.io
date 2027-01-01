@@ -101,7 +101,7 @@ Older test files do not follow all of this yet. Write new tests this way, and mo
 
 | Layer | Holds | Never holds |
 | --- | --- | --- |
-| Test (`tests/ui`, `tests/api`) | A title, a one-line reason and named steps that call actions | Selectors, `expect`, `page`, calculations, typed-in values |
+| Test (`tests/ui`, `tests/api`) | A title, a one-line reason and calls to actions, in named steps when there are two or more | Selectors, `expect`, `page`, calculations, typed-in values |
 | Actions (`tests/actions`) | Steps: what a visitor does (`openCard`) and must see (`checkOnlyOpenCard`) | Selectors, typed-in values |
 | Page objects (`tests/pages`) | Selectors, and reading values from the page | `expect`, expected values |
 | Helpers (`tests/support`) | Logic that needs no page: reading files, HTML text | Anything about one single test |
@@ -110,7 +110,8 @@ Older test files do not follow all of this yet. Write new tests this way, and mo
 
 **Steps and descriptions**
 
-- The body of a test is a list of `await test.step('Open a closed card', async () => { ... })` blocks, with an empty line between them. Nothing stands outside a block. Fold the blocks in the editor and the test reads as a list of sentences; the report folds the same way.
+- **A test with one step has no `test.step` block.** Its title and reason already say what it does, so the body calls the actions directly. Always, for every test, old and new.
+- **A test with two or more steps puts each one in a block**: `await test.step('Open a closed card', async () => { ... })`, with an empty line between them and nothing outside a block (`test.skip` aside). Fold the blocks in the editor and the test reads as a list of sentences; the report folds the same way.
 - A step is one sentence of the story: something the visitor does, or something they must see. It holds one to three actions that belong together, not one block per click.
 - A test has at most seven steps. A longer one is usually two tests.
 - Every action is a method marked with `@step('Open the resume card')`. Inside the block, the report then shows what exactly was done, with the values.

@@ -16,10 +16,8 @@ test.beforeEach(async ({ siteActions }) => {
 
 /** The first service is the one the owner most wants to be hired for. */
 test('starts on the first service', async ({ heroActions }) => {
-  await test.step('The first card is in front, with its headline', async () => {
-    await heroActions.checkFrontCard(first.card);
-    await heroActions.checkHeadline(first.headline);
-  });
+  await heroActions.checkFrontCard(first.card);
+  await heroActions.checkHeadline(first.headline);
 });
 
 /** A missing card or dot would hide a service from the visitor. */
@@ -36,9 +34,7 @@ test('has five services, five dots, and exactly one front card', async ({ heroAc
 
 /** These are the words a client searches for. */
 test('mentions the topics the owner asked for', async ({ heroActions }) => {
-  await test.step('Every topic is in the banner', async () => {
-    await heroActions.checkTopics(topics);
-  });
+  await heroActions.checkTopics(topics);
 });
 
 /** The owner chose the tools on these cards. */

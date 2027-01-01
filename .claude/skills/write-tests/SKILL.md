@@ -67,6 +67,15 @@ async openCard(name: string): Promise<void> {
 }
 ```
 
+A test that would have only one step calls its actions directly, with no `test.step` around them:
+
+```ts
+/** The page is public, and the owner does not want calls from strangers. */
+test('no phone number is shown anywhere', async ({ contentActions }) => {
+  await contentActions.checkTextNeverMatches(phoneNumber);
+});
+```
+
 The report shows the steps, and each one opens to the actions inside it:
 
 ```text
