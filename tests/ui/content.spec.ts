@@ -4,7 +4,7 @@ import { readTestData } from '../support/test-data';
 import { OWNER } from '../data/site-facts';
 import type { ContentData } from '../data/types';
 
-const { misspelledName, phoneNumber, shortestPageTitle, contactLinks } = readTestData<ContentData>('content');
+const { misspelledName, phoneNumber, shortestPageTitle, contactLinks, contactNames } = readTestData<ContentData>('content');
 
 test.beforeEach(async ({ siteActions }) => {
   await siteActions.openHomePage();
@@ -43,8 +43,12 @@ test('the page has a title', async ({ contentActions }) => {
 });
 
 /** This is how recruiters reach the owner. */
-test('the contact icons link to LinkedIn, e-mail and GitHub, in that order', async ({ contentActions }) => {
+test('the contact icons link to LinkedIn, GitHub, X, Threads and dev.to, in that order', async ({ contentActions }) => {
   await test.step('Every icon leads to the right place', async () => {
     await contentActions.checkContactLinks(contactLinks);
+  });
+
+  await test.step('Every icon says where it leads', async () => {
+    await contentActions.checkContactNames(contactNames);
   });
 });

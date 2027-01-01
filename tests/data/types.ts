@@ -6,6 +6,7 @@ export interface ContentData {
   phoneNumber: string;
   shortestPageTitle: number;
   contactLinks: string[];
+  contactNames: string[];
 }
 
 /** hero.yaml */

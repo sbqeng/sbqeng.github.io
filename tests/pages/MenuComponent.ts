@@ -45,6 +45,11 @@ export class MenuComponent {
     return this.sidebar.locator('.icons a').evaluateAll((links) => links.map((a) => a.getAttribute('href')));
   }
 
+  /** The contact icons, found by the name a screen reader says. */
+  contactIcon(name: string): Locator {
+    return this.sidebar.getByRole('link', { name, exact: true });
+  }
+
   /** Where every menu link points, in order. */
   async linkTargets(): Promise<Array<string | null>> {
     return this.page.locator('#nav a').evaluateAll((links) => links.map((a) => a.getAttribute('href')));

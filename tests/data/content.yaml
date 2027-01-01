@@ -6,6 +6,9 @@ phoneNumber: \+\d{1,3}[\s-]?\(?\d{2,}
 
 shortestPageTitle: 4   # letters
 
+# What a screen reader says for each icon.
+contactNames: [LinkedIn, GitHub, X, Threads, dev.to]
+
 # In the order of the icons.
 contactLinks:
   - https://linkedin.com/in/sviatoslavbordovskyi
