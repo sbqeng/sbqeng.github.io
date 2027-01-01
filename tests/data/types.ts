@@ -67,6 +67,7 @@ export interface RecommendationsData {
 /** blog.yaml */
 export interface BlogData {
   title: string;
+  feedAddress: string;
   postsOnHomePage: number;
   noteCount: number;
   notes: Array<{ name: string; status: string }>;

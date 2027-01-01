@@ -76,6 +76,15 @@ It is open and every other card is closed
     Check that the only open card is: High-load fintech
 ```
 
+A test that would have only one step calls its actions directly, with no `test.step` around them:
+
+```ts
+/** The page is public, and the owner does not want calls from strangers. */
+test('no phone number is shown anywhere', async ({ contentActions }) => {
+  await contentActions.checkTextNeverMatches(phoneNumber);
+});
+```
+
 - **New part of the page:** add a page object, an actions class, a YAML file with its shape in `types.ts`, and one line for the actions in `tests/support/site.ts`.
 - **Names:** a step that does something starts with what the visitor does (`openCard`, `chooseTheme`). A step that checks starts with `check`.
 - **Steps in the test** say why this moment matters in the story: `Click the same card again`, `It is still the only open card`. Group actions that belong together, such as filling in a form, into one step.

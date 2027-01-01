@@ -27,30 +27,22 @@ test('shows every recommendation, starting at the first', async ({ recommendatio
 
 /** A face makes a quote believable. */
 test('every recommender has a photo, except the ones LinkedIn has none for', async ({ recommendationsActions }) => {
-  await test.step('Nobody else is without a photo', async () => {
-    await recommendationsActions.checkPeopleWithoutPhoto(withoutPhoto);
-  });
+  await recommendationsActions.checkPeopleWithoutPhoto(withoutPhoto);
 });
 
 /** A wrong file name shows an empty frame instead of a face. */
 test('every photo file loads (not a broken image)', async ({ recommendationsActions }) => {
-  await test.step('Every photo is there', async () => {
-    await recommendationsActions.checkPhotosLoad();
-  });
+  await recommendationsActions.checkPhotosLoad();
 });
 
 /** Praise from nobody in particular convinces nobody. */
 test('every quote has a name, a role line and text', async ({ recommendationsActions }) => {
-  await test.step('Nothing is missing', async () => {
-    await recommendationsActions.checkQuotesAreComplete();
-  });
+  await recommendationsActions.checkQuotesAreComplete();
 });
 
 /** The owner chose the calmer look. */
 test('quotes use no quote-mark decoration (the accent bar is enough)', async ({ recommendationsActions }) => {
-  await test.step('There are no big quote marks', async () => {
-    await recommendationsActions.checkNoDecoration();
-  });
+  await recommendationsActions.checkNoDecoration();
 });
 
 test.describe('arrows', () => {
@@ -104,9 +96,7 @@ test.describe('arrows', () => {
   /** An icon that is a little off looks careless. */
   testEach(arrows, (arrow) => {
     test(`the "${arrow}" icon sits exactly in the middle of its circle`, async ({ recommendationsActions }) => {
-      await test.step('The icon is in the middle', async () => {
-        await recommendationsActions.checkIconIsCentred(arrow, largestIconOffset);
-      });
+      await recommendationsActions.checkIconIsCentred(arrow, largestIconOffset);
     });
   });
 
@@ -125,9 +115,7 @@ test.describe('arrows', () => {
 
   /** The arrows are pictures, so without a name a blind visitor hears only "button". */
   test('both arrows have a name for screen readers', async ({ recommendationsActions }) => {
-    await test.step('Each arrow can be found by its name', async () => {
-      await recommendationsActions.checkArrowNames(arrows);
-    });
+    await recommendationsActions.checkArrowNames(arrows);
   });
 });
 
@@ -159,9 +147,7 @@ test('the keyboard arrows move between quotes', async ({ recommendationsActions 
 
 /** Otherwise a blind visitor hears all the quotes in a row. */
 test('only one quote is visible to screen readers at a time', async ({ recommendationsActions }) => {
-  await test.step('The other quotes are hidden from them', async () => {
-    await recommendationsActions.checkOneQuoteForScreenReaders();
-  });
+  await recommendationsActions.checkOneQuoteForScreenReaders();
 });
 
 /** A visitor who has just clicked needs the full time to read the new quote. */

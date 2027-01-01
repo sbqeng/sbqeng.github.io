@@ -1,7 +1,6 @@
 /** Web addresses used by both the browser tests and the HTTP tests, so the two never disagree. */
 
 export const BLOG_ADDRESS = '/posts/';
-export const FEED_ADDRESS = '/feed.xml';
 
 /** Addresses that look like sections but are not: they must show the 404 page. */
 export const NOT_SECTION_ADDRESSES = ['/does-not-exist', '/resume/extra', '/resume.html', '/static/nothing.png', '/mission/mission'];

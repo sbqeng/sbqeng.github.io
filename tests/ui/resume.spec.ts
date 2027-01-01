@@ -75,16 +75,12 @@ test('the title and role badges are the agreed ones', async ({ resumeActions }) 
 
 /** It is the one number a recruiter remembers. */
 test('says how many tests run every night', async ({ resumeActions }) => {
-  await test.step('The line is the one the owner chose', async () => {
-    await resumeActions.checkFact(fact);
-  });
+  await resumeActions.checkFact(fact);
 });
 
 /** The owner wants the work to speak, not the years. */
 test('has no "11+ years" claim', async ({ resumeActions }) => {
-  await test.step('None of the unwanted claims is in the section', async () => {
-    await resumeActions.checkClaimsAreAbsent(forbiddenClaims);
-  });
+  await resumeActions.checkClaimsAreAbsent(forbiddenClaims);
 });
 
 /** Recruiters come here for the file. */
