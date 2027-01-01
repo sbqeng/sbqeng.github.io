@@ -4,6 +4,7 @@ import { AssetsApiActions } from '../actions/AssetsApiActions';
 import { LinksApiActions } from '../actions/LinksApiActions';
 import { ProjectsApiActions } from '../actions/ProjectsApiActions';
 import { ProjectsEndpointActions } from '../actions/ProjectsEndpointActions';
+import { SearchEngineActions } from '../actions/SearchEngineActions';
 import { SiteApiActions } from '../actions/SiteApiActions';
 
 interface ApiFixtures {
@@ -11,6 +12,7 @@ interface ApiFixtures {
   linksApiActions: LinksApiActions;
   projectsApiActions: ProjectsApiActions;
   projectsEndpointActions: ProjectsEndpointActions;
+  searchEngineActions: SearchEngineActions;
   siteApiActions: SiteApiActions;
 }
 
@@ -19,5 +21,6 @@ export const test = base.extend<ApiFixtures>({
   linksApiActions: async ({ request }, use) => { await use(new LinksApiActions(request)); },
   projectsApiActions: async ({ request }, use) => { await use(new ProjectsApiActions(request)); },
   projectsEndpointActions: async ({ request }, use) => { await use(new ProjectsEndpointActions(request)); },
+  searchEngineActions: async ({ request }, use) => { await use(new SearchEngineActions(request)); },
   siteApiActions: async ({ request }, use) => { await use(new SiteApiActions(request)); },
 });

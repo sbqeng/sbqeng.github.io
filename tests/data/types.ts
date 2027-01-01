@@ -129,6 +129,14 @@ export interface LinksData {
   oldAddresses: string[];
 }
 
+/** search-engines.yaml */
+export interface SearchEnginesData {
+  website: string;
+  sitemapAddress: string;
+  robotsAddress: string;
+  homePage: { title: string; description: string; ownerCode: string };
+}
+
 /** resume.yaml */
 export interface ResumeData {
   title: string;
