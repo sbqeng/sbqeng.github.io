@@ -30,4 +30,17 @@ export class ContentActions {
   async checkContactLinks(addresses: string[]): Promise<void> {
     expect(await this.home.menu.contactTargets()).toEqual(addresses);
   }
+
+  /** An icon has no words to see, so a screen reader needs the name. */
+  @step('Check that there is a contact icon with the name')
+  async checkContactNames(names: string[]): Promise<void> {
+    for (const name of names) await expect(this.home.menu.contactIcon(name)).toHaveCount(1);
+  }
+
+  /** The template paints sidebar links white on hover, which once washed out the neon. */
+  @step('Check that this icon keeps its colour when pointed at')
+  async checkColourKeptOnHover(name: string, colour: string): Promise<void> {
+    await this.home.menu.contactIcon(name).hover();
+    await expect.poll(() => this.home.menu.contactIconColour(name)).toBe(colour);
+  }
 }

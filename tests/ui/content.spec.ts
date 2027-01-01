@@ -1,10 +1,11 @@
 /** Content rules the owner asked for: name spelling, no phone number, no leftovers, no stock banner. */
 import { test } from '../support/site';
+import { testEach } from '../support/test-each';
 import { readTestData } from '../support/test-data';
 import { OWNER } from '../data/site-facts';
 import type { ContentData } from '../data/types';
 
-const { misspelledName, phoneNumber, shortestPageTitle, contactLinks } = readTestData<ContentData>('content');
+const { misspelledName, phoneNumber, shortestPageTitle, contactLinks, contactNames, iconColours } = readTestData<ContentData>('content');
 
 test.beforeEach(async ({ siteActions }) => {
   await siteActions.openHomePage();
@@ -43,8 +44,21 @@ test('the page has a title', async ({ contentActions }) => {
 });
 
 /** This is how recruiters reach the owner. */
-test('the contact icons link to LinkedIn, e-mail and GitHub, in that order', async ({ contentActions }) => {
+test('the contact icons link to LinkedIn, GitHub, X, Threads and dev.to, in that order', async ({ contentActions }) => {
   await test.step('Every icon leads to the right place', async () => {
     await contentActions.checkContactLinks(contactLinks);
+  });
+
+  await test.step('Every icon says where it leads', async () => {
+    await contentActions.checkContactNames(contactNames);
+  });
+});
+
+/** The neon colour is what tells the icons apart. */
+testEach(iconColours, ({ name, colour }) => {
+  test(`the ${name} icon keeps its colour when pointed at`, async ({ contentActions }) => {
+    await test.step('Point at the icon', async () => {
+      await contentActions.checkColourKeptOnHover(name, colour);
+    });
   });
 });

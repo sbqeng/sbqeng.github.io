@@ -6,6 +6,11 @@ desktopWidth: 1440
 # A tablet gets the top bar instead of the sidebar.
 tablet: { width: 820, height: 900 }
 
+# Wide windows use bigger letters, so the sidebar needs more room there.
+wideWindows:
+  - { width: 1920, height: 720 }
+  - { width: 1920, height: 780 }
+
 # Common laptop and desktop windows.
 bannerWindows:
   - { width: 1440, height: 900 }

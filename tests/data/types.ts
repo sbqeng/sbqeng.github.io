@@ -6,6 +6,8 @@ export interface ContentData {
   phoneNumber: string;
   shortestPageTitle: number;
   contactLinks: string[];
+  contactNames: string[];
+  iconColours: Array<{ name: string; colour: string }>;
 }
 
 /** hero.yaml */
@@ -34,6 +36,7 @@ export interface RoutingData {
 
 /** layout.yaml */
 export interface LayoutData {
+  wideWindows: Array<{ width: number; height: number }>;
   desktopWidth: number;
   tablet: { width: number; height: number };
   bannerWindows: Array<{ width: number; height: number }>;
