@@ -3,6 +3,9 @@
 # The name of the blog in the menu and at the top of the list of posts.
 title: Blog
 
+# Where readers follow new posts with a feed reader.
+feedAddress: /feed.xml
+
 # The home page shows only the newest posts; the list at /posts/ shows them all.
 postsOnHomePage: 4
 
