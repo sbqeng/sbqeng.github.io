@@ -406,7 +406,7 @@ There is no line-coverage percentage because the site is plain browser scripts. 
 3. Run `npm run test:unit && npm run test:e2e`.
 4. Open a pull request. Tests and the automatic code review run by themselves. Fix or answer the review comments, then merge when everything is green.
 
-**Add a test for a part of the page:** put its selectors in a small class in `tests/pages/`, its steps in `tests/actions/`, its expected wording in a YAML file in `tests/data/`, and write the test as a list of steps in `tests/ui/`. Copy the style of `tests/ui/resume.spec.ts`.
+**Add a test for a part of the page:** put its selectors in a small class in `tests/pages/`, its steps in `tests/actions/`, its expected wording in a YAML file in `tests/data/`, and write the test as calls to actions (named steps only when there are two or more) in `tests/ui/`. Copy the style of `tests/ui/resume.spec.ts`.
 **Update the pictures in this README:** run `python3 scripts/readme_art.py` (it reads the real test counts and the roadmap checkboxes), commit the new files in `assets/readme/`, and run `python3 scripts/readme_art.py --check` to see whether numbers typed in this text are stale.
 **Add a carousel:** call `SiteRotator.create({ count, delay, area, watch, show })` and only describe how to draw one item.
 **Add a section:** add it to `SECTIONS` in `routes.js`, to `index.html` and the side menu, then add tests for it.

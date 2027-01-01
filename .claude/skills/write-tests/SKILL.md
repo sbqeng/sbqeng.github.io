@@ -67,15 +67,6 @@ async openCard(name: string): Promise<void> {
 }
 ```
 
-A test that would have only one step calls its actions directly, with no `test.step` around them:
-
-```ts
-/** The page is public, and the owner does not want calls from strangers. */
-test('no phone number is shown anywhere', async ({ contentActions }) => {
-  await contentActions.checkTextNeverMatches(phoneNumber);
-});
-```
-
 The report shows the steps, and each one opens to the actions inside it:
 
 ```text
@@ -83,6 +74,15 @@ Open the "High-load fintech" card
     Open the resume card: High-load fintech
 It is open and every other card is closed
     Check that the only open card is: High-load fintech
+```
+
+A test that would have only one step calls its actions directly, with no `test.step` around them:
+
+```ts
+/** The page is public, and the owner does not want calls from strangers. */
+test('no phone number is shown anywhere', async ({ contentActions }) => {
+  await contentActions.checkTextNeverMatches(phoneNumber);
+});
 ```
 
 - **New part of the page:** add a page object, an actions class, a YAML file with its shape in `types.ts`, and one line for the actions in `tests/support/site.ts`.
