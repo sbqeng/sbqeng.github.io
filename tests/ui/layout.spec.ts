@@ -6,11 +6,24 @@ import { SIDEBAR_WINDOW_HEIGHTS, SCREEN_WIDTHS, PHONE } from '../data/site-facts
 import type { LayoutData } from '../data/types';
 
 const {
-  desktopWidth, tablet, bannerWindows, lowestBanner, flattestBanner, smallestGapAbovePhoto, smallestSpaceBelowSection,
+  desktopWidth, tablet, bannerWindows, lowestBanner, flattestBanner, smallestGapAbovePhoto, smallestSpaceBelowSection, wideWindows,
 } = readTestData<LayoutData>('layout');
 
 test.describe('sidebar', () => {
   /** Two scrollbars next to each other look broken, and hide the contact icons at the bottom. */
+  testEach(wideWindows, ({ width, height }) => {
+    test(`has no scrollbar of its own in a wide window of ${width} by ${height}`, async ({ siteActions, menuActions }) => {
+      await test.step('Open the home page in this window', async () => {
+        await siteActions.resizeWindow(width, height);
+        await siteActions.openHomePage();
+      });
+
+      await test.step('The whole sidebar fits', async () => {
+        await menuActions.checkSidebarFits();
+      });
+    });
+  });
+
   testEach(SIDEBAR_WINDOW_HEIGHTS, (height) => {
     test(`has no scrollbar of its own when the window is ${height}px tall`, async ({ siteActions, menuActions }) => {
       await test.step('Open the home page in a window of this height', async () => {

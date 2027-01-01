@@ -9,6 +9,13 @@ shortestPageTitle: 4   # letters
 # What a screen reader says for each icon.
 contactNames: [LinkedIn, GitHub, X, Threads, dev.to]
 
+# The icons that are not white, and the colour each is drawn in.
+iconColours:
+  - { name: LinkedIn, colour: 'rgb(0, 240, 255)' }
+  - { name: X, colour: 'rgb(255, 230, 0)' }
+  - { name: Threads, colour: 'rgb(255, 79, 195)' }
+  - { name: dev.to, colour: 'rgb(0, 240, 255)' }
+
 # In the order of the icons.
 contactLinks:
   - https://linkedin.com/in/sviatoslavbordovskyi
