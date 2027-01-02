@@ -257,14 +257,16 @@ test.describe('on a phone', () => {
     });
   });
 
-  test('two buttons still match on the small screen', async ({ projectsActions }) => {
-    await test.step('Bring a project with two buttons to the front', async () => {
-      await projectsActions.clickDot(twoButtons.name);
-      await projectsActions.checkText(twoButtons.name);
-    });
+  testEach(withCode, ({ name }) => {
+    test(`the two buttons of "${name}" still match on the small screen`, async ({ projectsActions }) => {
+      await test.step('Bring a project with two buttons to the front', async () => {
+        await projectsActions.clickDot(name);
+        await projectsActions.checkText(name);
+      });
 
-    await test.step('They match and do not crowd each other', async () => {
-      await projectsActions.checkButtonsMatch(buttonSpace.phone);
+      await test.step('They match and do not crowd each other', async () => {
+        await projectsActions.checkButtonsMatch(buttonSpace.phone);
+      });
     });
   });
 });
