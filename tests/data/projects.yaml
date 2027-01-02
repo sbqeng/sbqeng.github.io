@@ -17,12 +17,12 @@ links:
   - { name: Tessella, address: https://github.com/sbqeng/tessella }
   - { name: Mosaic Market, address: https://mosaic-market.github.io/ }
   - { name: The Five Agents, address: https://github.com/sbqeng/Typescript_AI_Agents_Tests_Automation }
-  - { name: Deeply Concerned Committee, address: https://github.com/sbqeng/Deeply_Concerned_Committee }
+  - { name: Deeply Concerned Committee, address: https://dccalert.pages.dev/ }
   - { name: My Digital Showcase, address: https://github.com/sbqeng/sbqeng.github.io }
   - { name: Mapoleo, address: https://mapoleo.pages.dev/ }
 
 # The button to GitHub shows its logo.
-githubButtons: [Tessella, The Five Agents, Deeply Concerned Committee, My Digital Showcase]
+githubButtons: [Tessella, The Five Agents, My Digital Showcase]
 
 # The buttons of these projects do not lead to GitHub, so they have a second one for the code.
 withCode:
