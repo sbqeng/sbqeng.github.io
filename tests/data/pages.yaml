@@ -1,0 +1,45 @@
+# What the server must answer, page by page.
+
+# Both addresses of the home page.
+homeAddresses:
+  - /
+  - /index.html
+
+homePage:
+  address: /
+  contentType: text/html
+  text: 'id="mission"'      # something only the home page has
+
+# A section address is not a file: the answer is 404, and this script in it leads to the section.
+redirectScript: routes.js
+addressWithQuery: "/resume?utm_source=x"
+
+# More unknown addresses that only make sense for plain HTTP requests (missing file, deep path).
+oddAddresses:
+  - /static/missing.css
+  - /posts/no-such-post/
+  - /a/b/c/d
+
+# The "not found" page that the website made itself.
+notFoundText: Back to the website
+unknownAddress: /nope
+notFoundHeading: "<h1>404</h1>"
+
+# Broken percent codes. GitHub Pages answers 400 (bad request), the local servers answer 404. Either is fine.
+brokenAddresses:
+  - "/%00"
+  - "/%"
+  - "/%E0%A4%A"
+brokenStatuses: [400, 404]
+
+# GitHub Pages publishes the repository files, but never the .git folder or anything outside the repository.
+privateAddresses:
+  - /.git/config
+  - /.git/HEAD
+  - /../etc/passwd
+  - /%2e%2e/%2e%2e/etc/passwd
+# What the answer would contain if such a file leaked.
+secrets:
+  - "[core]"
+  - "ref: refs/"
+  - "root:x:"

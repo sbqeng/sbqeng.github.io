@@ -1,17 +1,18 @@
 /** HTTP answers for pages: what is served, what is a 404, and what must never be served. */
-import { expect } from '@playwright/test';
+import type { AddressesData, PagesData } from '../data/types';
 import { test } from '../support/api';
 import { SECTION_IDS } from '../support/sections';
-import { NOT_SECTION_ADDRESSES, ODD_ADDRESSES, BROKEN_ENCODING_ADDRESSES, PRIVATE_ADDRESSES } from '../data/addresses';
 import { testEach } from '../support/test-each';
+import { readTestData } from '../support/test-data';
+
+const pages = readTestData<PagesData>('pages');
+const { notSections } = readTestData<AddressesData>('addresses');
 
 test.describe('pages that exist', () => {
-  testEach(['/', '/index.html'], (path) => {
-    test(`${path} answers 200 as HTML`, async ({ request }) => {
-      const response = await request.get(path);
-      expect(response.status()).toBe(200);
-      expect(response.headers()['content-type']).toContain('text/html');
-      expect(await response.text()).toContain('id="mission"');
+  testEach(pages.homeAddresses, (address) => {
+    /** The first thing every visitor asks for. */
+    test(`${address} answers with the home page`, async ({ siteApiActions }) => {
+      await siteApiActions.checkHomePageAt(address, pages.homePage.contentType, pages.homePage.text);
     });
   });
 
@@ -23,57 +24,51 @@ test.describe('pages that exist', () => {
 
 test.describe('section addresses are redirect pages, not real files', () => {
   testEach(SECTION_IDS, (id) => {
-    test(`/${id} answers 404 with the redirect script`, async ({ request }) => {
-      const response = await request.get('/' + id);
-      expect(response.status()).toBe(404);
-      expect(await response.text()).toContain('routes.js');
+    /** A real file with a section's name would hide the redirect. */
+    test(`/${id} answers 404 with the redirect script`, async ({ siteApiActions }) => {
+      await siteApiActions.checkNotFound('/' + id, pages.redirectScript);
     });
   });
 
-  test('a query string does not change the answer', async ({ request }) => {
-    expect((await request.get('/resume?utm_source=x')).status()).toBe(404);
+  /** Shared links often carry tracking words. */
+  test('a query string does not change the answer', async ({ siteApiActions }) => {
+    await siteApiActions.checkStatusNotFound(pages.addressWithQuery);
   });
 });
 
 test.describe('unknown addresses', () => {
-  testEach([...NOT_SECTION_ADDRESSES, ...ODD_ADDRESSES], (path) => {
-    test(`${path} answers 404 with the custom page`, async ({ request }) => {
-      const response = await request.get(path);
-      expect(response.status()).toBe(404);
-      expect(await response.text()).toContain('Back to the website');
+  testEach([...notSections, ...pages.oddAddresses], (address) => {
+    /** A mistyped link must still offer a way back. */
+    test(`${address} answers 404 with the custom page`, async ({ siteApiActions }) => {
+      await siteApiActions.checkNotFound(address, pages.notFoundText);
     });
   });
 
-  testEach(BROKEN_ENCODING_ADDRESSES, (path) => {
-    test(`${path} (broken percent code) answers with an error, not a page`, async ({ request }) => {
-      const response = await request.get(path);
-      expect([400, 404]).toContain(response.status()); // GitHub Pages says 400, the local servers say 404
-      expect(await response.text()).not.toContain('id="mission"');
+  testEach(pages.brokenAddresses, (address) => {
+    /** Hostile addresses must not break the server. */
+    test(`${address} (broken percent code) answers with an error, not a page`, async ({ siteApiActions }) => {
+      await siteApiActions.checkRefused(address, pages.brokenStatuses, pages.homePage.text);
     });
   });
 
-  test('the 404 page itself does not redirect unknown names', async ({ request }) => {
-    const html = await (await request.get('/nope')).text();
-    expect(html).toContain('<h1>404</h1>');
+  /** An unknown name must stay "not found", not jump to the home page. */
+  test('the 404 page itself does not redirect unknown names', async ({ siteApiActions }) => {
+    await siteApiActions.checkNotFound(pages.unknownAddress, pages.notFoundHeading);
   });
 });
 
-// GitHub Pages publishes the repository files, but never the .git folder or anything outside the repository.
 test.describe('things that must not be served', () => {
-  testEach(PRIVATE_ADDRESSES, (path) => {
-    test(`${path} gives nothing private`, async ({ request }) => {
-      const body = await (await request.get(path)).text();
-      expect(body).not.toContain('[core]');
-      expect(body).not.toContain('ref: refs/');
-      expect(body).not.toContain('root:x:');
+  testEach(pages.privateAddresses, (address) => {
+    /** The repository folder and the server's own files stay private. */
+    test(`${address} gives nothing private`, async ({ siteApiActions }) => {
+      await siteApiActions.checkNothingPrivate(address, pages.secrets);
     });
   });
 });
 
 test.describe('other HTTP methods', () => {
-  test('HEAD on the home page answers 200 with no body', async ({ request }) => {
-    const response = await request.head('/');
-    expect(response.status()).toBe(200);
-    expect((await response.body()).length).toBe(0);
+  /** Link checkers ask for the headers only. */
+  test('HEAD on the home page answers 200 with no body', async ({ siteApiActions }) => {
+    await siteApiActions.checkHeadersOnly(pages.homePage.address);
   });
 });

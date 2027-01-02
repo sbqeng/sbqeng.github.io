@@ -1,0 +1,9 @@
+# Web addresses used by both the browser tests and the HTTP tests, so the two never disagree.
+
+# They look like sections but are not: they must show the "not found" page.
+notSections:
+  - /does-not-exist
+  - /resume/extra
+  - /resume.html
+  - /static/nothing.png
+  - /mission/mission
