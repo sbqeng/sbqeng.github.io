@@ -27,7 +27,7 @@ Sections, in page order: `mission`, `blog`, `projects`, `resume`, `recommendatio
 | `tests/visual/`, `.github/workflows/new-pictures.yml` | Visual tests with their saved pictures, and the workflow that takes new ones |
 | `tests/pages/` | Page objects: `HomePage` plus one small component per part of the page (menu, hero, mission, ...) and the shared `carousels.ts` |
 | `tests/actions/` | The steps that tests are written with: one class per part of the page (`ResumeActions`), each method named with `@step` |
-| `tests/data/` | What the tests expect and the values they try, in YAML: one file per part of the page, its shape in `types.ts`. `site-facts.ts` and `addresses.ts` still hold a few values that several test files share |
+| `tests/data/` | What the tests expect and the values they try, in YAML: one file per part of the page, its shape in `types.ts`. `shared.yaml` holds the values that several test files use |
 | `tests/errors/` | Our own error classes, one file per class |
 | `tests/support/` | The shared `test` (adds the actions, `home` and the "no JavaScript errors" rule), `@step`, `testEach` (repeats a test for a list), the YAML reader, the `test` for API tests written with actions (`api.ts`), HTML helpers for them, the readers of the post files, the project list, the folders of website files and the API specification (`api-spec.ts`), and the GitHub-Pages-like test server |
 | `allurerc.mjs`, `scripts/test-report.ts`, `assets/email/` | The test report: its settings, the text of the comment and the email, and the pictures of the email (after changing an SVG, save it as a PNG again, 1200 × 400). The `report` job in `tests.yml` runs them; the setup is in the README ("Test report") |

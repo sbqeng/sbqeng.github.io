@@ -2,9 +2,9 @@
 import { test } from '../support/site';
 import { testEach } from '../support/test-each';
 import { readTestData } from '../support/test-data';
-import { PHONE } from '../data/site-facts';
-import type { TopButtonData } from '../data/types';
+import type { TopButtonData, SharedData } from '../data/types';
 
+const { phone } = readTestData<SharedData>('shared');
 const { name, sections, windows } = readTestData<TopButtonData>('top-button');
 
 /** There is nowhere to go up to, so the button would only be in the way. */
@@ -61,7 +61,7 @@ test('works with the keyboard and has a name for screen readers', async ({ siteA
 /** A phone has the longest way back to the top. */
 test('works on a phone', async ({ siteActions, topButtonActions }) => {
   await test.step('Open the last section on a phone', async () => {
-    await siteActions.resizeWindow(PHONE.width, PHONE.height);
+    await siteActions.resizeWindow(phone.width, phone.height);
     await siteActions.openSection('recommendations');
   });
 

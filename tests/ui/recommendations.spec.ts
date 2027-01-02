@@ -2,12 +2,12 @@
 import { test } from '../support/site';
 import { testEach } from '../support/test-each';
 import { readTestData } from '../support/test-data';
-import { PHONE } from '../data/site-facts';
-import type { CarouselsData, RecommendationsData } from '../data/types';
+import type { CarouselsData, RecommendationsData, SharedData } from '../data/types';
 
 const {
   total, withoutPhoto, arrows, quotesToOpen, phoneWidths, largestGapBetweenArrows, largestIconOffset,
 } = readTestData<RecommendationsData>('recommendations');
+const { phone } = readTestData<SharedData>('shared');
 const { delays, margin } = readTestData<CarouselsData>('carousels');
 
 test.beforeEach(async ({ siteActions }) => {
@@ -104,7 +104,7 @@ test.describe('arrows', () => {
   testEach(phoneWidths, (width) => {
     test(`the arrows stay side by side at ${width}px wide`, async ({ siteActions, recommendationsActions }) => {
       await test.step('Make the window this wide', async () => {
-        await siteActions.resizeWindow(width, PHONE.height);
+        await siteActions.resizeWindow(width, phone.height);
       });
 
       await test.step('The arrows are next to each other', async () => {

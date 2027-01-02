@@ -2,9 +2,9 @@
 import { test } from '../support/site';
 import { testEach } from '../support/test-each';
 import { readTestData } from '../support/test-data';
-import { OWNER } from '../data/site-facts';
-import type { ContentData } from '../data/types';
+import type { ContentData, SharedData } from '../data/types';
 
+const { ownerName } = readTestData<SharedData>('shared');
 const { misspelledName, phoneNumber, shortestPageTitle, contactLinks, contactNames, iconColours } = readTestData<ContentData>('content');
 
 test.beforeEach(async ({ siteActions }) => {
@@ -18,7 +18,7 @@ test('the name is spelled "Bordovskyi" in all visible text', async ({ contentAct
   });
 
   await test.step('The sidebar shows the right name', async () => {
-    await contentActions.checkName(OWNER.displayName);
+    await contentActions.checkName(ownerName);
   });
 });
 

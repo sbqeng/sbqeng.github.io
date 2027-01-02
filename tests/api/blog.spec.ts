@@ -3,33 +3,32 @@ import { test } from '../support/api';
 import { newestPosts, picturesOf, readPosts, type Post } from '../support/posts';
 import { readTestData } from '../support/test-data';
 import { testEachFound } from '../support/test-each';
-import { BLOG_ADDRESS } from '../data/addresses';
-import { OWNER } from '../data/site-facts';
-import type { BlogData } from '../data/types';
+import type { BlogData, SharedData } from '../data/types';
 
+const { blogAddress, ownerName } = readTestData<SharedData>('shared');
 const { postsOnHomePage, samplePost, feedAddress } = readTestData<BlogData>('blog');
 const posts = readPosts();
 const postsWithPicture = posts.filter((post): post is Post & { image: string } => !!post.image);
 
 const homePageAddresses = newestPosts(postsOnHomePage).map((post) => post.address);
 /** Every page that must link to the post. */
-const placesFor = (post: Post) => (homePageAddresses.includes(post.address) ? [BLOG_ADDRESS, feedAddress, '/'] : [BLOG_ADDRESS, feedAddress]);
+const placesFor = (post: Post) => (homePageAddresses.includes(post.address) ? [blogAddress, feedAddress, '/'] : [blogAddress, feedAddress]);
 
 /** The menu and shared links lead here. */
 test('the list of posts answers 200 as HTML', async ({ blogApiActions }) => {
-  await blogApiActions.checkIsPage(BLOG_ADDRESS);
+  await blogApiActions.checkIsPage(blogAddress);
 });
 
 /** Readers follow new posts with the feed. */
 test('the RSS feed exists and names the owner', async ({ blogApiActions }) => {
-  await blogApiActions.checkFeedName(feedAddress, OWNER.displayName);
+  await blogApiActions.checkFeedName(feedAddress, ownerName);
 });
 
 /** The sample shows that the post layout adds these texts, even before there is a real post. */
 test('a post has its own page title and description for search engines and link previews', async ({ blogApiActions }) => {
   test.skip(!!process.env.BASE_URL, 'the sample post is a draft, so the live site does not have it');
 
-  await blogApiActions.checkPageTitle(samplePost.address, samplePost.title, OWNER.displayName);
+  await blogApiActions.checkPageTitle(samplePost.address, samplePost.title, ownerName);
   await blogApiActions.checkPreviewDescription(samplePost.address, samplePost.summary);
 });
 
@@ -38,7 +37,7 @@ testEachFound(posts, (post) => {
   test.describe(`the post "${post.title}"`, () => {
     /** These texts are what people see when the post is shared. */
     test('answers 200 with its title and description for link previews', async ({ blogApiActions }) => {
-      await blogApiActions.checkPageTitle(post.address, post.title, OWNER.displayName);
+      await blogApiActions.checkPageTitle(post.address, post.title, ownerName);
       await blogApiActions.checkPreviewDescription(post.address, post.description);
     });
 

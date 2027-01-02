@@ -2,9 +2,9 @@
 import { test } from '../support/site';
 import { testEach } from '../support/test-each';
 import { readTestData } from '../support/test-data';
-import { PHONE, SCREEN_WIDTHS } from '../data/site-facts';
-import type { HeroData } from '../data/types';
+import type { HeroData, SharedData } from '../data/types';
 
+const { phone, screenWidths } = readTestData<SharedData>('shared');
 const { services, topics, toolboxes, talkToMeLink } = readTestData<HeroData>('hero');
 const [first, second] = services;
 const cards = services.map((service) => service.card);
@@ -52,11 +52,11 @@ testEach(toolboxes, ({ card, tools }) => {
 });
 
 test.describe('no card cuts off its text, and the page below does not jump', () => {
-  testEach(SCREEN_WIDTHS, (width) => {
+  testEach(screenWidths, (width) => {
     /** Each width breaks the text into lines in another way. */
     test(`at ${width}px wide`, async ({ siteActions, heroActions }) => {
       await test.step('Make the window this wide', async () => {
-        await siteActions.resizeWindow(width, PHONE.height);
+        await siteActions.resizeWindow(width, phone.height);
       });
 
       await test.step('Every card fits', async () => {

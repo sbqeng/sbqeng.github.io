@@ -3,10 +3,9 @@ import { test, SECTION_IDS } from '../support/site';
 import { testEach, testEachFound } from '../support/test-each';
 import { readTestData } from '../support/test-data';
 import { newestPosts, readPosts } from '../support/posts';
-import { BLOG_ADDRESS } from '../data/addresses';
-import { PHONE, SIDEBAR_WINDOW_HEIGHTS } from '../data/site-facts';
-import type { BlogData, LayoutData } from '../data/types';
+import type { BlogData, LayoutData, SharedData } from '../data/types';
 
+const { phone, sidebarWindowHeights, blogAddress } = readTestData<SharedData>('shared');
 const { title: blogTitle, postsOnHomePage, noteCount, notes, samplePost } = readTestData<BlogData>('blog');
 const { desktopWidth } = readTestData<LayoutData>('layout');
 
@@ -22,7 +21,7 @@ test.describe('getting to the blog and back', () => {
     });
 
     await test.step('It is the list of posts', async () => {
-      await siteActions.checkAddress(BLOG_ADDRESS);
+      await siteActions.checkAddress(blogAddress);
       await blogActions.checkTitle(blogTitle);
       await menuActions.checkHighlightedName(blogTitle);
     });
@@ -32,7 +31,7 @@ test.describe('getting to the blog and back', () => {
   testEach(otherSections, (id) => {
     test(`"${id}" in the blog menu opens that section of the home page`, async ({ siteActions, blogActions, menuActions }) => {
       await test.step(`Choose "${id}" in the menu of the blog`, async () => {
-        await blogActions.openPage(BLOG_ADDRESS);
+        await blogActions.openPage(blogAddress);
         await menuActions.chooseItemOnBlog(id);
       });
 
@@ -51,17 +50,17 @@ test.describe('getting to the blog and back', () => {
     });
 
     await test.step('The blog is dark too', async () => {
-      await blogActions.openPage(BLOG_ADDRESS);
+      await blogActions.openPage(blogAddress);
       await themeActions.checkTheme('dark');
     });
   });
 
   /** Two scrollbars next to each other look broken. */
-  testEach(SIDEBAR_WINDOW_HEIGHTS, (height) => {
+  testEach(sidebarWindowHeights, (height) => {
     test(`the blog sidebar has no scrollbar when the window is ${height}px tall`, async ({ siteActions, blogActions, menuActions }) => {
       await test.step('Open the blog in a window of this height', async () => {
         await siteActions.resizeWindow(desktopWidth, height);
-        await blogActions.openPage(BLOG_ADDRESS);
+        await blogActions.openPage(blogAddress);
       });
 
       await test.step('The whole sidebar fits', async () => {
@@ -75,7 +74,7 @@ test.describe('the Blog section on the home page', () => {
   /** A new post must show up on the home page without anyone adding it there. */
   test('shows the newest posts in the same order as the full list', async ({ siteActions, blogActions }) => {
     await test.step('Look at the newest posts in the list', async () => {
-      await blogActions.openPage(BLOG_ADDRESS);
+      await blogActions.openPage(blogAddress);
       await blogActions.rememberNewestPosts(postsOnHomePage);
     });
 
@@ -104,7 +103,7 @@ testEachFound(readPosts(), (post) => {
     /** The picture is the biggest thing in the row, so people click it. */
     test('is in the list with its picture, date and description, and opens from there', async ({ siteActions, blogActions }) => {
       await test.step('The list shows the post', async () => {
-        await blogActions.openPage(BLOG_ADDRESS);
+        await blogActions.openPage(blogAddress);
         await blogActions.checkListItem(post.title, post.shownDate, post.description);
         await blogActions.checkListCover(post.title);
       });
@@ -134,7 +133,7 @@ testEachFound(readPosts(), (post) => {
 testEachFound(postsWithPicture, (post) => {
   test(`the list shows the post "${post.title}" with its own picture`, async ({ blogActions }) => {
     await test.step('Open the list', async () => {
-      await blogActions.openPage(BLOG_ADDRESS);
+      await blogActions.openPage(blogAddress);
     });
 
     await test.step('The picture is the one of the post', async () => {
@@ -166,7 +165,7 @@ test.describe('posts', () => {
   /** A reader decides from these three whether to open it. */
   test('the list shows the title, date and summary of a post', async ({ blogActions }) => {
     await test.step('Open the list', async () => {
-      await blogActions.openPage(BLOG_ADDRESS);
+      await blogActions.openPage(blogAddress);
     });
 
     await test.step('The sample post is there with all three', async () => {
@@ -177,7 +176,7 @@ test.describe('posts', () => {
   /** Without the icon there would be an empty square. */
   test('a post without its own image shows its icon in the list', async ({ blogActions }) => {
     await test.step('Open the list', async () => {
-      await blogActions.openPage(BLOG_ADDRESS);
+      await blogActions.openPage(blogAddress);
     });
 
     await test.step('The sample post has its icon', async () => {
@@ -188,7 +187,7 @@ test.describe('posts', () => {
   /** After one post a reader should find the next one easily. */
   test('a post opens from the list at its own address, and "All posts" leads back', async ({ siteActions, blogActions }) => {
     await test.step('Open the sample post from the list', async () => {
-      await blogActions.openPage(BLOG_ADDRESS);
+      await blogActions.openPage(blogAddress);
       await blogActions.openFromList(samplePost.title);
     });
 
@@ -200,7 +199,7 @@ test.describe('posts', () => {
 
     await test.step('"All posts" leads back to the list', async () => {
       await blogActions.goBackToList();
-      await siteActions.checkAddress(BLOG_ADDRESS);
+      await siteActions.checkAddress(blogAddress);
     });
   });
 
@@ -230,7 +229,7 @@ test.describe('posts', () => {
   /** Code and tables are wide, and must scroll inside their own box. */
   test('a post does not scroll sideways on a phone', async ({ siteActions, blogActions }) => {
     await test.step('Open the sample post on a phone', async () => {
-      await siteActions.resizeWindow(PHONE.width, PHONE.height);
+      await siteActions.resizeWindow(phone.width, phone.height);
       await blogActions.openPage(samplePost.address);
     });
 

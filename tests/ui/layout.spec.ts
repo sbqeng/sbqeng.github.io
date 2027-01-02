@@ -2,8 +2,9 @@
 import { test, SECTION_IDS } from '../support/site';
 import { testEach } from '../support/test-each';
 import { readTestData } from '../support/test-data';
-import { SIDEBAR_WINDOW_HEIGHTS, SCREEN_WIDTHS, PHONE } from '../data/site-facts';
-import type { LayoutData } from '../data/types';
+import type { LayoutData, SharedData } from '../data/types';
+
+const { phone, screenWidths, sidebarWindowHeights } = readTestData<SharedData>('shared');
 
 const {
   desktopWidth, tablet, bannerWindows, lowestBanner, flattestBanner, smallestGapAbovePhoto, smallestSpaceBelowSection, wideWindows,
@@ -24,7 +25,7 @@ test.describe('sidebar', () => {
     });
   });
 
-  testEach(SIDEBAR_WINDOW_HEIGHTS, (height) => {
+  testEach(sidebarWindowHeights, (height) => {
     test(`has no scrollbar of its own when the window is ${height}px tall`, async ({ siteActions, menuActions }) => {
       await test.step('Open the home page in a window of this height', async () => {
         await siteActions.resizeWindow(desktopWidth, height);
@@ -90,10 +91,10 @@ test.describe('top banner shape', () => {
 
 test.describe('no sideways scrolling', () => {
   /** What is too wide makes the page slide left and right on a desktop, and is cut off on a phone. */
-  testEach(SCREEN_WIDTHS, (width) => {
+  testEach(screenWidths, (width) => {
     test(`at ${width}px wide`, async ({ siteActions }) => {
       await test.step('Open the home page in a window of this width', async () => {
-        await siteActions.resizeWindow(width, PHONE.height);
+        await siteActions.resizeWindow(width, phone.height);
         await siteActions.openHomePage();
       });
 
@@ -109,7 +110,7 @@ test.describe('space under each section on a phone', () => {
   testEach(SECTION_IDS, (sectionId) => {
     test(`${sectionId} does not touch what comes after it`, async ({ siteActions }) => {
       await test.step('Open the home page on a phone', async () => {
-        await siteActions.resizeWindow(PHONE.width, PHONE.height);
+        await siteActions.resizeWindow(phone.width, phone.height);
         await siteActions.openHomePage();
       });
 
