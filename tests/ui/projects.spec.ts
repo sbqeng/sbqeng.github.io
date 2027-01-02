@@ -1,9 +1,10 @@
 /** The Projects section: which posters it has, how they turn and where they lead. (Timing is in carousels.spec.ts.) */
 import { test } from '../support/site';
 import { testEach } from '../support/test-each';
-import { PHONE } from '../data/site-facts';
 import { readTestData } from '../support/test-data';
-import type { ProjectsData } from '../data/types';
+import type { ProjectsData, SharedData } from '../data/types';
+
+const { phone } = readTestData<SharedData>('shared');
 
 const {
   posters, links, githubButtons, withCode, buttonSpace, unfinished, ribbons, swipe, oldAddress, newSection, spider, stories, framesToWatch,
@@ -242,7 +243,7 @@ test.describe('with less motion', () => {
 
 /** On a phone a finger is the first thing people try. */
 test.describe('on a phone', () => {
-  test.use({ viewport: PHONE, hasTouch: true });
+  test.use({ viewport: phone, hasTouch: true });
 
   test('a swipe turns the posters both ways', async ({ projectsActions }) => {
     await test.step('To the left comes the next poster', async () => {

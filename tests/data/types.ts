@@ -188,9 +188,14 @@ export interface Screen {
   theme: 'light' | 'dark';
 }
 
-/** addresses.yaml */
-export interface AddressesData {
+/** shared.yaml */
+export interface SharedData {
+  ownerName: string;
+  blogAddress: string;
   notSections: string[];
+  phone: { width: number; height: number };
+  sidebarWindowHeights: number[];
+  screenWidths: number[];
 }
 
 /** pages.yaml */

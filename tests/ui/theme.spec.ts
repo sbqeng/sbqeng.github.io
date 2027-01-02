@@ -2,9 +2,9 @@
 import { test } from '../support/site';
 import { testEach } from '../support/test-each';
 import { readTestData } from '../support/test-data';
-import { PHONE } from '../data/site-facts';
-import type { ThemeData } from '../data/types';
+import type { ThemeData, SharedData } from '../data/types';
 
+const { phone } = readTestData<SharedData>('shared');
 const { brokenSavedValues } = readTestData<ThemeData>('theme');
 
 /** The owner wants every visitor to meet the light version first. */
@@ -113,7 +113,7 @@ test('choosing the theme that is already active changes nothing', async ({ siteA
 });
 
 test.describe('on a phone', () => {
-  test.use({ viewport: PHONE });
+  test.use({ viewport: phone });
 
   /** The side menu with the usual switch is hidden on a phone. */
   test('the top bar has its own theme button that switches both ways', async ({ siteActions, themeActions }) => {

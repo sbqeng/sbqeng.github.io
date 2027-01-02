@@ -2,9 +2,9 @@
 import { test, SECTION_IDS } from '../support/site';
 import { testEach } from '../support/test-each';
 import { readTestData } from '../support/test-data';
-import { PHONE } from '../data/site-facts';
-import type { MenuData } from '../data/types';
+import type { MenuData, SharedData } from '../data/types';
 
+const { phone } = readTestData<SharedData>('shared');
 const { furthestHeading, pastTheBanner } = readTestData<MenuData>('menu');
 const LAST_SECTION = SECTION_IDS[SECTION_IDS.length - 1];
 
@@ -128,7 +128,7 @@ test.describe('desktop menu', () => {
 });
 
 test.describe('phone menu', () => {
-  test.use({ viewport: PHONE });
+  test.use({ viewport: phone });
 
   /** The open menu covers the page, so it must get out of the way by itself. */
   test('opens, closes after choosing a section, and shows the address', async ({ menuActions, siteActions }) => {

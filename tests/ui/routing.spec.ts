@@ -6,9 +6,9 @@
 import { test, SECTION_IDS } from '../support/site';
 import { testEach } from '../support/test-each';
 import { readTestData } from '../support/test-data';
-import type { AddressesData, MenuData, RoutingData } from '../data/types';
+import type { MenuData, RoutingData, SharedData } from '../data/types';
 
-const { notSections } = readTestData<AddressesData>('addresses');
+const { notSections } = readTestData<SharedData>('shared');
 const { furthestHeading } = readTestData<MenuData>('menu');
 const { spellings, brokenQueries, twoSections, unknownAddress, unknownHash, timeToReact } = readTestData<RoutingData>('routing');
 

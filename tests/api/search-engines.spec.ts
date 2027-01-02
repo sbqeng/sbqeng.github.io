@@ -2,11 +2,11 @@
 import { test } from '../support/api';
 import { readPosts } from '../support/posts';
 import { readTestData } from '../support/test-data';
-import { BLOG_ADDRESS } from '../data/addresses';
-import type { SearchEnginesData } from '../data/types';
+import type { SearchEnginesData, SharedData } from '../data/types';
 
+const { blogAddress } = readTestData<SharedData>('shared');
 const { website, sitemapAddress, robotsAddress, homePage } = readTestData<SearchEnginesData>('search-engines');
-const pages = ['/', BLOG_ADDRESS, ...readPosts().map((post) => post.address)];
+const pages = ['/', blogAddress, ...readPosts().map((post) => post.address)];
 
 /** A page that is not in the sitemap may never show up in a search. */
 test('the sitemap lists the home page, the list of posts and every post, and nothing else', async ({ searchEngineActions }) => {

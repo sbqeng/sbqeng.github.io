@@ -1,12 +1,12 @@
 /** HTTP answers for pages: what is served, what is a 404, and what must never be served. */
-import type { AddressesData, PagesData } from '../data/types';
+import type { PagesData, SharedData } from '../data/types';
 import { test } from '../support/api';
 import { SECTION_IDS } from '../support/sections';
 import { testEach } from '../support/test-each';
 import { readTestData } from '../support/test-data';
 
+const { notSections } = readTestData<SharedData>('shared');
 const pages = readTestData<PagesData>('pages');
-const { notSections } = readTestData<AddressesData>('addresses');
 
 test.describe('pages that exist', () => {
   testEach(pages.homeAddresses, (address) => {

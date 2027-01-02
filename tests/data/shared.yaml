@@ -1,0 +1,19 @@
+# Values that several test files use, so that no two of them disagree.
+
+# The owner's name, as the website shows it.
+ownerName: Sviatoslav Bordovskyi
+
+blogAddress: /posts/
+
+# They look like sections but are not: they must show the "not found" page.
+notSections:
+  - /does-not-exist
+  - /resume/extra
+  - /resume.html
+  - /static/nothing.png
+  - /mission/mission
+
+# Window sizes in pixels.
+phone: { width: 390, height: 800 }
+sidebarWindowHeights: [600, 720, 780, 900]
+screenWidths: [360, 390, 768, 820, 1024, 1025, 1280, 1440, 1920]
