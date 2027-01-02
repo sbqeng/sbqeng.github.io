@@ -27,6 +27,7 @@ githubButtons: [Tessella, The Five Agents, My Digital Showcase]
 # The buttons of these projects do not lead to GitHub, so they have a second one for the code.
 withCode:
   - { name: Mosaic Market, address: https://github.com/sbqeng/mosaic-market }
+  - { name: Deeply Concerned Committee, address: https://github.com/sbqeng/dccalert }
   - { name: Mapoleo, address: https://github.com/sbqeng/Mapoleo }
 
 # The smallest space between two buttons, in pixels.
