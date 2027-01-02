@@ -15,7 +15,7 @@ Sections, in page order: `mission`, `blog`, `projects`, `resume`, `recommendatio
 | `index.html` | The home page. Jekyll fills in the sidebar and the Blog section, so look at it with `npm run serve`, not by opening the file |
 | `_posts/`, `_drafts/` | Blog posts as Markdown. `_posts/2026-12-27-my-post.md` is published at `/posts/my-post/`. Drafts are never published; tests use the sample posts in `_drafts/` |
 | `_layouts/`, `posts/index.html`, `_config.yml` | `blog.html` (frame), `post.html` (one post), the list of posts, Jekyll settings |
-| `_includes/`, `_data/known_issues.yml` | `sidebar.html` (the one side menu for every page), `blog_section.html` (Blog section of the home page: newest posts and sticky notes); the texts on the sticky notes |
+| `_includes/`, `_data/known_issues.yml` | `sidebar.html` (the one side menu for every page), `footer.html` (the one footer), `blog_section.html` (Blog section of the home page: newest posts and sticky notes); the texts on the sticky notes |
 | `404.html` | Redirect page for section addresses (`/resume`) and the "not found" page |
 | `_data/projects.yml`, `_includes/projects_section.html`, `_includes/projects/` | The Projects section: the list of projects (add a project here), the section, and one small picture file per poster |
 | `api/` | `projects.json` (the projects for other programs, filled in by Jekyll from `_data/projects.yml`) and `openapi.yaml` (what it promises, OpenAPI 3.1). Change both together; the tests compare them |

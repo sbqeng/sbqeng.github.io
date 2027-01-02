@@ -31,11 +31,11 @@
   button: See it on GitHub
 - name: Deeply Concerned Committee
   tagline: The family is fine. The news is not.
-  credit: Short cartoons about long news
-  text: Short satirical cartoons about a Ukrainian family, a phone at one percent, and a grandmother with a plan. The English version is on its way.
+  credit: A small website about long news
+  text: A satirical website about a Ukrainian family, a phone at one percent, and a grandmother with a plan. I built the site and the tests that watch over it.
   art: phone
-  link: https://github.com/sbqeng/Deeply_Concerned_Committee
-  button: Learn more
+  link: https://dccalert.pages.dev/
+  button: Open the website
 - name: My Digital Showcase
   tagline: Bugs check in. They do not check out.
   credit: Tested by its own owner
